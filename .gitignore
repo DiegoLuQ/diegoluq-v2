@@ -1,5 +1,7 @@
 node_modules/
 .env
-uploads/
+uploads/*
+!uploads/portafolio/.gitkeep
+database/*_respaldo.json
 npm-debug.log*
 .DS_Store
