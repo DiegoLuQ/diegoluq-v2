@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "titulo": "Sistema de Gestión para Crematorio de Mascotas",
+    "categoria": "Software a Medida",
+    "descripcion": "Plataforma integral para trazabilidad de servicios, registro de clientes, control operativo por etapas, generación de certificados PDF y memoriales digitales.",
+    "etiqueta_visual": "ERP · Trazabilidad & Certificados",
+    "enlace": "",
+    "plan_sugerido": "Software a Medida (Desde $250.000 CLP)",
+    "imagenes": [],
+    "orden": 1,
+    "activo": 1
+  },
+  {
+    "id": 2,
+    "titulo": "Bot de Reportes Financieros & Correo Automático",
+    "categoria": "Automatización & IA",
+    "descripcion": "Sistema automatizado que procesa cierres contables, consolida indicadores clave en archivos PDF/Excel y envía reportes ejecutivos por correo sin intervención humana.",
+    "etiqueta_visual": "Bot · Reportes PDF/Excel",
+    "enlace": "",
+    "plan_sugerido": "Automatización e Inteligencia Artificial",
+    "imagenes": [],
+    "orden": 2,
+    "activo": 1
+  },
+  {
+    "id": 3,
+    "titulo": "Plataforma de Gestión Administrativa para Colegios",
+    "categoria": "Software Educativo",
+    "descripcion": "Sistema web con control de roles y permisos para optimizar procesos administrativos, seguimiento documental, reportes internos y comunicación institucional.",
+    "etiqueta_visual": "Intranet · Multi-Rol",
+    "enlace": "",
+    "plan_sugerido": "Software a Medida (Desde $250.000 CLP)",
+    "imagenes": [],
+    "orden": 3,
+    "activo": 1
+  },
+  {
+    "id": 4,
+    "titulo": "Portal Comercial & Control de Ventas B2B",
+    "categoria": "Software Empresarial",
+    "descripcion": "Herramienta para empresas proveedoras con gestión de cartera de clientes corporativos, cotizaciones rápidas, estados de pedidos e historial comercial centralizado.",
+    "etiqueta_visual": "CRM · Cotizaciones B2B",
+    "enlace": "",
+    "plan_sugerido": "Software a Medida (Desde $250.000 CLP)",
+    "imagenes": [],
+    "orden": 4,
+    "activo": 1
+  },
+  {
+    "id": 5,
+    "titulo": "Sitio Web Corporativo de Alta Conversión",
+    "categoria": "Diseño & Desarrollo Web",
+    "descripcion": "Página web empresarial ultrarrápida (100/100 en rendimiento), adaptable a móviles, optimizada para SEO local en Chile y motores de IA con contacto directo a WhatsApp.",
+    "etiqueta_visual": "Web Pro · SEO & WhatsApp",
+    "enlace": "",
+    "plan_sugerido": "Plan Profesional ($180.000 CLP)",
+    "imagenes": [],
+    "orden": 5,
+    "activo": 1
+  },
+  {
+    "id": 6,
+    "titulo": "Asistente de Análisis Operativo con IA",
+    "categoria": "Inteligencia Artificial",
+    "descripcion": "Integración de modelos de IA en flujos de trabajo internos para clasificar solicitudes, resumir documentos extensos y acelerar la toma de decisiones.",
+    "etiqueta_visual": "IA · Flujos Inteligentes",
+    "enlace": "",
+    "plan_sugerido": "Automatización e Inteligencia Artificial",
+    "imagenes": [],
+    "orden": 6,
+    "activo": 1
+  }
+]

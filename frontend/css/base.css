@@ -1,0 +1,293 @@
+/* ============================================================
+   RESET & ESTILOS BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--azul-oscuro);
+  color: var(--blanco);
+  line-height: 1.6;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.menu-open {
+  overflow: hidden !important;
+  touch-action: none;
+}
+
+/* Fondo Tecnológico con Gradientes Sutiles */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 15% 20%, rgba(25, 181, 254, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(11, 31, 58, 0.6) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(25, 181, 254, 0.03) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Patrón de Rejilla Tecnológica Discreta */
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at 50% 30%, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at 50% 30%, black 30%, transparent 80%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Tipografía */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--blanco);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+p {
+  color: var(--gris-texto);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transicion-rapida);
+}
+
+ul {
+  list-style: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Contenedor */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* Secciones */
+.section {
+  padding: 100px 0;
+  position: relative;
+}
+
+.section-darker {
+  background-color: rgba(7, 20, 38, 0.7);
+  border-top: 1px solid var(--azul-borde);
+  border-bottom: 1px solid var(--azul-borde);
+}
+
+.section-navy {
+  background-color: rgba(11, 31, 58, 0.5);
+  border-top: 1px solid var(--azul-borde);
+  border-bottom: 1px solid var(--azul-borde);
+}
+
+/* Cabecera de Sección */
+.section-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 60px auto;
+}
+
+.section-header .section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--celeste-brillante);
+  background: var(--celeste-soft);
+  border: 1px solid var(--azul-borde);
+  padding: 6px 14px;
+  border-radius: var(--radio-pill);
+  margin-bottom: 16px;
+}
+
+.section-header .section-title {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  margin-bottom: 16px;
+}
+
+.section-header .section-subtitle {
+  font-size: 1.125rem;
+  color: var(--gris-texto);
+}
+
+/* ============================================================
+   BOTONES
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--radio-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transicion-normal);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #19B5FE 0%, #0090e0 100%);
+  color: #04101e;
+  font-weight: 700;
+  box-shadow: var(--sombra-btn);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #38c1ff 0%, #0eb0fb 100%);
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-btn-hover);
+  color: #020a14;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--blanco);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--celeste-brillante);
+  color: var(--celeste-brillante);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--celeste-brillante);
+  border: 1px solid var(--azul-borde);
+}
+
+.btn-outline:hover {
+  background: var(--celeste-soft);
+  border-color: var(--celeste-brillante);
+  transform: translateY(-2px);
+}
+
+.btn-whatsapp {
+  background: #25D366;
+  color: #FFFFFF;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+.btn-whatsapp:hover {
+  background: #20BA5A;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+  color: #FFFFFF;
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  border-radius: var(--radio-sm);
+}
+
+.btn-lg {
+  padding: 18px 36px;
+  font-size: 1.1rem;
+}
+
+/* ============================================================
+   BADGES & CHIPS
+   ============================================================ */
+.badge-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(11, 31, 58, 0.85);
+  border: 1px solid var(--azul-borde);
+  color: var(--blanco);
+  padding: 8px 18px;
+  border-radius: var(--radio-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+}
+
+.badge-location .dot-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--celeste-brillante);
+  box-shadow: 0 0 10px var(--celeste-brillante);
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.3);
+  }
+}
+
+/* Accesibilidad y selección */
+::selection {
+  background: var(--celeste-brillante);
+  color: var(--azul-oscuro);
+}
+
+:focus-visible {
+  outline: 2px solid var(--celeste-brillante);
+  outline-offset: 3px;
+}

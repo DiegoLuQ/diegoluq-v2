@@ -1,0 +1,54 @@
+:root {
+  /* ============================================================
+     PALETA DE IDENTIDAD VISUAL OFICIAL
+     ============================================================ */
+  --celeste-brillante: #19B5FE;
+  --celeste-hover: #0fb0fb;
+  --celeste-glow: rgba(25, 181, 254, 0.35);
+  --celeste-soft: rgba(25, 181, 254, 0.1);
+  --celeste-subtle: rgba(25, 181, 254, 0.05);
+
+  --azul-oscuro: #071426;
+  --azul-marino: #0B1F3A;
+  --azul-marino-elevado: #0F284B;
+  --azul-borde: rgba(25, 181, 254, 0.18);
+  --azul-borde-hover: rgba(25, 181, 254, 0.5);
+
+  --blanco: #FFFFFF;
+  --gris-claro: #F3F7FB;
+  --gris-texto: #94A3B8;
+  --gris-suave: #CBD5E1;
+  --gris-borde: #E2E8F0;
+
+  /* Estados y Acentos */
+  --verde-exito: #10B981;
+  --verde-soft: rgba(16, 185, 129, 0.15);
+  --amber-alerta: #F59E0B;
+
+  /* Tipografía */
+  --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+
+  /* Elevación y Sombras Tecnológicas */
+  --sombra-card: 0 10px 30px -10px rgba(0, 0, 0, 0.4), 0 0 1px 1px rgba(25, 181, 254, 0.1);
+  --sombra-card-hover: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 25px rgba(25, 181, 254, 0.25);
+  --sombra-glow: 0 0 35px rgba(25, 181, 254, 0.4);
+  --sombra-btn: 0 4px 15px rgba(25, 181, 254, 0.35);
+  --sombra-btn-hover: 0 8px 25px rgba(25, 181, 254, 0.55);
+
+  /* Transiciones Suaves */
+  --transicion-rapida: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transicion-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --transicion-lenta: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Bordes Redondeados */
+  --radio-sm: 8px;
+  --radio-md: 14px;
+  --radio-lg: 20px;
+  --radio-xl: 28px;
+  --radio-pill: 9999px;
+
+  /* Layout */
+  --max-width: 1240px;
+  --header-height: 80px;
+}

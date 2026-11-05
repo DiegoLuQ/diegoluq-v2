@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Autoadministrable · Portafolio & Leads | Diego Luque</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .admin-wrapper {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 20px 80px 20px;
+    }
+
+    .admin-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 18px 24px;
+      background: rgba(11, 31, 58, 0.85);
+      border: 1px solid var(--azul-borde);
+      border-radius: var(--radio-lg);
+      margin-bottom: 32px;
+      backdrop-filter: blur(12px);
+    }
+
+    .login-card {
+      max-width: 420px;
+      margin: 80px auto;
+      background: linear-gradient(160deg, rgba(14, 38, 71, 0.85) 0%, rgba(7, 20, 38, 0.95) 100%);
+      border: 1px solid var(--azul-borde);
+      border-radius: var(--radio-lg);
+      padding: 36px 30px;
+      box-shadow: var(--sombra-card);
+    }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .admin-panel-card {
+      background: linear-gradient(160deg, rgba(11, 31, 58, 0.8) 0%, rgba(7, 20, 38, 0.95) 100%);
+      border: 1px solid var(--azul-borde);
+      border-radius: var(--radio-lg);
+      padding: 28px;
+    }
+
+    .upload-dropzone {
+      border: 2px dashed rgba(25, 181, 254, 0.4);
+      background: rgba(7, 20, 38, 0.6);
+      border-radius: var(--radio-md);
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transicion-rapida);
+    }
+
+    .upload-dropzone:hover {
+      border-color: var(--celeste-brillante);
+      background: rgba(25, 181, 254, 0.08);
+    }
+
+    .preview-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .preview-slot {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(25, 181, 254, 0.3);
+      background: #040e1b;
+    }
+
+    .preview-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preview-slot-remove {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.9);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-slot-badge {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(4, 14, 27, 0.85);
+      color: var(--celeste-brillante);
+    }
+
+    .admin-projects-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .admin-proj-item {
+      background: rgba(7, 20, 38, 0.85);
+      border: 1px solid var(--azul-borde);
+      border-radius: var(--radio-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .admin-proj-thumb {
+      aspect-ratio: 4 / 3;
+      background: #040e1b;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(25, 181, 254, 0.12);
+    }
+
+    .admin-proj-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .admin-proj-count {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(4, 14, 27, 0.88);
+      border: 1px solid rgba(25, 181, 254, 0.35);
+      color: var(--celeste-brillante);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    .admin-proj-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .leads-table-wrap {
+      overflow-x: auto;
+    }
+
+    .leads-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .leads-table th,
+    .leads-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(25, 181, 254, 0.12);
+    }
+
+    .leads-table th {
+      color: var(--celeste-brillante);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- VISTA DE LOGIN -->
+  <section id="login-view" class="login-card" style="display: none;">
+    <div style="text-align: center; margin-bottom: 24px;">
+      <div class="brand-badge-icon" style="margin: 0 auto 12px auto;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </svg>
+      </div>
+      <h1 style="font-size: 1.45rem;">Panel Autoadministrable</h1>
+      <p style="font-size: 0.9rem; color: var(--gris-texto);">Gestión de Portafolio WebP (4:3) & Leads</p>
+    </div>
+
+    <form id="login-form">
+      <div class="form-group" style="margin-bottom: 16px;">
+        <label for="admin-user" class="form-label">Usuario</label>
+        <input type="text" id="admin-user" class="form-input" placeholder="usuario" required>
+      </div>
+      <div class="form-group" style="margin-bottom: 22px;">
+        <label for="admin-pass" class="form-label">Contraseña</label>
+        <input type="password" id="admin-pass" class="form-input" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Ingresar al Panel</button>
+    </form>
+    <div style="text-align: center; margin-top: 18px;">
+      <a href="index.html" style="font-size: 0.85rem; color: var(--gris-texto);">← Volver al sitio público</a>
+    </div>
+  </section>
+
+  <!-- VISTA DEL PANEL ADMINISTRATIVO -->
+  <main id="dashboard-view" class="admin-wrapper" style="display: none;">
+    <header class="admin-topbar">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <div class="brand-badge-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </div>
+        <div>
+          <h1 style="font-size: 1.25rem; margin: 0;">Administrador · DiegoLuque.cl</h1>
+          <span style="font-size: 0.8rem; color: var(--celeste-brillante);">Conversión automática a WebP · Proporción
+            exacta 4:3 (1200×900 px)</span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <a href="index.html#portafolio" target="_blank" class="btn btn-secondary btn-sm">Ver Portafolio en Vivo ↗</a>
+        <button type="button" id="btn-logout" class="btn btn-outline btn-sm">Cerrar Sesión</button>
+      </div>
+    </header>
+
+    <!-- Pestañas -->
+    <div class="admin-tabs">
+      <button type="button" id="tab-btn-portafolio" class="btn btn-primary btn-sm">Proyectos del Portafolio</button>
+      <button type="button" id="tab-btn-leads" class="btn btn-secondary btn-sm">Leads Recibidos (MySQL)</button>
+    </div>
+
+    <!-- SECCIÓN 1: GESTIÓN DE PORTAFOLIO -->
+    <section id="tab-portafolio" class="admin-layout">
+      <!-- Formulario Crear / Editar Proyecto -->
+      <div class="admin-panel-card">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
+          <h2 id="form-modal-title" style="font-size: 1.2rem;">Nuevo Proyecto</h2>
+          <button type="button" id="btn-cancel-edit" class="btn btn-secondary btn-sm" style="display: none;">Cancelar
+            edición</button>
+        </div>
+
+        <form id="portfolio-form">
+          <input type="hidden" id="proy-id" value="">
+
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label for="proy-titulo" class="form-label">Título del Proyecto *</label>
+            <input type="text" id="proy-titulo" class="form-input" placeholder="Ej: Sistema ERP Crematorio Mascotas"
+              required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 110px; gap: 12px; margin-bottom: 14px;">
+            <div class="form-group">
+              <label for="proy-categoria" class="form-label">Categoría *</label>
+              <input type="text" id="proy-categoria" class="form-input" placeholder="Ej: Software a Medida"
+                value="Software a Medida" required>
+            </div>
+            <div class="form-group">
+              <label for="proy-orden" class="form-label">Orden</label>
+              <input type="number" id="proy-orden" class="form-input" value="1" min="1">
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label for="proy-etiqueta" class="form-label">Subtítulo / Etiqueta Técnica</label>
+            <input type="text" id="proy-etiqueta" class="form-input"
+              placeholder="Ej: ERP · Trazabilidad & Certificados">
+          </div>
+
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label for="proy-descripcion" class="form-label">Descripción Comercial *</label>
+            <textarea id="proy-descripcion" class="form-textarea" style="min-height: 95px;"
+              placeholder="Describe qué problema resuelve este proyecto..." required></textarea>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label for="proy-enlace" class="form-label">Enlace Externo (Opcional)</label>
+            <input type="url" id="proy-enlace" class="form-input"
+              placeholder="https://cliente.cl (dejar vacío para botón Cotizar)">
+          </div>
+
+          <div class="form-group" style="margin-bottom: 18px;">
+            <label for="proy-plan" class="form-label">Plan Sugerido al Cotizar</label>
+            <select id="proy-plan" class="form-select">
+              <option value="Software a Medida (Desde $250.000 CLP)">Software a Medida (Desde $250.000 CLP)</option>
+              <option value="Plan Profesional ($180.000 CLP)">Sitio Web - Plan Profesional ($180.000 CLP)</option>
+              <option value="Plan Inicial ($120.000 CLP)">Sitio Web - Plan Inicial ($120.000 CLP)</option>
+              <option value="Automatización e Inteligencia Artificial">Automatización e Inteligencia Artificial</option>
+            </select>
+          </div>
+
+          <!-- Subida de hasta 3 imágenes (WebP 4:3) -->
+          <div class="form-group" style="margin-bottom: 20px;">
+            <label class="form-label">Imágenes del Proyecto (Máx. 3 · Auto-WebP 4:3)</label>
+            <label for="proy-imagenes" class="upload-dropzone" id="dropzone-label">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--celeste-brillante)"
+                stroke-width="2" style="margin: 0 auto 8px auto;">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              <div style="font-size: 0.9rem; font-weight: 600; color: #fff;">Seleccionar hasta 3 imágenes</div>
+              <div style="font-size: 0.76rem; color: var(--gris-texto); margin-top: 4px;">
+                Se recortarán automáticamente a proporción 4:3 (1200×900) y formato .webp optimizado
+              </div>
+              <input type="file" id="proy-imagenes" accept="image/jpeg,image/png,image/webp,image/avif" multiple
+                style="display: none;">
+            </label>
+
+            <div id="preview-slots" class="preview-slots-grid"></div>
+          </div>
+
+          <button type="submit" id="btn-save-project" class="btn btn-primary" style="width: 100%;">
+            Guardar Proyecto
+          </button>
+        </form>
+      </div>
+
+      <!-- Lista de Proyectos Actuales -->
+      <div class="admin-panel-card">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+          <h2 style="font-size: 1.2rem;">Proyectos Publicados</h2>
+          <span id="proyectos-counter"
+            style="font-size: 0.85rem; color: var(--celeste-brillante); font-weight: 600;">Cargando...</span>
+        </div>
+
+        <div id="admin-projects-container" class="admin-projects-list"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: TABLA DE LEADS RECIBIDOS -->
+    <section id="tab-leads" class="admin-panel-card" style="display: none;">
+      <h2 style="font-size: 1.2rem; margin-bottom: 18px;">Prospectos y Cotizaciones Recibidas</h2>
+      <div class="leads-table-wrap">
+        <table class="leads-table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Cliente / Empresa</th>
+              <th>Servicio</th>
+              <th>Contacto</th>
+              <th>Mensaje</th>
+            </tr>
+          </thead>
+          <tbody id="leads-tbody">
+            <tr>
+              <td colspan="5">Cargando leads...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+
+</html>
