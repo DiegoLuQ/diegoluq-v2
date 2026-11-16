@@ -6,6 +6,7 @@ import { middlewareSeguridad } from './src/bots.js';
 import { inicializarBaseDeDatos } from './src/db.js';
 import contactoRoutes from './src/routes/contacto.js';
 import portafolioRoutes from './src/routes/portafolio.js';
+import planesRoutes from './src/routes/planes.js';
 
 dotenv.config();
 
@@ -41,6 +42,7 @@ app.get('/api/salud', (req, res) => {
 
 app.use('/api', contactoRoutes);
 app.use('/api', portafolioRoutes);
+app.use('/api', planesRoutes);
 
 // Manejo de rutas no encontradas (404 real para SEO, evitando Soft-404)
 app.use((req, res) => {

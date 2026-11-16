@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactDataSync();
   initNavbar();
   initFaqAccordion();
+  initPlanes();
   initPortfolio();
   initWhatsAppLinks();
   initSmoothScroll();
@@ -419,6 +420,117 @@ async function initPortfolio() {
   }
 
   renderizarPagina(1, false);
+}
+
+/**
+ * Formatea un número entero a formato moneda chilena ($120.000)
+ */
+function formatearClp(valor) {
+  const num = Number(valor) || 0;
+  return '$' + num.toLocaleString('es-CL');
+}
+
+/**
+ * Carga dinámica de los 3 Planes Comerciales desde /api/planes
+ */
+async function initPlanes() {
+  const grid = document.getElementById('pricing-grid');
+  if (!grid) return;
+
+  try {
+    const res = await fetch('/api/planes');
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data.ok || !Array.isArray(data.planes) || data.planes.length !== 3) return;
+
+    grid.innerHTML = '';
+
+    data.planes.forEach((plan) => {
+      const card = document.createElement('article');
+      let claseCard = 'pricing-card';
+      if (plan.estiloTarjeta === 'recommended') claseCard += ' recommended';
+      if (plan.estiloTarjeta === 'software') claseCard += ' pricing-software-card';
+      card.className = claseCard;
+
+      const nombreSeguro = escapeHtml(plan.nombre);
+      const prefijoSeguro = escapeHtml(plan.prefijoPrecio);
+      const precioTexto = formatearClp(plan.precio);
+      const badgeSuperiorSeguro = escapeHtml(plan.badgeSuperior);
+      const subtituloSeguro = escapeHtml(plan.subtituloBadge);
+      const textoBotonSeguro = escapeHtml(plan.textoBoton || 'Cotizar este plan');
+
+      let badgeTopHtml = '';
+      if (badgeSuperiorSeguro) {
+        if (plan.estiloTarjeta === 'recommended') {
+          badgeTopHtml = `<div class="pricing-ribbon">${badgeSuperiorSeguro}</div>`;
+        } else if (plan.estiloTarjeta === 'software') {
+          badgeTopHtml = `<div class="software-badge-tag">${badgeSuperiorSeguro}</div>`;
+        } else {
+          badgeTopHtml = `<div class="pricing-ribbon">${badgeSuperiorSeguro}</div>`;
+        }
+      }
+
+      let descuentoHtml = '';
+      if (plan.tieneDescuento && (plan.precioAnterior || plan.etiquetaDescuento)) {
+        const oldPriceHtml = plan.precioAnterior
+          ? `<span class="plan-old-price">${formatearClp(plan.precioAnterior)} CLP</span>`
+          : '';
+        const pillHtml = plan.etiquetaDescuento
+          ? `<span class="plan-discount-pill">${escapeHtml(plan.etiquetaDescuento)}</span>`
+          : '';
+        descuentoHtml = `<div class="plan-discount-row">${oldPriceHtml}${pillHtml}</div>`;
+      }
+
+      const featuresHtml = (plan.caracteristicas || [])
+        .map(
+          (feat) => `
+          <li class="feature-item">
+            <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <span>${escapeHtml(feat)}</span>
+          </li>`
+        )
+        .join('');
+
+      const btnClass = plan.estiloTarjeta === 'recommended' ? 'btn btn-primary' : 'btn btn-secondary';
+      const precioParaQuote = `${prefijoSeguro ? prefijoSeguro + ' ' : ''}${precioTexto} CLP`;
+      const dataAttrs = plan.esSoftware
+        ? `data-software-quote data-plan-quote="${nombreSeguro}" data-plan-price="${escapeHtml(precioParaQuote)}"`
+        : `data-plan-quote="${nombreSeguro}" data-plan-price="${escapeHtml(precioParaQuote)}"`;
+
+      const subtituloClass = plan.esSoftware ? 'plan-badge-hosting software-pill' : 'plan-badge-hosting';
+
+      card.innerHTML = `
+        ${badgeTopHtml}
+        <div class="plan-header">
+          <h3 class="plan-name">${nombreSeguro}</h3>
+          ${descuentoHtml}
+          <div class="plan-price-wrapper">
+            ${prefijoSeguro ? `<span class="plan-price-prefix">${prefijoSeguro}</span>` : ''}
+            <span class="plan-price">${precioTexto}</span>
+            <span class="plan-currency">CLP</span>
+          </div>
+          ${subtituloSeguro ? `<span class="${subtituloClass}">${subtituloSeguro}</span>` : ''}
+        </div>
+
+        <div class="plan-divider"></div>
+
+        <ul class="plan-features">
+          ${featuresHtml}
+        </ul>
+
+        <a href="${plan.esSoftware ? '#contacto' : '#'}" class="${btnClass}" ${dataAttrs}>
+          ${textoBotonSeguro}
+        </a>
+      `;
+
+      grid.appendChild(card);
+    });
+
+    // Re-enlazar los botones de WhatsApp recién renderizados con sus nuevos precios/nombres
+    initWhatsAppLinks();
+  } catch {
+    // Mantiene el HTML estático de index.html si falla la red
+  }
 }
 
 /**

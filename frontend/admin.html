@@ -217,6 +217,58 @@
       font-size: 0.8rem;
       text-transform: uppercase;
     }
+    .admin-planes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 1080px) {
+      .admin-planes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .admin-plan-card {
+      background: linear-gradient(160deg, rgba(11, 31, 58, 0.85) 0%, rgba(7, 20, 38, 0.96) 100%);
+      border: 1px solid var(--azul-borde);
+      border-radius: var(--radio-lg);
+      padding: 24px;
+    }
+    .admin-plan-card.recommended {
+      border-color: var(--celeste-brillante);
+      box-shadow: 0 0 24px rgba(25, 181, 254, 0.16);
+    }
+    .admin-discount-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: var(--radio-sm);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .feature-edit-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .feature-edit-row .form-input {
+      padding: 9px 12px;
+      font-size: 0.86rem;
+    }
+    .btn-remove-feat {
+      width: 34px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.12);
+      color: #EF4444;
+      cursor: pointer;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
   </style>
 </head>
 
@@ -278,6 +330,7 @@
     <!-- Pestañas -->
     <div class="admin-tabs">
       <button type="button" id="tab-btn-portafolio" class="btn btn-primary btn-sm">Proyectos del Portafolio</button>
+      <button type="button" id="tab-btn-planes" class="btn btn-secondary btn-sm">Planes y Precios (3 Fijos)</button>
       <button type="button" id="tab-btn-leads" class="btn btn-secondary btn-sm">Leads Recibidos (MySQL)</button>
     </div>
 
@@ -401,6 +454,23 @@
         </table>
       </div>
     </section>
+    <!-- SECCIÓN 3: GESTIÓN DE LOS 3 PLANES COMERCIALES -->
+    <section id="tab-planes" style="display: none;">
+      <div class="admin-panel-card" style="margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h2 style="font-size: 1.2rem; margin-bottom: 4px;">Planes Comerciales (Estrictamente 3 Tarjetas Fijas)</h2>
+          <p style="font-size: 0.88rem; color: var(--gris-texto); margin: 0;">
+            Edita precios en CLP, activa ofertas/descuentos y gestiona las características de cada uno de los 3 planes.
+          </p>
+        </div>
+        <a href="index.html#planes" target="_blank" class="btn btn-outline btn-sm">Ver Planes en la Web ↗</a>
+      </div>
+
+      <div id="admin-planes-grid" class="admin-planes-grid">
+        <p style="color: var(--gris-texto);">Cargando los 3 planes...</p>
+      </div>
+    </section>
+
   </main>
 
   <script type="module" src="js/admin.js"></script>

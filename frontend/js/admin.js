@@ -76,22 +76,32 @@ function initEventosLogin() {
 
 function initEventosTabs() {
   const btnPortafolio = document.getElementById('tab-btn-portafolio');
+  const btnPlanes = document.getElementById('tab-btn-planes');
   const btnLeads = document.getElementById('tab-btn-leads');
   const secPortafolio = document.getElementById('tab-portafolio');
+  const secPlanes = document.getElementById('tab-planes');
   const secLeads = document.getElementById('tab-leads');
 
+  const activarTab = (btnActivo, secActiva, displayStyle = 'block') => {
+    [btnPortafolio, btnPlanes, btnLeads].forEach((b) => {
+      if (b) b.className = b === btnActivo ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+    });
+    [secPortafolio, secPlanes, secLeads].forEach((s) => {
+      if (s) s.style.display = s === secActiva ? displayStyle : 'none';
+    });
+  };
+
   btnPortafolio?.addEventListener('click', () => {
-    btnPortafolio.className = 'btn btn-primary btn-sm';
-    btnLeads.className = 'btn btn-secondary btn-sm';
-    secPortafolio.style.display = 'grid';
-    secLeads.style.display = 'none';
+    activarTab(btnPortafolio, secPortafolio, 'grid');
+  });
+
+  btnPlanes?.addEventListener('click', async () => {
+    activarTab(btnPlanes, secPlanes, 'block');
+    await cargarPlanesAdmin();
   });
 
   btnLeads?.addEventListener('click', async () => {
-    btnLeads.className = 'btn btn-primary btn-sm';
-    btnPortafolio.className = 'btn btn-secondary btn-sm';
-    secPortafolio.style.display = 'none';
-    secLeads.style.display = 'block';
+    activarTab(btnLeads, secLeads, 'block');
     await cargarLeadsAdmin();
   });
 }
@@ -364,5 +374,218 @@ async function cargarLeadsAdmin() {
   } catch {
     tbody.innerHTML = '<tr><td colspan="5">Error cargando leads.</td></tr>';
   }
+}
+
+/* ============================================================
+   CRUD DE LOS 3 PLANES COMERCIALES FIJOS
+   ============================================================ */
+async function cargarPlanesAdmin() {
+  const grid = document.getElementById('admin-planes-grid');
+  if (!grid) return;
+
+  try {
+    const res = await fetch('/api/planes');
+    const data = await res.json();
+    const planes = data.planes || [];
+
+    if (planes.length === 0) {
+      grid.innerHTML = '<p style="color: var(--gris-texto);">No se pudieron cargar los planes.</p>';
+      return;
+    }
+
+    grid.innerHTML = '';
+
+    planes.forEach((plan) => {
+      const card = document.createElement('form');
+      card.className = `admin-plan-card ${plan.estiloTarjeta === 'recommended' ? 'recommended' : ''}`;
+      card.setAttribute('data-plan-id', plan.id);
+
+      const caracteristicasHtml = (plan.caracteristicas || [])
+        .map((feat) => crearFilaCaracteristicaHtml(feat))
+        .join('');
+
+      card.innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+          <span style="font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--celeste-brillante);">
+            Plan #${plan.id} (Fijo)
+          </span>
+          <span style="font-size: 0.74rem; color: var(--gris-texto);">
+            ${plan.estiloTarjeta === 'recommended' ? '⭐ Destacado' : plan.esSoftware ? '💻 Software' : '🌐 Sitio Web'}
+          </span>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label class="form-label">Nombre del Plan *</label>
+          <input type="text" class="form-input" name="nombre" value="${escapeHtml(plan.nombre)}" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 100px 1fr; gap: 10px; margin-bottom: 12px;">
+          <div class="form-group">
+            <label class="form-label">Prefijo</label>
+            <input type="text" class="form-input" name="prefijoPrecio" value="${escapeHtml(plan.prefijoPrecio)}" placeholder="Ej: desde">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Precio Final (CLP) *</label>
+            <input type="number" class="form-input" name="precio" value="${Number(plan.precio || 0)}" min="0" step="1000" required>
+          </div>
+        </div>
+
+        <div class="admin-discount-box">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 700; color: #34d399; cursor: pointer;">
+            <input type="checkbox" name="tieneDescuento" ${plan.tieneDescuento ? 'checked' : ''} style="width: 16px; height: 16px; accent-color: #10b981;">
+            Activar descuento / oferta
+          </label>
+          <div class="discount-fields" style="display: ${plan.tieneDescuento ? 'grid' : 'none'}; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+            <div class="form-group">
+              <label class="form-label" style="font-size: 0.76rem;">Precio Anterior (CLP)</label>
+              <input type="number" class="form-input" name="precioAnterior" value="${plan.precioAnterior ? Number(plan.precioAnterior) : ''}" min="0" step="1000" placeholder="Ej: 150000" style="padding: 8px 10px; font-size: 0.85rem;">
+            </div>
+            <div class="form-group">
+              <label class="form-label" style="font-size: 0.76rem;">Etiqueta Oferta</label>
+              <input type="text" class="form-input" name="etiquetaDescuento" value="${escapeHtml(plan.etiquetaDescuento)}" placeholder="Ej: 20% OFF" style="padding: 8px 10px; font-size: 0.85rem;">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label class="form-label">Cinta / Badge Superior</label>
+          <input type="text" class="form-input" name="badgeSuperior" value="${escapeHtml(plan.badgeSuperior)}" placeholder="Ej: Recomendado (o dejar vacío)">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label class="form-label">Subtítulo / Badge Inferior</label>
+          <input type="text" class="form-input" name="subtituloBadge" value="${escapeHtml(plan.subtituloBadge)}" placeholder="Ej: Hosting 1er año incluido gratis">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 14px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+            <label class="form-label" style="margin: 0;">Características del Plan</label>
+            <button type="button" class="btn btn-outline btn-sm btn-add-feat" style="padding: 4px 10px; font-size: 0.76rem;">+ Agregar</button>
+          </div>
+          <div class="features-list-editor">
+            ${caracteristicasHtml}
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label class="form-label">Texto del Botón</label>
+          <input type="text" class="form-input" name="textoBoton" value="${escapeHtml(plan.textoBoton)}" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-save-plan" style="width: 100%;">
+          Guardar Plan #${plan.id}
+        </button>
+      `;
+
+      // Toggle campos de descuento y auto-cálculo sugerido de % OFF
+      const chkDesc = card.querySelector('input[name="tieneDescuento"]');
+      const boxDesc = card.querySelector('.discount-fields');
+      const inputPrecio = card.querySelector('input[name="precio"]');
+      const inputPrecioAnt = card.querySelector('input[name="precioAnterior"]');
+      const inputEtiquetaDesc = card.querySelector('input[name="etiquetaDescuento"]');
+
+      chkDesc?.addEventListener('change', () => {
+        boxDesc.style.display = chkDesc.checked ? 'grid' : 'none';
+      });
+
+      const sugerirPorcentaje = () => {
+        const pActual = Number(inputPrecio.value);
+        const pAnt = Number(inputPrecioAnt.value);
+        if (pAnt > pActual && pActual > 0 && (!inputEtiquetaDesc.value.trim() || /^\d+% OFF$/i.test(inputEtiquetaDesc.value.trim()))) {
+          const pct = Math.round(((pAnt - pActual) / pAnt) * 100);
+          if (pct > 0) inputEtiquetaDesc.value = `${pct}% OFF`;
+        }
+      };
+
+      inputPrecioAnt?.addEventListener('input', sugerirPorcentaje);
+      inputPrecio?.addEventListener('input', sugerirPorcentaje);
+
+      // Agregar o quitar características dinámicamente
+      const featuresContainer = card.querySelector('.features-list-editor');
+      card.querySelector('.btn-add-feat')?.addEventListener('click', () => {
+        featuresContainer.insertAdjacentHTML('beforeend', crearFilaCaracteristicaHtml(''));
+        const inputs = featuresContainer.querySelectorAll('input[name="feat[]"]');
+        inputs[inputs.length - 1]?.focus();
+      });
+
+      featuresContainer?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-remove-feat');
+        if (!btn) return;
+        const rows = featuresContainer.querySelectorAll('.feature-edit-row');
+        if (rows.length <= 1) {
+          showToast('El plan debe conservar al menos una característica.', 'error');
+          return;
+        }
+        btn.closest('.feature-edit-row')?.remove();
+      });
+
+      // Guardar plan por PUT /api/planes/:id
+      card.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btnSubmit = card.querySelector('.btn-save-plan');
+        const textoOriginal = btnSubmit.textContent;
+
+        const caracteristicas = Array.from(card.querySelectorAll('input[name="feat[]"]'))
+          .map((inp) => inp.value.trim())
+          .filter(Boolean);
+
+        if (caracteristicas.length === 0) {
+          showToast('Agrega al menos una característica válida.', 'error');
+          return;
+        }
+
+        const payload = {
+          nombre: card.querySelector('input[name="nombre"]').value.trim(),
+          prefijoPrecio: card.querySelector('input[name="prefijoPrecio"]').value.trim(),
+          precio: Number(inputPrecio.value),
+          tieneDescuento: chkDesc.checked,
+          precioAnterior: chkDesc.checked && inputPrecioAnt.value ? Number(inputPrecioAnt.value) : null,
+          etiquetaDescuento: chkDesc.checked ? inputEtiquetaDesc.value.trim() : '',
+          badgeSuperior: card.querySelector('input[name="badgeSuperior"]').value.trim(),
+          subtituloBadge: card.querySelector('input[name="subtituloBadge"]').value.trim(),
+          estiloTarjeta: plan.estiloTarjeta,
+          esSoftware: plan.esSoftware,
+          textoBoton: card.querySelector('input[name="textoBoton"]').value.trim(),
+          caracteristicas
+        };
+
+        btnSubmit.disabled = true;
+        btnSubmit.textContent = 'Guardando...';
+
+        try {
+          const resPut = await fetch(`/api/planes/${plan.id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const dataPut = await resPut.json();
+
+          if (resPut.ok && dataPut.ok) {
+            showToast(dataPut.mensaje || 'Plan actualizado', 'success');
+          } else {
+            showToast(dataPut.error || 'Error al actualizar el plan', 'error');
+          }
+        } catch {
+          showToast('Error de red al guardar el plan', 'error');
+        } finally {
+          btnSubmit.disabled = false;
+          btnSubmit.textContent = textoOriginal;
+        }
+      });
+
+      grid.appendChild(card);
+    });
+  } catch {
+    grid.innerHTML = '<p style="color: #EF4444;">Error al cargar los planes.</p>';
+  }
+}
+
+function crearFilaCaracteristicaHtml(texto = '') {
+  return `
+    <div class="feature-edit-row">
+      <input type="text" class="form-input" name="feat[]" value="${escapeHtml(texto)}" placeholder="Describe una característica..." required>
+      <button type="button" class="btn-remove-feat" title="Quitar característica">×</button>
+    </div>
+  `;
 }
 

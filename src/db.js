@@ -9,8 +9,80 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const FALLBACK_LEADS_FILE = path.join(__dirname, '..', 'database', 'leads_respaldo.json');
 const FALLBACK_PORTAFOLIO_FILE = path.join(__dirname, '..', 'database', 'portafolio_respaldo.json');
+const FALLBACK_PLANES_FILE = path.join(__dirname, '..', 'database', 'planes_respaldo.json');
 
 let pool = null;
+
+/**
+ * 3 Planes fijos semilla (siempre serán estrictamente 3)
+ */
+const PLANES_SEMILLA = [
+  {
+    id: 1,
+    nombre: 'Plan inicial',
+    prefijo_precio: '',
+    precio: 120000,
+    tiene_descuento: 0,
+    precio_anterior: null,
+    etiqueta_descuento: '',
+    subtitulo_badge: 'Hosting 1er año incluido gratis',
+    badge_superior: '',
+    estilo_tarjeta: 'normal',
+    caracteristicas: [
+      'Sitio web profesional.',
+      'Diseño adaptable a celulares, tablets y computadores.',
+      'Secciones informativas según las necesidades del negocio.',
+      'Formulario de contacto.',
+      'Configuración inicial para publicar el sitio.',
+      'Hosting incluido gratis durante el primer año.'
+    ],
+    texto_boton: 'Cotizar este plan',
+    es_software: 0
+  },
+  {
+    id: 2,
+    nombre: 'Plan profesional',
+    prefijo_precio: '',
+    precio: 180000,
+    tiene_descuento: 0,
+    precio_anterior: null,
+    etiqueta_descuento: '',
+    subtitulo_badge: 'Hosting 1er año incluido gratis',
+    badge_superior: 'Recomendado',
+    estilo_tarjeta: 'recommended',
+    caracteristicas: [
+      'Sitio web personalizado con mayor profundidad visual.',
+      'Diseño orientado a la identidad de la empresa.',
+      'Secciones adicionales según el proyecto.',
+      'Integración de botones de WhatsApp y formularios.',
+      'Optimización básica para motores de búsqueda (SEO).',
+      'Hosting incluido gratis durante el primer año.'
+    ],
+    texto_boton: 'Cotizar este plan',
+    es_software: 0
+  },
+  {
+    id: 3,
+    nombre: 'Software a medida',
+    prefijo_precio: 'desde',
+    precio: 250000,
+    tiene_descuento: 0,
+    precio_anterior: null,
+    etiqueta_descuento: '',
+    subtitulo_badge: 'Sistema operativo para empresas',
+    badge_superior: 'No es una web · Es Software',
+    estilo_tarjeta: 'software',
+    caracteristicas: [
+      'Desarrollo de software de gestión: ERP, CRM, inventarios o control interno.',
+      'Base de datos relacional segura (PostgreSQL / MySQL) y lógica de negocio privada.',
+      'Panel de administración con cuentas de usuario, roles y permisos de acceso.',
+      'Automatización de procesos: reportes automáticos en PDF/Excel y notificaciones.',
+      'Puesta en marcha en servidor y soporte técnico directo conmigo.'
+    ],
+    texto_boton: 'Cotizar software a medida',
+    es_software: 1
+  }
+];
 
 /**
  * Proyectos semilla iniciales (se cargan automáticamente si la base está vacía)
@@ -182,7 +254,52 @@ export async function inicializarBaseDeDatos() {
       console.log('✓ [MySQL]: Proyectos iniciales del portafolio cargados.');
     }
 
-    console.log('✓ [MySQL]: Tablas `leads_contacto` y `portafolio_proyectos` verificadas.');
+    await dbPool.execute(`
+      CREATE TABLE IF NOT EXISTS planes_servicios (
+        id INT PRIMARY KEY,
+        nombre VARCHAR(100) NOT NULL,
+        prefijo_precio VARCHAR(30) DEFAULT '',
+        precio INT NOT NULL DEFAULT 0,
+        tiene_descuento TINYINT(1) DEFAULT 0,
+        precio_anterior INT DEFAULT NULL,
+        etiqueta_descuento VARCHAR(40) DEFAULT '',
+        subtitulo_badge VARCHAR(120) DEFAULT '',
+        badge_superior VARCHAR(80) DEFAULT '',
+        estilo_tarjeta ENUM('normal', 'recommended', 'software') DEFAULT 'normal',
+        caracteristicas JSON NOT NULL,
+        texto_boton VARCHAR(80) DEFAULT 'Cotizar este plan',
+        es_software TINYINT(1) DEFAULT 0,
+        actualizado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    const [planesRows] = await dbPool.execute('SELECT COUNT(*) AS total FROM planes_servicios');
+    if (planesRows[0].total === 0) {
+      for (const plan of PLANES_SEMILLA) {
+        await dbPool.execute(
+          `INSERT INTO planes_servicios (id, nombre, prefijo_precio, precio, tiene_descuento, precio_anterior, etiqueta_descuento, subtitulo_badge, badge_superior, estilo_tarjeta, caracteristicas, texto_boton, es_software)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            plan.id,
+            plan.nombre,
+            plan.prefijo_precio,
+            plan.precio,
+            plan.tiene_descuento,
+            plan.precio_anterior,
+            plan.etiqueta_descuento,
+            plan.subtitulo_badge,
+            plan.badge_superior,
+            plan.estilo_tarjeta,
+            JSON.stringify(plan.caracteristicas),
+            plan.texto_boton,
+            plan.es_software
+          ]
+        );
+      }
+      console.log('✓ [MySQL]: Los 3 planes comerciales semilla fueron cargados.');
+    }
+
+    console.log('✓ [MySQL]: Tablas `leads_contacto`, `portafolio_proyectos` y `planes_servicios` verificadas.');
   } catch (error) {
     console.warn(`⚠️ [MySQL]: No se pudo conectar a MySQL (${error.message}). Operando con almacenamiento local en database/*.json.`);
   }
@@ -448,4 +565,161 @@ export async function eliminarProyectoPortafolio(id) {
   const filtrada = lista.filter((p) => Number(p.id) !== numId);
   await escribirPortafolioJsonFallback(filtrada);
   return true;
+}
+
+/* ============================================================
+   GESTIÓN DE PLANES COMERCIALES (ESTRICTAMENTE 3 PLANES FIJOS)
+   ============================================================ */
+async function leerPlanesJsonFallback() {
+  try {
+    const contenido = await fs.readFile(FALLBACK_PLANES_FILE, 'utf-8');
+    const parsed = JSON.parse(contenido);
+    if (Array.isArray(parsed) && parsed.length === 3) return parsed;
+  } catch {
+    // Crear semilla inicial
+  }
+  await fs.mkdir(path.dirname(FALLBACK_PLANES_FILE), { recursive: true });
+  await fs.writeFile(FALLBACK_PLANES_FILE, JSON.stringify(PLANES_SEMILLA, null, 2), 'utf-8');
+  return [...PLANES_SEMILLA];
+}
+
+async function escribirPlanesJsonFallback(lista) {
+  await fs.mkdir(path.dirname(FALLBACK_PLANES_FILE), { recursive: true });
+  await fs.writeFile(FALLBACK_PLANES_FILE, JSON.stringify(lista.slice(0, 3), null, 2), 'utf-8');
+}
+
+function normalizarPlan(row) {
+  let caracteristicas = [];
+  if (Array.isArray(row.caracteristicas)) {
+    caracteristicas = row.caracteristicas;
+  } else if (typeof row.caracteristicas === 'string' && row.caracteristicas.trim()) {
+    try {
+      caracteristicas = JSON.parse(row.caracteristicas);
+    } catch {
+      caracteristicas = [];
+    }
+  }
+
+  return {
+    id: Number(row.id),
+    nombre: row.nombre || '',
+    prefijoPrecio: row.prefijo_precio ?? row.prefijoPrecio ?? '',
+    precio: Number(row.precio || 0),
+    tieneDescuento: Boolean(row.tiene_descuento ?? row.tieneDescuento),
+    precioAnterior: row.precio_anterior !== null && row.precio_anterior !== undefined
+      ? Number(row.precio_anterior)
+      : (row.precioAnterior !== null && row.precioAnterior !== undefined ? Number(row.precioAnterior) : null),
+    etiquetaDescuento: row.etiqueta_descuento ?? row.etiquetaDescuento ?? '',
+    subtituloBadge: row.subtitulo_badge ?? row.subtituloBadge ?? '',
+    badgeSuperior: row.badge_superior ?? row.badgeSuperior ?? '',
+    estiloTarjeta: row.estilo_tarjeta || row.estiloTarjeta || 'normal',
+    caracteristicas: Array.isArray(caracteristicas) ? caracteristicas : [],
+    textoBoton: row.texto_boton || row.textoBoton || 'Cotizar este plan',
+    esSoftware: Boolean(row.es_software ?? row.esSoftware)
+  };
+}
+
+export async function listarPlanes() {
+  try {
+    const dbPool = await obtenerPool();
+    if (dbPool) {
+      const [rows] = await dbPool.execute(
+        'SELECT * FROM planes_servicios WHERE id IN (1, 2, 3) ORDER BY id ASC LIMIT 3'
+      );
+      if (rows.length === 3) {
+        return rows.map(normalizarPlan);
+      }
+    }
+  } catch {
+    // Fallback a JSON
+  }
+
+  const lista = await leerPlanesJsonFallback();
+  return lista.slice(0, 3).sort((a, b) => a.id - b.id).map(normalizarPlan);
+}
+
+export async function obtenerPlanPorId(id) {
+  const numId = Number(id);
+  if (![1, 2, 3].includes(numId)) return null;
+
+  try {
+    const dbPool = await obtenerPool();
+    if (dbPool) {
+      const [rows] = await dbPool.execute('SELECT * FROM planes_servicios WHERE id = ?', [numId]);
+      if (rows[0]) return normalizarPlan(rows[0]);
+    }
+  } catch {
+    // Fallback
+  }
+
+  const lista = await leerPlanesJsonFallback();
+  const encontrado = lista.find((p) => Number(p.id) === numId);
+  return encontrado ? normalizarPlan(encontrado) : null;
+}
+
+export async function actualizarPlan(id, datos) {
+  const numId = Number(id);
+  if (![1, 2, 3].includes(numId)) return null;
+
+  const caracteristicasArray = Array.isArray(datos.caracteristicas)
+    ? datos.caracteristicas.map((c) => String(c).trim()).filter(Boolean)
+    : [];
+
+  const precioNum = Math.max(0, Math.round(Number(datos.precio) || 0));
+  const tieneDescuento = datos.tieneDescuento ? 1 : 0;
+  const precioAnteriorNum =
+    tieneDescuento && datos.precioAnterior !== null && datos.precioAnterior !== '' && Number(datos.precioAnterior) > 0
+      ? Math.round(Number(datos.precioAnterior))
+      : null;
+
+  try {
+    const dbPool = await obtenerPool();
+    if (dbPool) {
+      await dbPool.execute(
+        `UPDATE planes_servicios
+         SET nombre = ?, prefijo_precio = ?, precio = ?, tiene_descuento = ?, precio_anterior = ?, etiqueta_descuento = ?, subtitulo_badge = ?, badge_superior = ?, estilo_tarjeta = ?, caracteristicas = ?, texto_boton = ?, es_software = ?
+         WHERE id = ?`,
+        [
+          datos.nombre.trim(),
+          (datos.prefijoPrecio || '').trim(),
+          precioNum,
+          tieneDescuento,
+          precioAnteriorNum,
+          (datos.etiquetaDescuento || '').trim(),
+          (datos.subtituloBadge || '').trim(),
+          (datos.badgeSuperior || '').trim(),
+          ['normal', 'recommended', 'software'].includes(datos.estiloTarjeta) ? datos.estiloTarjeta : 'normal',
+          JSON.stringify(caracteristicasArray),
+          (datos.textoBoton || 'Cotizar este plan').trim(),
+          datos.esSoftware ? 1 : 0,
+          numId
+        ]
+      );
+      return await obtenerPlanPorId(numId);
+    }
+  } catch (err) {
+    console.warn('⚠️ [MySQL]: Actualizando plan en JSON fallback:', err.message);
+  }
+
+  const lista = await leerPlanesJsonFallback();
+  const idx = lista.findIndex((p) => Number(p.id) === numId);
+  if (idx === -1) return null;
+
+  lista[idx] = {
+    ...lista[idx],
+    nombre: datos.nombre.trim(),
+    prefijo_precio: (datos.prefijoPrecio || '').trim(),
+    precio: precioNum,
+    tiene_descuento: tieneDescuento,
+    precio_anterior: precioAnteriorNum,
+    etiqueta_descuento: (datos.etiquetaDescuento || '').trim(),
+    subtitulo_badge: (datos.subtituloBadge || '').trim(),
+    badge_superior: (datos.badgeSuperior || '').trim(),
+    estilo_tarjeta: ['normal', 'recommended', 'software'].includes(datos.estiloTarjeta) ? datos.estiloTarjeta : 'normal',
+    caracteristicas: caracteristicasArray,
+    texto_boton: (datos.textoBoton || 'Cotizar este plan').trim(),
+    es_software: datos.esSoftware ? 1 : 0
+  };
+  await escribirPlanesJsonFallback(lista);
+  return normalizarPlan(lista[idx]);
 }
