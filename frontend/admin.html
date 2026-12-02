@@ -4,14 +4,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel Autoadministrable · Portafolio & Leads | Diego Luque</title>
+  <title>Panel Autoadministrable · Portafolio, Precios & Leads | Diego Luque</title>
   <meta name="robots" content="noindex, nofollow">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/webp" href="/assets/LOGO-DL.webp">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-dl.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <script src="js/theme.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet">
 
   <link rel="stylesheet" href="css/variables.css">
@@ -20,36 +23,146 @@
   <link rel="stylesheet" href="css/responsive.css">
 
   <style>
-    .admin-wrapper {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 40px 20px 80px 20px;
+    /* ============================================================
+       ESTILOS DEL PANEL ADMINISTRATIVO (ADAPTABLES LIGHT / DARK)
+       ============================================================ */
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
     }
 
+    .admin-wrapper {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 32px 20px 80px 20px;
+    }
+
+    /* TOPBAR DE NAVEGACIÓN Y ACCIONES */
     .admin-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 16px;
-      padding: 18px 24px;
-      background: rgba(11, 31, 58, 0.85);
-      border: 1px solid var(--azul-borde);
+      padding: 16px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
       border-radius: var(--radio-lg);
-      margin-bottom: 32px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-card);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .admin-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-primary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radio-pill);
+      letter-spacing: 0.02em;
+    }
+
+    .admin-topbar-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-logout-danger {
+      background: transparent;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #EF4444;
+      font-weight: 600;
+      border-radius: var(--radio-md);
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all var(--transicion-rapida);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-logout-danger:hover {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: #EF4444;
+    }
+
+    /* TARJETA DE LOGIN */
     .login-card {
       max-width: 420px;
       margin: 80px auto;
-      background: linear-gradient(160deg, rgba(14, 38, 71, 0.85) 0%, rgba(7, 20, 38, 0.95) 100%);
-      border: 1px solid var(--azul-borde);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
       border-radius: var(--radio-lg);
-      padding: 36px 30px;
-      box-shadow: var(--sombra-card);
+      padding: 40px 32px;
+      box-shadow: var(--shadow-card);
     }
 
+    .login-card .brand-isotipo-dl {
+      width: 58px;
+      height: 58px;
+    }
+
+    /* PESTAÑAS SEGMENTADAS (PILL TABS) */
+    .admin-tabs {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 4px;
+      border-radius: var(--radio-pill);
+      gap: 4px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 28px;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .admin-tabs .btn {
+      border-radius: var(--radio-pill) !important;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 18px;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transicion-rapida);
+      white-space: nowrap;
+    }
+
+    .admin-tabs .btn-primary {
+      background: var(--accent-primary) !important;
+      color: #FFFFFF !important;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .admin-tabs .btn-secondary {
+      background: transparent !important;
+      color: var(--text-secondary) !important;
+      box-shadow: none !important;
+    }
+
+    .admin-tabs .btn-secondary:hover {
+      background: var(--accent-soft) !important;
+      color: var(--text-primary) !important;
+    }
+
+    /* LAYOUT DEL PANEL */
     .admin-layout {
       display: grid;
       grid-template-columns: 420px 1fr;
@@ -64,25 +177,79 @@
     }
 
     .admin-panel-card {
-      background: linear-gradient(160deg, rgba(11, 31, 58, 0.8) 0%, rgba(7, 20, 38, 0.95) 100%);
-      border: 1px solid var(--azul-borde);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
       border-radius: var(--radio-lg);
       padding: 28px;
+      box-shadow: var(--shadow-card);
     }
 
+    .admin-panel-card h2 {
+      color: var(--text-primary);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    /* FORMULARIOS & CONTROLES */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: var(--radio-sm);
+      padding: 10px 13px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      transition: all var(--transicion-rapida);
+      box-sizing: border-box;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.65;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: var(--bg-card);
+    }
+
+    /* SUBIDA DE IMÁGENES & SLOTS PREVIEW */
     .upload-dropzone {
-      border: 2px dashed rgba(25, 181, 254, 0.4);
-      background: rgba(7, 20, 38, 0.6);
+      display: block;
+      border: 2px dashed var(--border-hover);
+      background: var(--bg-elevated);
       border-radius: var(--radio-md);
-      padding: 20px;
+      padding: 22px 16px;
       text-align: center;
       cursor: pointer;
       transition: all var(--transicion-rapida);
     }
 
-    .upload-dropzone:hover {
-      border-color: var(--celeste-brillante);
-      background: rgba(25, 181, 254, 0.08);
+    .upload-dropzone:hover,
+    .upload-dropzone.drag-over {
+      border-color: var(--accent-primary);
+      background: var(--accent-soft);
     }
 
     .preview-slots-grid {
@@ -97,14 +264,15 @@
       aspect-ratio: 4 / 3;
       border-radius: 8px;
       overflow: hidden;
-      border: 1px solid rgba(25, 181, 254, 0.3);
-      background: #040e1b;
+      border: 1px solid var(--border-color);
+      background: var(--bg-elevated);
     }
 
     .preview-slot img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .preview-slot-remove {
@@ -114,7 +282,7 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: rgba(239, 68, 68, 0.9);
+      background: rgba(239, 68, 68, 0.92);
       color: #fff;
       border: none;
       cursor: pointer;
@@ -123,6 +291,198 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      transition: transform var(--transicion-rapida);
+    }
+
+    .preview-slot-remove:hover {
+      transform: scale(1.1);
+    }
+
+    .preview-slot-crop {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 99px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: background-color var(--transicion-rapida), transform var(--transicion-rapida);
+    }
+
+    .preview-slot-crop:hover {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      transform: scale(1.04);
+    }
+
+    /* MODAL INTERACTIVO DE ENCUADRE 4:3 */
+    .crop-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(8, 13, 24, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .crop-modal-backdrop.open {
+      display: flex;
+    }
+
+    .crop-modal-card {
+      width: 100%;
+      max-width: 600px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radio-lg);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .crop-modal-header {
+      padding: 18px 22px 14px 22px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .crop-modal-header h3 {
+      margin: 0 0 4px 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .crop-modal-header p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .crop-modal-body {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .crop-stage {
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 4 / 3;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #081430;
+      border: 2px solid var(--accent-primary);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .crop-stage.dragging {
+      cursor: grabbing;
+    }
+
+    .crop-stage img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      max-width: none;
+      max-height: none;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      will-change: transform;
+    }
+
+    .crop-grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+      background-size: 33.333% 33.333%;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .crop-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .crop-zoom-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .crop-zoom-group input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    .crop-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .crop-preset-btn {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border-radius: var(--radio-pill);
+      border: 1px solid var(--border-color);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all var(--transicion-rapida);
+    }
+
+    .crop-preset-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+
+    .crop-modal-footer {
+      padding: 14px 22px 18px 22px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .preview-slot-badge {
@@ -133,10 +493,13 @@
       font-weight: 700;
       padding: 2px 6px;
       border-radius: 4px;
-      background: rgba(4, 14, 27, 0.85);
-      color: var(--celeste-brillante);
+      background: rgba(15, 23, 42, 0.85);
+      color: #FFFFFF;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
 
+    /* LISTA DE PROYECTOS PUBLICADOS */
     .admin-projects-list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -144,41 +507,52 @@
     }
 
     .admin-proj-item {
-      background: rgba(7, 20, 38, 0.85);
-      border: 1px solid var(--azul-borde);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
       border-radius: var(--radio-md);
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transicion-rapida), box-shadow var(--transicion-rapida), border-color var(--transicion-rapida);
+    }
+
+    .admin-proj-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--border-hover);
     }
 
     .admin-proj-thumb {
       aspect-ratio: 4 / 3;
-      background: #040e1b;
+      background: var(--bg-elevated);
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-bottom: 1px solid rgba(25, 181, 254, 0.12);
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
     }
 
     .admin-proj-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .admin-proj-count {
       position: absolute;
       bottom: 8px;
       right: 8px;
-      background: rgba(4, 14, 27, 0.88);
-      border: 1px solid rgba(25, 181, 254, 0.35);
-      color: var(--celeste-brillante);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--accent-primary);
       font-size: 0.72rem;
       font-weight: 700;
       padding: 3px 9px;
-      border-radius: 99px;
+      border-radius: var(--radio-pill);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
     .admin-proj-body {
@@ -188,149 +562,777 @@
       flex-grow: 1;
     }
 
-    .admin-tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 24px;
+    .admin-proj-body h3 {
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 4px 0 8px 0;
     }
 
+    .admin-proj-body p {
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      flex-grow: 1;
+    }
+
+    /* LOGO PREVIEW & CONTROL BARRA HERO */
+    .logo-upload-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radio-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color var(--transicion-rapida), background-color var(--transicion-rapida);
+    }
+
+    .logo-upload-box.drag-over {
+      border-color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+
+    .logo-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-preview-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: var(--radio-md);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background-color: #1e293b;
+      background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.08) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.08) 75%);
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+
+    .logo-preview-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-preview-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .logo-file-status {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .logo-file-status.has-logo {
+      color: var(--accent-tech);
+    }
+
+    .logo-hero-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radio-sm);
+      background: rgba(8, 20, 48, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(241, 245, 249, 0.95);
+      font-family: 'Montserrat', 'Inter', system-ui, sans-serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .logo-hero-preview img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .logo-fallback-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #38BDF8;
+      font-style: normal;
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+
+    .logo-upload-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-toggle-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radio-sm);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .hero-toggle-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .hero-toggle-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--accent-primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .hero-bar-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radio-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .admin-proj-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0 8px 0;
+    }
+
+    .admin-proj-title-row h3 {
+      margin: 0;
+    }
+
+    .admin-proj-logo-chip {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #081430;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .admin-proj-logo-chip img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    .btn-hero-toggle {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radio-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all var(--transicion-rapida);
+    }
+
+    .btn-hero-toggle:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .btn-hero-toggle.is-active {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #059669;
+    }
+
+    [data-theme="dark"] .btn-hero-toggle.is-active {
+      color: #34D399;
+    }
+
+    .btn-hero-toggle:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    /* TABLA DE LEADS */
     .leads-table-wrap {
       overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radio-md);
+      background: var(--bg-card);
     }
 
     .leads-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .leads-table th,
     .leads-table td {
-      padding: 12px 14px;
+      padding: 14px 16px;
       text-align: left;
-      border-bottom: 1px solid rgba(25, 181, 254, 0.12);
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-primary);
     }
 
     .leads-table th {
-      color: var(--celeste-brillante);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
+
+    .leads-table tbody tr:hover td {
+      background: var(--accent-subtle);
+    }
+
+    /* CRUD DE PLANES COMERCIALES */
     .admin-planes-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 22px;
       align-items: start;
     }
+
     @media (max-width: 1080px) {
       .admin-planes-grid {
         grid-template-columns: 1fr;
       }
     }
+
     .admin-plan-card {
-      background: linear-gradient(160deg, rgba(11, 31, 58, 0.85) 0%, rgba(7, 20, 38, 0.96) 100%);
-      border: 1px solid var(--azul-borde);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
       border-radius: var(--radio-lg);
       padding: 24px;
+      box-shadow: var(--shadow-card);
+      transition: all var(--transicion-normal);
     }
+
     .admin-plan-card.recommended {
-      border-color: var(--celeste-brillante);
-      box-shadow: 0 0 24px rgba(25, 181, 254, 0.16);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-card);
     }
+
     .admin-discount-box {
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: var(--accent-tech-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
       border-radius: var(--radio-sm);
       padding: 12px;
       margin-bottom: 14px;
     }
+
     .feature-edit-row {
       display: flex;
       gap: 8px;
       align-items: center;
       margin-bottom: 8px;
     }
+
     .feature-edit-row .form-input {
-      padding: 9px 12px;
-      font-size: 0.86rem;
+      padding: 8px 12px;
+      font-size: 0.85rem;
     }
+
     .btn-remove-feat {
-      width: 34px;
-      height: 36px;
+      width: 32px;
+      height: 34px;
       flex-shrink: 0;
-      border-radius: 8px;
+      border-radius: 6px;
       border: 1px solid rgba(239, 68, 68, 0.4);
-      background: rgba(239, 68, 68, 0.12);
+      background: rgba(239, 68, 68, 0.08);
       color: #EF4444;
       cursor: pointer;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: all var(--transicion-rapida);
+    }
+
+    .btn-remove-feat:hover {
+      background: #EF4444;
+      color: #fff;
+    }
+
+    /* SUB-PESTAÑAS Y MEJORAS UX EN PLANES */
+    .admin-planes-header-card {
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .admin-planes-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .admin-planes-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radio-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-primary);
+    }
+
+    .admin-stat-pill.is-teal {
+      background: var(--accent-tech-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--accent-tech);
+    }
+
+    .admin-hosting-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radio-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .admin-hosting-banner strong {
+      color: var(--text-primary);
+    }
+
+    .admin-subtabs {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 4px;
+      border-radius: var(--radio-pill);
+      gap: 4px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card);
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .admin-subtab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--radio-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transicion-rapida);
+    }
+
+    .admin-subtab-btn:hover {
+      background: var(--accent-soft);
+      color: var(--text-primary);
+    }
+
+    .admin-subtab-btn.active {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .admin-planes-b2b-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .admin-planes-b2b-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .admin-plan-card.is-dirty {
+      border-color: #F59E0B;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2), var(--shadow-card);
+    }
+
+    .plan-dirty-badge {
+      display: none;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radio-pill);
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #D97706;
+    }
+
+    [data-theme="dark"] .plan-dirty-badge {
+      color: #FBBF24;
+    }
+
+    .admin-plan-card.is-dirty .plan-dirty-badge {
+      display: inline-flex;
+    }
+
+    .plan-price-preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radio-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+    }
+
+    .plan-quote-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radio-pill);
+      background: var(--accent-tech-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--accent-tech);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .btn-move-feat {
+      width: 28px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transicion-rapida);
+    }
+
+    .btn-move-feat:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+
+    /* ============================================================
+       PESTAÑA CLIENTES, RENOVACIONES Y BITÁCORA
+       ============================================================ */
+    .clientes-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .clientes-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .clientes-kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radio-md);
+      padding: 16px 18px;
+    }
+
+    .clientes-kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .clientes-kpi-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .clientes-kpi-val.is-green { color: #10B981; }
+    .clientes-kpi-val.is-amber { color: #F59E0B; }
+    .clientes-kpi-val.is-red { color: #EF4444; }
+
+    .clientes-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .clientes-filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .clientes-filters .form-input,
+    .clientes-filters .form-select {
+      max-width: 220px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+    }
+
+    .cliente-status-pill,
+    .cliente-due-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cliente-status-pill.is-prod { background: rgba(16, 185, 129, 0.14); color: #10B981; }
+    .cliente-status-pill.is-dev { background: rgba(59, 130, 246, 0.14); color: #38BDF8; }
+    .cliente-status-pill.is-warn { background: rgba(245, 158, 11, 0.16); color: #F59E0B; }
+    .cliente-status-pill.is-down { background: rgba(239, 68, 68, 0.15); color: #EF4444; }
+
+    .cliente-due-pill.is-ok { background: rgba(16, 185, 129, 0.14); color: #10B981; }
+    .cliente-due-pill.is-soon { background: rgba(245, 158, 11, 0.16); color: #F59E0B; }
+    .cliente-due-pill.is-overdue { background: rgba(239, 68, 68, 0.18); color: #EF4444; }
+
+    .cliente-actions-cell {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cliente-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 2500;
+    }
+
+    .cliente-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .cliente-modal-card {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radio-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .cliente-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .cliente-form-grid { grid-template-columns: 1fr; }
+    }
+
+    .bitacora-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 320px;
+      overflow-y: auto;
+      margin-top: 14px;
+    }
+
+    .bitacora-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-primary);
+      border-radius: var(--radio-sm);
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .bitacora-item-meta {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .bitacora-tipo-badge {
+      font-weight: 700;
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+      padding: 1px 7px;
+      border-radius: 99px;
     }
   </style>
 </head>
 
 <body>
+  <!-- Rejilla Tecnológica de Fondo -->
   <div class="grid-overlay" aria-hidden="true"></div>
 
   <!-- VISTA DE LOGIN -->
   <section id="login-view" class="login-card" style="display: none;">
-    <div style="text-align: center; margin-bottom: 24px;">
-      <div class="brand-badge-icon" style="margin: 0 auto 12px auto;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <polyline points="16 18 22 12 16 6"></polyline>
-          <polyline points="8 6 2 12 8 18"></polyline>
-        </svg>
+    <div style="text-align: center; margin-bottom: 26px;">
+      <div style="margin: 0 auto 14px auto; display: inline-flex; align-items: center; justify-content: center;">
+        <img src="/assets/LOGO-DL.webp" alt="Logo Diego Luque" class="brand-isotipo-dl" width="40" height="40">
       </div>
-      <h1 style="font-size: 1.45rem;">Panel Autoadministrable</h1>
-      <p style="font-size: 0.9rem; color: var(--gris-texto);">Gestión de Portafolio WebP (4:3) & Leads</p>
+      <h1 style="font-size: 1.45rem; font-weight: 800; margin: 0 0 6px 0; color: var(--text-primary);">Panel Autoadministrable</h1>
+      <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0;">Gestión de Portafolio WebP (4:3), Planes & Leads</p>
     </div>
 
     <form id="login-form">
       <div class="form-group" style="margin-bottom: 16px;">
         <label for="admin-user" class="form-label">Usuario</label>
-        <input type="text" id="admin-user" class="form-input" placeholder="usuario" required>
+        <input type="text" id="admin-user" class="form-input" placeholder="usuario" required autocomplete="username">
       </div>
       <div class="form-group" style="margin-bottom: 22px;">
         <label for="admin-pass" class="form-label">Contraseña</label>
-        <input type="password" id="admin-pass" class="form-input" placeholder="••••••••" required>
+        <input type="password" id="admin-pass" class="form-input" placeholder="••••••••" required autocomplete="current-password">
       </div>
       <button type="submit" class="btn btn-primary" style="width: 100%;">Ingresar al Panel</button>
     </form>
-    <div style="text-align: center; margin-top: 18px;">
-      <a href="index.html" style="font-size: 0.85rem; color: var(--gris-texto);">← Volver al sitio público</a>
+    <div style="text-align: center; margin-top: 20px;">
+      <a href="/" style="font-size: 0.85rem; color: var(--text-secondary); text-decoration: none;">← Volver al sitio público</a>
     </div>
   </section>
 
   <!-- VISTA DEL PANEL ADMINISTRATIVO -->
   <main id="dashboard-view" class="admin-wrapper" style="display: none;">
+    <!-- TOPBAR -->
     <header class="admin-topbar">
-      <div style="display: flex; align-items: center; gap: 14px;">
-        <div class="brand-badge-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
+      <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <a href="/" class="admin-brand" aria-label="Ir a Inicio">
+          <img src="/assets/LOGO-DL.webp" alt="Logo Diego Luque" class="brand-isotipo-dl" width="40" height="40">
+          <div class="brand-text-stack">
+            <span class="brand-title">Diego Luque</span>
+            <span class="brand-subtitle-tag">Panel de Administración</span>
+          </div>
+        </a>
+        <span class="admin-brand-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
           </svg>
-        </div>
-        <div>
-          <h1 style="font-size: 1.25rem; margin: 0;">Administrador · DiegoLuque.cl</h1>
-          <span style="font-size: 0.8rem; color: var(--celeste-brillante);">Conversión automática a WebP · Proporción
-            exacta 4:3 (1200×900 px)</span>
-        </div>
+          WebP Auto (4:3)
+        </span>
       </div>
 
-      <div style="display: flex; gap: 10px; align-items: center;">
-        <a href="index.html#portafolio" target="_blank" class="btn btn-secondary btn-sm">Ver Portafolio en Vivo ↗</a>
-        <button type="button" id="btn-logout" class="btn btn-outline btn-sm">Cerrar Sesión</button>
+      <div class="admin-topbar-actions">
+        <!-- Selector de tema -->
+        <div class="theme-switcher" role="group" aria-label="Selector de tema">
+          <button type="button" class="theme-btn" data-theme-value="light" title="Modo claro" aria-label="Modo claro" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+          <button type="button" class="theme-btn" data-theme-value="dark" title="Modo oscuro" aria-label="Modo oscuro" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+
+        <a href="/#portafolio" target="_blank" class="btn btn-secondary btn-sm">Ver Portafolio en Vivo ↗</a>
+        <button type="button" id="btn-logout" class="btn-logout-danger">Cerrar Sesión</button>
       </div>
     </header>
 
-    <!-- Pestañas -->
+    <!-- Pestañas de navegación -->
     <div class="admin-tabs">
       <button type="button" id="tab-btn-portafolio" class="btn btn-primary btn-sm">Proyectos del Portafolio</button>
-      <button type="button" id="tab-btn-planes" class="btn btn-secondary btn-sm">Planes y Precios (3 Fijos)</button>
+      <button type="button" id="tab-btn-planes" class="btn btn-secondary btn-sm">Planes y Precios (3 Web + 4 B2B)</button>
+      <button type="button" id="tab-btn-clientes" class="btn btn-secondary btn-sm">Clientes &amp; Renovaciones</button>
       <button type="button" id="tab-btn-leads" class="btn btn-secondary btn-sm">Leads Recibidos (MySQL)</button>
     </div>
 
@@ -338,77 +1340,114 @@
     <section id="tab-portafolio" class="admin-layout">
       <!-- Formulario Crear / Editar Proyecto -->
       <div class="admin-panel-card">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
-          <h2 id="form-modal-title" style="font-size: 1.2rem;">Nuevo Proyecto</h2>
-          <button type="button" id="btn-cancel-edit" class="btn btn-secondary btn-sm" style="display: none;">Cancelar
-            edición</button>
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+          <h2 id="form-modal-title">Nuevo Proyecto</h2>
+          <button type="button" id="btn-cancel-edit" class="btn btn-secondary btn-sm" style="display: none;">Cancelar edición</button>
         </div>
 
         <form id="portfolio-form">
           <input type="hidden" id="proy-id" value="">
 
-          <div class="form-group" style="margin-bottom: 14px;">
+          <div class="form-group">
             <label for="proy-titulo" class="form-label">Título del Proyecto *</label>
-            <input type="text" id="proy-titulo" class="form-input" placeholder="Ej: Sistema ERP Crematorio Mascotas"
-              required>
+            <input type="text" id="proy-titulo" class="form-input" placeholder="Ej: Sistema ERP Crematorio Mascotas" required>
           </div>
 
           <div style="display: grid; grid-template-columns: 1fr 110px; gap: 12px; margin-bottom: 14px;">
-            <div class="form-group">
+            <div class="form-group" style="margin: 0;">
               <label for="proy-categoria" class="form-label">Categoría *</label>
-              <input type="text" id="proy-categoria" class="form-input" placeholder="Ej: Software a Medida"
-                value="Software a Medida" required>
+              <input type="text" id="proy-categoria" class="form-input" placeholder="Ej: Software a Medida" value="Software a Medida" required>
             </div>
-            <div class="form-group">
+            <div class="form-group" style="margin: 0;">
               <label for="proy-orden" class="form-label">Orden</label>
               <input type="number" id="proy-orden" class="form-input" value="1" min="1">
             </div>
           </div>
 
-          <div class="form-group" style="margin-bottom: 14px;">
+          <div class="form-group">
             <label for="proy-etiqueta" class="form-label">Subtítulo / Etiqueta Técnica</label>
-            <input type="text" id="proy-etiqueta" class="form-input"
-              placeholder="Ej: ERP · Trazabilidad & Certificados">
+            <input type="text" id="proy-etiqueta" class="form-input" placeholder="Ej: ERP · Trazabilidad & Certificados">
           </div>
 
-          <div class="form-group" style="margin-bottom: 14px;">
+          <div class="form-group">
             <label for="proy-descripcion" class="form-label">Descripción Comercial *</label>
-            <textarea id="proy-descripcion" class="form-textarea" style="min-height: 95px;"
-              placeholder="Describe qué problema resuelve este proyecto..." required></textarea>
+            <textarea id="proy-descripcion" class="form-textarea" style="min-height: 95px;" placeholder="Describe qué problema resuelve este proyecto..." required></textarea>
           </div>
 
-          <div class="form-group" style="margin-bottom: 14px;">
+          <div class="form-group">
             <label for="proy-enlace" class="form-label">Enlace Externo (Opcional)</label>
-            <input type="url" id="proy-enlace" class="form-input"
-              placeholder="https://cliente.cl (dejar vacío para botón Cotizar)">
+            <input type="url" id="proy-enlace" class="form-input" placeholder="https://cliente.cl (dejar vacío para botón Cotizar)">
           </div>
 
-          <div class="form-group" style="margin-bottom: 18px;">
+          <div class="form-group" style="margin-bottom: 16px;">
             <label for="proy-plan" class="form-label">Plan Sugerido al Cotizar</label>
             <select id="proy-plan" class="form-select">
-              <option value="Software a Medida (Desde $250.000 CLP)">Software a Medida (Desde $250.000 CLP)</option>
-              <option value="Plan Profesional ($180.000 CLP)">Sitio Web - Plan Profesional ($180.000 CLP)</option>
-              <option value="Plan Inicial ($120.000 CLP)">Sitio Web - Plan Inicial ($120.000 CLP)</option>
+              <option value="Software a Medida (A cotizar)">Software a Medida (A cotizar)</option>
+              <option value="Plan Web Empresarial ($399.990 CLP)">Sitio Web - Plan Empresarial ($399.990 CLP)</option>
+              <option value="Plan Web Profesional ($249.990 CLP)">Sitio Web - Plan Profesional ($249.990 CLP)</option>
+              <option value="Plan Web Inicial ($149.990 CLP)">Sitio Web - Plan Inicial ($149.990 CLP)</option>
               <option value="Automatización e Inteligencia Artificial">Automatización e Inteligencia Artificial</option>
             </select>
+          </div>
+
+          <!-- Logo del Proyecto (se muestra en la barra inferior del Hero) -->
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label">Logo del Proyecto (SVG / PNG / WebP · Barra Hero)</label>
+            <div class="logo-upload-box" id="logo-upload-box">
+              <div class="logo-preview-row">
+                <div class="logo-preview-thumb" id="logo-preview-thumb" title="Vista previa del logo subido">
+                  <span class="logo-fallback-circle" style="width: 36px; height: 36px; font-size: 1rem;">P</span>
+                </div>
+                <div class="logo-preview-meta">
+                  <div class="logo-file-status" id="logo-file-status">Sin logo seleccionado (usa inicial)</div>
+                  <div class="logo-hero-preview" id="logo-hero-preview">
+                    <span class="logo-fallback-circle">P</span>
+                    <span>Nombre del Proyecto</span>
+                  </div>
+                </div>
+              </div>
+              <div class="logo-upload-actions">
+                <label for="proy-logo" class="btn btn-secondary btn-sm" style="cursor: pointer; margin: 0;">
+                  Subir / Cambiar Logo
+                </label>
+                <button type="button" id="btn-remove-logo" class="btn btn-outline btn-sm" style="display: none; color: #EF4444; border-color: rgba(239,68,68,0.35);">
+                  Quitar logo
+                </button>
+                <input type="file" id="proy-logo" accept="image/svg+xml,image/png,image/webp,image/jpeg,image/avif,.svg,.png,.webp,.jpg,.jpeg" style="display: none;">
+              </div>
+              <div style="font-size: 0.74rem; color: var(--text-secondary);">
+                Arrastra o selecciona un archivo SVG o PNG transparente (se previsualiza al instante).
+              </div>
+            </div>
+          </div>
+
+          <!-- Activar en Barra Inferior del Hero -->
+          <div class="hero-toggle-box">
+            <label class="hero-toggle-label">
+              <input type="checkbox" id="proy-destacado-hero">
+              <div>
+                <div>Mostrar en la barra principal del Hero</div>
+                <div id="form-hero-hint" style="font-size: 0.76rem; font-weight: 500; color: var(--text-secondary); margin-top: 2px;">
+                  Mínimo 3 y máximo 5 proyectos activos simultáneamente.
+                </div>
+              </div>
+            </label>
           </div>
 
           <!-- Subida de hasta 3 imágenes (WebP 4:3) -->
           <div class="form-group" style="margin-bottom: 20px;">
             <label class="form-label">Imágenes del Proyecto (Máx. 3 · Auto-WebP 4:3)</label>
             <label for="proy-imagenes" class="upload-dropzone" id="dropzone-label">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--celeste-brillante)"
-                stroke-width="2" style="margin: 0 auto 8px auto;">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                <circle cx="8.5" cy="8.5" r="1.5" />
-                <polyline points="21 15 16 10 5 21" />
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" style="margin: 0 auto 10px auto; display: block;">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
               </svg>
-              <div style="font-size: 0.9rem; font-weight: 600; color: #fff;">Seleccionar hasta 3 imágenes</div>
-              <div style="font-size: 0.76rem; color: var(--gris-texto); margin-top: 4px;">
-                Se recortarán automáticamente a proporción 4:3 (1200×900) y formato .webp optimizado
+              <div style="font-size: 0.92rem; font-weight: 600; color: var(--text-primary);">Arrastra o selecciona hasta 3 imágenes</div>
+              <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 4px;">
+                Acepta JPEG, JPG, PNG, WebP o AVIF · Se optimizan y convierten automáticamente a .webp 4:3 (1200×900)
               </div>
-              <input type="file" id="proy-imagenes" accept="image/jpeg,image/png,image/webp,image/avif" multiple
-                style="display: none;">
+              <input type="file" id="proy-imagenes" accept="image/jpeg,image/jpg,image/png,image/webp,image/avif,.jpeg,.jpg,.png,.webp,.avif" multiple style="display: none;">
             </label>
 
             <div id="preview-slots" class="preview-slots-grid"></div>
@@ -422,10 +1461,14 @@
 
       <!-- Lista de Proyectos Actuales -->
       <div class="admin-panel-card">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
-          <h2 style="font-size: 1.2rem;">Proyectos Publicados</h2>
-          <span id="proyectos-counter"
-            style="font-size: 0.85rem; color: var(--celeste-brillante); font-weight: 600;">Cargando...</span>
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+          <h2>Proyectos Publicados</h2>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span id="hero-counter-pill" class="hero-bar-status-pill" title="Mínimo 3 y máximo 5 proyectos visibles en la barra inferior del Hero">
+              ★ Barra Hero: 0/5 (mín. 3)
+            </span>
+            <span id="proyectos-counter" style="font-size: 0.85rem; color: var(--accent-primary); font-weight: 700;">Cargando...</span>
+          </div>
         </div>
 
         <div id="admin-projects-container" class="admin-projects-list"></div>
@@ -434,7 +1477,7 @@
 
     <!-- SECCIÓN 2: TABLA DE LEADS RECIBIDOS -->
     <section id="tab-leads" class="admin-panel-card" style="display: none;">
-      <h2 style="font-size: 1.2rem; margin-bottom: 18px;">Prospectos y Cotizaciones Recibidas</h2>
+      <h2 style="margin-bottom: 18px;">Prospectos y Cotizaciones Recibidas</h2>
       <div class="leads-table-wrap">
         <table class="leads-table">
           <thead>
@@ -448,32 +1491,334 @@
           </thead>
           <tbody id="leads-tbody">
             <tr>
-              <td colspan="5">Cargando leads...</td>
+              <td colspan="5" style="text-align: center; color: var(--text-secondary); padding: 24px;">Cargando leads...</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
-    <!-- SECCIÓN 3: GESTIÓN DE LOS 3 PLANES COMERCIALES -->
+
+    <!-- SECCIÓN 3: GESTIÓN DE PLANES COMERCIALES (3 WEB + 4 B2B) -->
     <section id="tab-planes" style="display: none;">
-      <div class="admin-panel-card" style="margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-        <div>
-          <h2 style="font-size: 1.2rem; margin-bottom: 4px;">Planes Comerciales (Estrictamente 3 Tarjetas Fijas)</h2>
-          <p style="font-size: 0.88rem; color: var(--gris-texto); margin: 0;">
-            Edita precios en CLP, activa ofertas/descuentos y gestiona las características de cada uno de los 3 planes.
-          </p>
+      <div class="admin-panel-card admin-planes-header-card">
+        <div class="admin-planes-header-top">
+          <div>
+            <h2 style="margin-bottom: 6px;">Planes Comerciales y Soluciones B2B</h2>
+            <div class="admin-planes-stats">
+              <span id="planes-web-counter" class="admin-stat-pill">3 Planes Web (Precio Fijo)</span>
+              <span id="planes-b2b-counter" class="admin-stat-pill is-teal">4 Planes B2B (A Cotizar)</span>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="btn-descargar-planes-pdf" class="btn btn-primary btn-sm" style="display: inline-flex; align-items: center; gap: 7px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Descargar Análisis PDF</span>
+            </button>
+            <a href="/#planes" target="_blank" class="btn btn-secondary btn-sm">Ver Planes en la Web ↗</a>
+          </div>
         </div>
-        <a href="index.html#planes" target="_blank" class="btn btn-outline btn-sm">Ver Planes en la Web ↗</a>
+
+        <div class="admin-hosting-banner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" style="flex-shrink: 0;">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          <span>
+            Política vigente: <strong>Hosting: 1er año gratis → $70.000 CLP/año</strong> (en todos los planes y soluciones alojados en nuestro hosting).
+          </span>
+        </div>
       </div>
 
-      <div id="admin-planes-grid" class="admin-planes-grid">
-        <p style="color: var(--gris-texto);">Cargando los 3 planes...</p>
+      <div class="admin-subtabs" role="tablist" aria-label="Categorías de planes">
+        <button type="button" id="subtab-btn-web" class="admin-subtab-btn active" role="tab" aria-selected="true">
+          Páginas Web (Normal · Pro · Ultra)
+        </button>
+        <button type="button" id="subtab-btn-b2b" class="admin-subtab-btn" role="tab" aria-selected="false">
+          Soluciones B2B (A Cotizar)
+        </button>
+      </div>
+
+      <div id="admin-planes-web-grid" class="admin-planes-grid">
+        <p style="color: var(--text-secondary);">Cargando planes web...</p>
+      </div>
+
+      <div id="admin-planes-b2b-grid" class="admin-planes-b2b-grid" style="display: none;">
+        <p style="color: var(--text-secondary);">Cargando soluciones B2B...</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: CLIENTES, RENOVACIONES Y BITÁCORA -->
+    <section id="tab-clientes" style="display: none;">
+      <div class="clientes-kpi-grid">
+        <div class="clientes-kpi-card">
+          <div class="clientes-kpi-label">Total Clientes</div>
+          <div id="cli-kpi-total" class="clientes-kpi-val">0</div>
+        </div>
+        <div class="clientes-kpi-card">
+          <div class="clientes-kpi-label">En Producción</div>
+          <div id="cli-kpi-prod" class="clientes-kpi-val is-green">0</div>
+        </div>
+        <div class="clientes-kpi-card">
+          <div class="clientes-kpi-label">Próximos 30 días</div>
+          <div id="cli-kpi-soon" class="clientes-kpi-val is-amber">0</div>
+        </div>
+        <div class="clientes-kpi-card">
+          <div class="clientes-kpi-label">Cobros Vencidos</div>
+          <div id="cli-kpi-overdue" class="clientes-kpi-val is-red">0</div>
+        </div>
+      </div>
+
+      <div class="admin-panel-card">
+        <div class="clientes-toolbar">
+          <div class="clientes-filters">
+            <input type="text" id="cli-search" class="form-input" placeholder="Buscar cliente, web o correo...">
+            <select id="cli-filter-estado" class="form-select">
+              <option value="">Todos los estados</option>
+              <option value="En producción">En producción</option>
+              <option value="En desarrollo">En desarrollo</option>
+              <option value="En mantención">En mantención</option>
+              <option value="Pendiente de pago">Pendiente de pago</option>
+              <option value="Suspendida / Baja">Suspendida / Baja</option>
+            </select>
+            <select id="cli-filter-tipo" class="form-select">
+              <option value="">Todos los servicios</option>
+              <option value="Desarrollo Web">Desarrollo Web</option>
+              <option value="Web Empresarial">Web Empresarial</option>
+              <option value="Software a Medida">Software a Medida</option>
+              <option value="Implementación de IA">Implementación de IA</option>
+              <option value="Automatización / ERP">Automatización / ERP</option>
+            </select>
+          </div>
+          <button type="button" id="btn-nuevo-cliente" class="btn btn-primary btn-sm">+ Nuevo Cliente</button>
+        </div>
+
+        <div class="leads-table-wrap">
+          <table class="leads-table">
+            <thead>
+              <tr>
+                <th>Cliente / Sitio Web</th>
+                <th>Contacto</th>
+                <th>Tipo &amp; Estado</th>
+                <th>Precio / Renovación</th>
+                <th>Próximo Pago</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="clientes-tbody">
+              <tr>
+                <td colspan="6" style="text-align: center; color: var(--text-secondary); padding: 24px;">Cargando clientes...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <script type="module" src="js/admin.js"></script>
+  <!-- MODAL INTERACTIVO DE ENCUADRE 4:3 PARA IMÁGENES DEL PROYECTO -->
+  <div id="crop-modal" class="crop-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="crop-modal-title">
+    <div class="crop-modal-card">
+      <div class="crop-modal-header">
+        <div>
+          <h3 id="crop-modal-title">Elegir zona visible en la web (4:3)</h3>
+          <p id="crop-modal-subtitle">Arrastra la imagen para encuadrar exactamente qué parte se mostrará en el portafolio.</p>
+        </div>
+        <button type="button" id="btn-crop-close" class="btn btn-secondary btn-sm" aria-label="Cerrar" style="padding: 4px 10px;">×</button>
+      </div>
+
+      <div class="crop-modal-body">
+        <div class="crop-stage" id="crop-stage">
+          <img id="crop-stage-img" src="" alt="Vista previa de encuadre" draggable="false">
+          <div class="crop-grid-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="crop-controls-row">
+          <div class="crop-zoom-group">
+            <span style="font-size: 0.78rem; font-weight: 700; color: var(--text-secondary);">Zoom</span>
+            <button type="button" id="btn-crop-zoom-out" class="crop-preset-btn" title="Alejar">−</button>
+            <input type="range" id="crop-zoom-range" min="1" max="3" step="0.02" value="1" aria-label="Nivel de zoom">
+            <button type="button" id="btn-crop-zoom-in" class="crop-preset-btn" title="Acercar">+</button>
+            <span id="crop-zoom-label" style="font-size: 0.78rem; font-weight: 700; color: var(--accent-primary); min-width: 40px; text-align: right;">100%</span>
+          </div>
+        </div>
+
+        <div class="crop-presets" aria-label="Alineación rápida">
+          <button type="button" class="crop-preset-btn" data-crop-align="top">Arriba</button>
+          <button type="button" class="crop-preset-btn" data-crop-align="center">Centro</button>
+          <button type="button" class="crop-preset-btn" data-crop-align="bottom">Abajo</button>
+          <button type="button" class="crop-preset-btn" data-crop-align="left">Izquierda</button>
+          <button type="button" class="crop-preset-btn" data-crop-align="right">Derecha</button>
+        </div>
+      </div>
+
+      <div class="crop-modal-footer">
+        <span id="crop-queue-indicator" style="font-size: 0.78rem; color: var(--text-secondary);">Proporción final: 1200×900 WebP</span>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" id="btn-crop-cancel" class="btn btn-secondary btn-sm">Usar centrado</button>
+          <button type="button" id="btn-crop-apply" class="btn btn-primary btn-sm">Aplicar encuadre</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FICHA DE CLIENTE (CREAR / EDITAR) -->
+  <div id="cliente-modal" class="cliente-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cliente-modal-title">
+    <div class="cliente-modal-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+        <h3 id="cliente-modal-title" style="margin: 0;">Nuevo Cliente</h3>
+        <button type="button" id="btn-cli-modal-close" class="btn btn-secondary btn-sm" style="padding: 4px 10px;">×</button>
+      </div>
+
+      <form id="cliente-form">
+        <input type="hidden" id="cli-id" value="">
+
+        <div class="form-group">
+          <label for="cli-proyecto-id" class="form-label">Importar / Vincular con Proyecto del Portafolio (Opcional)</label>
+          <select id="cli-proyecto-id" class="form-select">
+            <option value="">-- Seleccionar sitio existente para autocompletar --</option>
+          </select>
+        </div>
+
+        <div class="cliente-form-grid">
+          <div class="form-group">
+            <label for="cli-nombre" class="form-label">Nombre del Cliente *</label>
+            <input type="text" id="cli-nombre" class="form-input" placeholder="Ej: Juan Pérez" required>
+          </div>
+          <div class="form-group">
+            <label for="cli-empresa" class="form-label">Empresa / Marca</label>
+            <input type="text" id="cli-empresa" class="form-input" placeholder="Ej: AC Norte Ltda.">
+          </div>
+
+          <div class="form-group">
+            <label for="cli-web" class="form-label">Sitio Web (URL)</label>
+            <input type="text" id="cli-web" class="form-input" placeholder="https://ejemplo.cl">
+          </div>
+          <div class="form-group">
+            <label for="cli-telefono" class="form-label">Teléfono / WhatsApp</label>
+            <input type="text" id="cli-telefono" class="form-input" placeholder="+56 9 1234 5678">
+          </div>
+
+          <div class="form-group">
+            <label for="cli-correo" class="form-label">Correo electrónico</label>
+            <input type="email" id="cli-correo" class="form-input" placeholder="contacto@empresa.cl">
+          </div>
+          <div class="form-group">
+            <label for="cli-estado" class="form-label">Estado de la Web / Servicio</label>
+            <select id="cli-estado" class="form-select">
+              <option value="En producción">En producción</option>
+              <option value="En desarrollo">En desarrollo</option>
+              <option value="En mantención">En mantención</option>
+              <option value="Pendiente de pago">Pendiente de pago</option>
+              <option value="Suspendida / Baja">Suspendida / Baja</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cli-tipo" class="form-label">Tipo de Desarrollo</label>
+            <select id="cli-tipo" class="form-select">
+              <option value="Desarrollo Web">Desarrollo Web</option>
+              <option value="Web Empresarial">Web Empresarial</option>
+              <option value="Software a Medida">Software a Medida</option>
+              <option value="Implementación de IA">Implementación de IA</option>
+              <option value="Automatización / ERP">Automatización / ERP</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cli-precio-sitio" class="form-label">Precio del Sitio / Proyecto (CLP)</label>
+            <input type="number" id="cli-precio-sitio" class="form-input" min="0" step="1000" value="0">
+          </div>
+
+          <div class="form-group">
+            <label for="cli-fecha-adq" class="form-label">Fecha de Adquisición</label>
+            <input type="date" id="cli-fecha-adq" class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="cli-frecuencia" class="form-label">Frecuencia de Pago / Renovación</label>
+            <select id="cli-frecuencia" class="form-select">
+              <option value="Anual">Anual</option>
+              <option value="Mensual">Mensual</option>
+              <option value="Trimestral">Trimestral</option>
+              <option value="Semestral">Semestral</option>
+              <option value="Pago único">Pago único</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cli-fecha-prox" class="form-label">Próxima Fecha de Pago</label>
+            <input type="date" id="cli-fecha-prox" class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="cli-precio-renov" class="form-label">Precio Renovación Hosting (CLP)</label>
+            <input type="number" id="cli-precio-renov" class="form-input" min="0" step="1000" value="70000">
+          </div>
+        </div>
+
+        <div class="cliente-form-grid" style="margin-bottom: 12px;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="cli-logo-input" class="form-label">Logo del Cliente (WebP auto)</label>
+            <input type="file" id="cli-logo-input" class="form-input" accept="image/*">
+            <div id="cli-logo-preview" class="logo-preview-box" style="margin-top: 8px; display: none; align-items: center; gap: 10px;"></div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="cli-imagenes-input" class="form-label">Capturas 4:3 (máx. 3 · WebP auto)</label>
+            <input type="file" id="cli-imagenes-input" class="form-input" accept="image/*" multiple>
+            <div id="cli-imagenes-preview" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cli-obs" class="form-label">Observaciones generales (dominio, servidor, acuerdos)</label>
+          <textarea id="cli-obs" class="form-textarea" rows="3" placeholder="Ej: Dominio NIC Chile vence en noviembre, incluye 1er año hosting gratis..."></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
+          <button type="button" id="btn-cli-cancel" class="btn btn-secondary btn-sm">Cancelar</button>
+          <button type="submit" id="btn-cli-save" class="btn btn-primary btn-sm">Guardar Cliente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL BITÁCORA DEL CLIENTE -->
+  <div id="bitacora-modal" class="cliente-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bitacora-modal-title">
+    <div class="cliente-modal-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+        <div>
+          <h3 id="bitacora-modal-title" style="margin: 0;">Bitácora del Cliente</h3>
+          <p id="bitacora-cliente-sub" style="font-size: 0.84rem; color: var(--text-secondary); margin: 4px 0 0;"></p>
+        </div>
+        <button type="button" id="btn-bit-close" class="btn btn-secondary btn-sm" style="padding: 4px 10px;">×</button>
+      </div>
+
+      <form id="bitacora-form" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 8px;">
+        <input type="hidden" id="bit-cliente-id" value="">
+        <div style="min-width: 150px;">
+          <label for="bit-tipo" class="form-label" style="font-size: 0.78rem;">Tipo</label>
+          <select id="bit-tipo" class="form-select" style="padding: 8px 10px; font-size: 0.85rem;">
+            <option value="Soporte">Soporte</option>
+            <option value="Mejora / Cambio">Mejora / Cambio</option>
+            <option value="Pago / Renovación">Pago / Renovación</option>
+            <option value="Incidencia">Incidencia</option>
+            <option value="Nota">Nota</option>
+          </select>
+        </div>
+        <div style="flex: 1; min-width: 220px;">
+          <label for="bit-detalle" class="form-label" style="font-size: 0.78rem;">Detalle *</label>
+          <input type="text" id="bit-detalle" class="form-input" style="padding: 8px 12px; font-size: 0.86rem;" placeholder="Ej: Actualización de certificado SSL / cambio de banner..." required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Agregar</button>
+      </form>
+
+      <div id="bitacora-list" class="bitacora-list"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/admin.js?v=20261206"></script>
 </body>
 
 </html>

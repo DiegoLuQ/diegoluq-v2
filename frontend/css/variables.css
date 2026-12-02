@@ -1,54 +1,137 @@
 :root {
   /* ============================================================
-     PALETA DE IDENTIDAD VISUAL OFICIAL
+     TIPOGRAFÍA & LAYOUT GLOBAL
      ============================================================ */
-  --celeste-brillante: #19B5FE;
-  --celeste-hover: #0fb0fb;
-  --celeste-glow: rgba(25, 181, 254, 0.35);
-  --celeste-soft: rgba(25, 181, 254, 0.1);
-  --celeste-subtle: rgba(25, 181, 254, 0.05);
-
-  --azul-oscuro: #071426;
-  --azul-marino: #0B1F3A;
-  --azul-marino-elevado: #0F284B;
-  --azul-borde: rgba(25, 181, 254, 0.18);
-  --azul-borde-hover: rgba(25, 181, 254, 0.5);
-
-  --blanco: #FFFFFF;
-  --gris-claro: #F3F7FB;
-  --gris-texto: #94A3B8;
-  --gris-suave: #CBD5E1;
-  --gris-borde: #E2E8F0;
-
-  /* Estados y Acentos */
-  --verde-exito: #10B981;
-  --verde-soft: rgba(16, 185, 129, 0.15);
-  --amber-alerta: #F59E0B;
-
-  /* Tipografía */
   --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-heading: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Elevación y Sombras Tecnológicas */
-  --sombra-card: 0 10px 30px -10px rgba(0, 0, 0, 0.4), 0 0 1px 1px rgba(25, 181, 254, 0.1);
-  --sombra-card-hover: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 25px rgba(25, 181, 254, 0.25);
-  --sombra-glow: 0 0 35px rgba(25, 181, 254, 0.4);
-  --sombra-btn: 0 4px 15px rgba(25, 181, 254, 0.35);
-  --sombra-btn-hover: 0 8px 25px rgba(25, 181, 254, 0.55);
+  --transicion-rapida: 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  --transicion-normal: 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  --transicion-lenta: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Transiciones Suaves */
-  --transicion-rapida: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  --transicion-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  --transicion-lenta: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-
-  /* Bordes Redondeados */
   --radio-sm: 8px;
-  --radio-md: 14px;
-  --radio-lg: 20px;
-  --radio-xl: 28px;
+  --radio-md: 12px;
+  --radio-lg: 16px;
+  --radio-xl: 24px;
   --radio-pill: 9999px;
 
-  /* Layout */
-  --max-width: 1240px;
-  --header-height: 80px;
+  --max-width: 1200px;
+  --header-height: 76px;
+}
+
+/* ============================================================
+   LIGHT MODE (Por defecto / Sistema claro)
+   ============================================================ */
+:root,
+[data-theme="light"] {
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #F1F5F9;
+  --bg-header: rgba(255, 255, 255, 0.88);
+  --bg-header-scrolled: rgba(255, 255, 255, 0.96);
+  --bg-footer: #0F172A;
+
+  --text-primary: #0F172A;
+  --text-secondary: #64748B;
+  --text-muted: #475569;
+  --text-on-accent: #FFFFFF;
+
+  --accent-primary: #2563EB;
+  --accent-primary-hover: #1D4ED8;
+  --accent-secondary: #0EA5E9;
+  --accent-tech: #10B981;
+  --accent-tech-soft: rgba(16, 185, 129, 0.12);
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --accent-subtle: rgba(37, 99, 235, 0.04);
+
+  --border-color: #E2E8F0;
+  --border-hover: #94A3B8;
+  --border-accent: rgba(37, 99, 235, 0.35);
+
+  --grid-line: rgba(15, 23, 42, 0.03);
+  --shadow-card: 0 4px 20px -4px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 16px 32px -8px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(37, 99, 235, 0.08);
+  --shadow-btn: 0 4px 14px rgba(37, 99, 235, 0.25);
+  --shadow-btn-hover: 0 8px 22px rgba(37, 99, 235, 0.35);
+  --shadow-header: 0 10px 30px -10px rgba(15, 23, 42, 0.1);
+
+  /* Aliases de compatibilidad para estilos existentes */
+  --celeste-brillante: var(--accent-primary);
+  --celeste-hover: var(--accent-primary-hover);
+  --celeste-glow: rgba(37, 99, 235, 0.22);
+  --celeste-soft: var(--accent-soft);
+  --celeste-subtle: var(--accent-subtle);
+  --azul-oscuro: var(--bg-primary);
+  --azul-marino: var(--bg-secondary);
+  --azul-marino-elevado: var(--bg-elevated);
+  --azul-borde: var(--border-color);
+  --azul-borde-hover: var(--border-accent);
+  --blanco: var(--text-primary);
+  --gris-texto: var(--text-secondary);
+  --gris-suave: var(--text-muted);
+  --verde-exito: var(--accent-tech);
+  --verde-soft: var(--accent-tech-soft);
+  --sombra-card: var(--shadow-card);
+  --sombra-card-hover: var(--shadow-card-hover);
+  --sombra-btn: var(--shadow-btn);
+  --sombra-btn-hover: var(--shadow-btn-hover);
+}
+
+/* ============================================================
+   DARK MODE
+   ============================================================ */
+[data-theme="dark"] {
+  --bg-primary: #080D18;
+  --bg-secondary: #111827;
+  --bg-card: #151F30;
+  --bg-elevated: #1E293B;
+  --bg-header: rgba(17, 24, 39, 0.85);
+  --bg-header-scrolled: rgba(17, 24, 39, 0.95);
+  --bg-footer: #050911;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #CBD5E1;
+  --text-on-accent: #080D18;
+
+  --accent-primary: #60A5FA;
+  --accent-primary-hover: #3B82F6;
+  --accent-secondary: #38BDF8;
+  --accent-tech: #34D399;
+  --accent-tech-soft: rgba(52, 211, 153, 0.14);
+  --accent-soft: rgba(96, 165, 250, 0.12);
+  --accent-subtle: rgba(96, 165, 250, 0.05);
+
+  --border-color: #263449;
+  --border-hover: #3B4E6B;
+  --border-accent: rgba(96, 165, 250, 0.45);
+
+  --grid-line: rgba(248, 250, 252, 0.025);
+  --shadow-card: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover: 0 18px 36px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(96, 165, 250, 0.25);
+  --shadow-btn: 0 4px 14px rgba(96, 165, 250, 0.22);
+  --shadow-btn-hover: 0 8px 24px rgba(96, 165, 250, 0.36);
+  --shadow-header: 0 14px 32px -8px rgba(0, 0, 0, 0.6);
+
+  /* Aliases de compatibilidad */
+  --celeste-brillante: var(--accent-primary);
+  --celeste-hover: var(--accent-primary-hover);
+  --celeste-glow: rgba(96, 165, 250, 0.28);
+  --celeste-soft: var(--accent-soft);
+  --celeste-subtle: var(--accent-subtle);
+  --azul-oscuro: var(--bg-primary);
+  --azul-marino: var(--bg-secondary);
+  --azul-marino-elevado: var(--bg-card);
+  --azul-borde: var(--border-color);
+  --azul-borde-hover: var(--border-accent);
+  --blanco: var(--text-primary);
+  --gris-texto: var(--text-secondary);
+  --gris-suave: var(--text-muted);
+  --verde-exito: var(--accent-tech);
+  --verde-soft: var(--accent-tech-soft);
+  --sombra-card: var(--shadow-card);
+  --sombra-card-hover: var(--shadow-card-hover);
+  --sombra-btn: var(--shadow-btn);
+  --sombra-btn-hover: var(--shadow-btn-hover);
 }

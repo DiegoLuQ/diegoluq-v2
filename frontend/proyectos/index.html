@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio de Desarrollo Web y Software | Diego Luque</title>
+  <meta name="description" content="Conoce proyectos de desarrollo web, plataformas digitales y software a medida creados para resolver necesidades reales de empresas y negocios.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://diegoluque.cl/proyectos">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://diegoluque.cl/proyectos">
+  <meta property="og:title" content="Portafolio de Desarrollo Web y Software | Diego Luque">
+  <meta property="og:description" content="Conoce proyectos de desarrollo web, plataformas digitales y software a medida creados para resolver necesidades reales de empresas y negocios.">
+  <meta property="og:image" content="https://diegoluque.cl/assets/LOGO-DL.webp">
+  <meta property="og:locale" content="es_CL">
+  <link rel="icon" type="image/webp" href="/assets/LOGO-DL.webp">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-dl.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <script src="../js/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/blog.css">
+</head>
+<body>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <header class="site-header" id="site-header">
+    <div class="nav-dock-container">
+      <a href="../" class="brand-logo"><img src="/assets/LOGO-DL.webp" alt="Logo Diego Luque" class="brand-isotipo-dl" width="40" height="40">
+        <div class="brand-text-stack">
+          <span class="brand-title">Diego Luque</span>
+          <span class="brand-subtitle-tag">Desarrollo · Software · IA</span>
+        </div></a>
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <a href="/" class="nav-item">Inicio</a>
+        <a href="/#nosotros" class="nav-item">Sobre mí</a>
+        <a href="/#portafolio" class="nav-item active">Portafolio</a>
+        <a href="/#servicios" class="nav-item">
+          <span>Servicios</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <a href="/precios" class="nav-item">Precios</a>
+        <a href="/blog" class="nav-item">Blog</a>
+        <a href="/#contacto" class="nav-item">Contacto</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="theme-switcher" role="group" aria-label="Selector de tema">
+          <button type="button" class="theme-btn" data-theme-value="light" aria-label="Modo claro"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+          <button type="button" class="theme-btn" data-theme-value="dark" aria-label="Modo oscuro"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+          <button type="button" class="theme-btn" data-theme-value="system" aria-label="Tema del sistema"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></button>
+        </div>
+        <a href="../#contacto" class="btn-dock-quote"><span>Solicitar cotización</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-top: 90px;">
+    <section class="section" id="portafolio">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Casos Reales</span>
+          <h1 class="section-title">Proyectos de desarrollo web y software a medida.</h1>
+          <p class="section-subtitle">Proyectos desarrollados para empresas y negocios en Chile. Filtra por categoría o revisa cada caso de estudio.</p>
+        </div>
+
+        <div class="portfolio-filters" id="portfolio-filters" role="group" aria-label="Filtrar proyectos">
+          <button type="button" class="portfolio-filter-btn active" data-filter="todos">Todos</button>
+          <button type="button" class="portfolio-filter-btn" data-filter="desarrollo-web">Desarrollo web</button>
+          <button type="button" class="portfolio-filter-btn" data-filter="software">Software y plataformas</button>
+          <button type="button" class="portfolio-filter-btn" data-filter="automatizacion">Automatización</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolio-container"></div>
+        <div class="portfolio-pagination" id="portfolio-pagination"></div>
+
+        <div style="text-align: center; margin-top: 36px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+          <a href="/servicios" class="btn btn-secondary">Explorar servicios tecnológicos</a>
+          <a href="/contacto" class="btn btn-primary">Solicitar evaluación para tu proyecto</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-bottom"><div>&copy; 2026 Diego Luque · Iquique, Chile.</div><div><a href="../">Inicio</a></div></div></div></footer>
+  <script type="module" src="../js/config.js"></script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

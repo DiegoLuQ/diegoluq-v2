@@ -6,7 +6,15 @@ const router = Router();
 
 router.post('/contacto', async (req, res) => {
   try {
-    const { nombre, email, telefono, servicio, mensaje } = req.body;
+    const { nombre, empresa, email, telefono, servicio, presupuesto, mensaje, website } = req.body;
+
+    // Protección anti-spam honeypot: si el campo oculto trae contenido, responder OK sin procesar
+    if (website && String(website).trim() !== '') {
+      return res.status(200).json({
+        ok: true,
+        mensaje: '¡Gracias por comunicarte conmigo! He recibido tu solicitud.'
+      });
+    }
 
     if (!nombre || !nombre.trim()) {
       return res.status(400).json({ ok: false, error: 'El nombre es obligatorio.' });
@@ -17,7 +25,7 @@ router.post('/contacto', async (req, res) => {
     }
 
     if (!mensaje || !mensaje.trim()) {
-      return res.status(400).json({ ok: false, error: 'Por favor ingrese un mensaje o detalle de su requerimiento.' });
+      return res.status(400).json({ ok: false, error: 'Por favor describa brevemente su necesidad o proyecto.' });
     }
 
     const ipRaw = req.ip || req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'desconocida';
@@ -27,27 +35,28 @@ router.post('/contacto', async (req, res) => {
     const nuevoContacto = {
       fecha: new Date().toISOString(),
       nombre: nombre.trim().substring(0, 150),
+      empresa: empresa && empresa.trim() ? empresa.trim().substring(0, 150) : 'No especificada',
       email: email.trim().substring(0, 150),
       telefono: telefono && telefono.trim() ? telefono.trim().substring(0, 50) : 'No especificado',
-      servicio: servicio ? String(servicio).trim().substring(0, 120) : 'General',
+      servicio: servicio ? String(servicio).trim().substring(0, 120) : 'Otro',
+      presupuesto: presupuesto && String(presupuesto).trim() ? String(presupuesto).trim().substring(0, 100) : 'No especificado',
       mensaje: mensaje.trim().substring(0, 5000),
       ip,
       userAgent
     };
 
-    // 1. Guardar lead en MySQL (o respaldo JSON si MySQL no está activo)
     const resultadoGuardado = await guardarLeadContacto(nuevoContacto);
-
-    // 2. Enviar notificación por correo SMTP Gmail a jdluquelinares@gmail.com
     const resultadoCorreo = await enviarCorreoLead(nuevoContacto, resultadoGuardado.id);
 
     console.log(
       `📩 [Nuevo Lead #${resultadoGuardado.id} | BD: ${resultadoGuardado.almacenamiento.toUpperCase()} | Correo: ${resultadoCorreo.enviado ? 'ENVIADO' : 'PENDIENTE'}]:`,
       {
         nombre: nuevoContacto.nombre,
+        empresa: nuevoContacto.empresa,
         email: nuevoContacto.email,
         telefono: nuevoContacto.telefono,
-        servicio: nuevoContacto.servicio
+        servicio: nuevoContacto.servicio,
+        presupuesto: nuevoContacto.presupuesto
       }
     );
 

@@ -1,30 +1,54 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CL">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Diego Luque | Desarrollo Web & Software a Medida en Iquique, Chile</title>
-  
+  <title>Desarrollo de Software en Iquique y Chile | Diego Luque</title>
+
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Soy Diego Luque. Diseño páginas web profesionales, software a medida y automatizaciones empresariales con IA desde Iquique para todo Chile. Planes desde $120.000 CLP con hosting incluido.">
-  <meta name="keywords" content="diego luque, desarrollo web iquique, programador iquique chile, software a medida, automatizacion empresas, paginas web chile, bots reportes correo">
+  <meta name="description"
+    content="Desarrollo de software, soluciones tecnológicas y automatización para empresas. Atención en Iquique y Alto Hospicio, con proyectos en todo Chile.">
+  <meta name="keywords"
+    content="desarrollo web iquique, diseno web iquique, software a medida chile, sistemas gestion empresarial, automatizacion empresas, inteligencia artificial pymes, diego luque">
   <meta name="author" content="Diego Luque">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://diegoluque.cl/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/webp" href="/assets/LOGO-DL.webp">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-dl.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+
+  <!-- Anti-FOUC Theme Loader -->
+  <script src="js/theme.js"></script>
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://diegoluque.cl/">
-  <meta property="og:title" content="Diego Luque · Desarrollo Web & Software en Iquique, Chile">
-  <meta property="og:description" content="Sitios web profesionales desde $120.000 CLP y software a medida. Trato 100% directo sin intermediarios.">
+  <meta property="og:title" content="Desarrollo de Software en Iquique y Chile | Diego Luque">
+  <meta property="og:description"
+    content="Desarrollo de software, soluciones tecnológicas y automatización para empresas. Atención en Iquique y Alto Hospicio, con proyectos en todo Chile.">
+  <meta property="og:image" content="https://diegoluque.cl/assets/LOGO-DL.webp">
   <meta property="og:locale" content="es_CL">
 
-  <!-- Schema.org JSON-LD: Negocio Local & Preguntas Frecuentes (SEO + Motores de IA) -->
+  <!-- Schema.org JSON-LD: WebSite, Person & ProfessionalService -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://diegoluque.cl/#website",
+        "url": "https://diegoluque.cl/",
+        "name": "Diego Luque · Desarrollo Web, Software a Medida y Automatización",
+        "inLanguage": "es-CL"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://diegoluque.cl/#person",
+        "name": "Diego Luque",
+        "jobTitle": "Desarrollador Web, Software y Automatización",
+        "url": "https://diegoluque.cl/sobre-mi"
+      },
       {
         "@type": "ProfessionalService",
         "@id": "https://diegoluque.cl/#business",
@@ -32,47 +56,8 @@
         "url": "https://diegoluque.cl/",
         "telephone": "+56982395940",
         "email": "contacto@diegoluque.cl",
-        "priceRange": "$120.000 - $250.000+ CLP",
-        "description": "Desarrollo de sitios web profesionales, software a medida (ERP, CRM, gestión interna) y automatización empresarial con Inteligencia Artificial desde Iquique para todo Chile.",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Iquique",
-          "addressRegion": "Tarapacá",
-          "addressCountry": "CL"
-        },
-        "areaServed": {
-          "@type": "Country",
-          "name": "Chile"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Cuánto cuesta crear un sitio web?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Los planes parten en $120.000 CLP (Plan Inicial) y $180.000 CLP (Plan Profesional), con el primer año de hosting incluido gratis."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿El hosting está incluido?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sí, el primer año está incluido sin costo adicional. Después, la renovación anual es de $60.000 CLP."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cuánto cuesta desarrollar un software a medida?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Parte desde $250.000 CLP y depende de la complejidad, las funcionalidades y las integraciones necesarias para la empresa."
-            }
-          }
-        ]
+        "description": "Desarrollo de páginas web profesionales, software a medida (ERP, CRM, gestión) y automatización empresarial con Inteligencia Artificial desde Iquique para todo Chile.",
+        "areaServed": ["Iquique", "Alto Hospicio", "Región de Tarapacá", "Chile"]
       }
     ]
   }
@@ -81,7 +66,9 @@
   <!-- Tipografías Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500&display=swap"
+    rel="stylesheet">
 
   <!-- Estilos Modulares -->
   <link rel="stylesheet" href="css/variables.css">
@@ -90,6 +77,7 @@
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/blog.css">
 </head>
+
 <body>
 
   <!-- Rejilla Tecnológica de Fondo -->
@@ -100,32 +88,79 @@
        ============================================================ -->
   <header class="site-header" id="site-header">
     <div class="nav-dock-container">
-      <!-- Marca Personal -->
+      <!-- Marca Personal: Isotipo DL + Dos Líneas -->
       <a href="#hero" class="brand-logo" aria-label="Inicio Diego Luque">
-        <div class="brand-badge-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
-          </svg>
+        <img src="/assets/LOGO-DL.webp" alt="Logo Diego Luque" class="brand-isotipo-dl" width="40" height="40">
+        <div class="brand-text-stack">
+          <span class="brand-title">Diego Luque</span>
+          <span class="brand-subtitle-tag">Desarrollo · Software · IA</span>
         </div>
-        <span class="brand-title">Diego Luque<span class="brand-dot">.cl</span></span>
       </a>
 
       <!-- Navegación Desktop Concisa -->
       <nav class="nav-desktop" aria-label="Navegación principal">
-        <a href="#planes" class="nav-item">Planes</a>
-        <a href="#servicios" class="nav-item">Servicios</a>
-        <a href="#software" class="nav-item">Software</a>
-        <a href="#portafolio" class="nav-item">Portafolio</a>
-        <a href="#nosotros" class="nav-item">Sobre Mí</a>
+        <a href="#hero" class="nav-item active">Inicio</a>
+        <div class="nav-dropdown">
+          <a href="/servicios" class="nav-item nav-dropdown-trigger" aria-haspopup="true">
+            <span>Servicios</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </a>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="/servicios/desarrollo-web" class="nav-dropdown-item" role="menuitem">
+              Desarrollo web
+              <span>Sitios corporativos y landing pages</span>
+            </a>
+            <a href="/servicios/software-a-medida" class="nav-dropdown-item" role="menuitem">
+              Software a medida
+              <span>Sistemas de gestión, ERP y portales</span>
+            </a>
+            <a href="/servicios/automatizacion-ia" class="nav-dropdown-item" role="menuitem">
+              Automatización e IA
+              <span>Bots, reportes ERP e integraciones</span>
+            </a>
+            <div class="nav-dropdown-divider" role="separator"></div>
+            <a href="/servicios" class="nav-dropdown-item" role="menuitem">
+              Ver catálogo de servicios →
+            </a>
+          </div>
+        </div>
+        <a href="#portafolio" class="nav-item">Proyectos</a>
+        <a href="#sobre-mi" class="nav-item">Sobre mí</a>
+        <a href="#planes" class="nav-item">Precios</a>
         <a href="#blog" class="nav-item">Blog</a>
-        <a href="#faq" class="nav-item">FAQ</a>
       </nav>
 
-      <!-- Botón de Conversión Rápida & Menú Móvil -->
+      <!-- Selector de Tema + Botón de Conversión & Menú Móvil -->
       <div class="nav-actions">
-        <a href="#planes" class="btn-dock-quote">
-          <span>Cotizar Web</span>
+        <div class="theme-switcher" role="group" aria-label="Selector de tema">
+          <button type="button" class="theme-btn" data-theme-value="light" title="Modo claro" aria-label="Modo claro"
+            aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+          <button type="button" class="theme-btn" data-theme-value="dark" title="Modo oscuro" aria-label="Modo oscuro"
+            aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+        </div>
+
+        <a href="#contacto" class="btn-dock-quote">
+          <span>Solicitar cotización</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
@@ -133,7 +168,8 @@
         </a>
 
         <button class="menu-toggle" id="menu-toggle-btn" aria-label="Abrir menú" type="button">
-          <svg class="hamburger-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="hamburger-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
             <line x1="3" y1="7" x2="21" y2="7"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="17" x2="21" y2="17"></line>
@@ -148,13 +184,11 @@
   <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menú móvil">
     <div class="drawer-header">
       <div class="brand-logo">
-        <div class="brand-badge-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
-          </svg>
+        <img src="/assets/LOGO-DL.webp" alt="Logo Diego Luque" class="brand-isotipo-dl" width="40" height="40">
+        <div class="brand-text-stack">
+          <span class="brand-title">Diego Luque</span>
+          <span class="brand-subtitle-tag">Desarrollo · Software · IA</span>
         </div>
-        <span class="brand-title">Diego Luque<span class="brand-dot">.cl</span></span>
       </div>
       <button class="drawer-close" id="drawer-close-btn" aria-label="Cerrar menú" type="button">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -165,623 +199,1573 @@
     </div>
 
     <nav class="drawer-links">
-      <a href="#planes" class="drawer-link">
-        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><line x1="12" y1="18" x2="12" y2="20"/><line x1="12" y1="4" x2="12" y2="6"/></svg>
-        <span>Planes Web</span>
-        <span class="drawer-chip-highlight">Desde $120k</span>
+      <a href="#hero" class="drawer-link">
+        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        <span>Inicio</span>
       </a>
-      <a href="#servicios" class="drawer-link">
-        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        <span>Servicios</span>
-      </a>
-      <a href="#software" class="drawer-link">
-        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        <span>Software a Medida</span>
+      <a href="#sobre-mi" class="drawer-link">
+        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        <span>Sobre mí</span>
       </a>
       <a href="#portafolio" class="drawer-link">
-        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+          <line x1="3" y1="9" x2="21" y2="9" />
+          <line x1="9" y1="21" x2="9" y2="9" />
+        </svg>
         <span>Portafolio</span>
       </a>
-      <a href="#proceso" class="drawer-link">
-        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <span>Cómo Trabajo</span>
+      <a href="#servicios" class="drawer-link">
+        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+          <line x1="8" y1="21" x2="16" y2="21" />
+          <line x1="12" y1="17" x2="12" y2="21" />
+        </svg>
+        <span>Servicios</span>
       </a>
-      <a href="#nosotros" class="drawer-link">
-        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span>Sobre Mí</span>
+      <a href="#planes" class="drawer-link">
+        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+          <line x1="12" y1="18" x2="12" y2="20" />
+          <line x1="12" y1="4" x2="12" y2="6" />
+        </svg>
+        <span>Precios</span>
       </a>
       <a href="#blog" class="drawer-link">
-        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <span>Blog & Guías SEO</span>
-      </a>
-      <a href="#faq" class="drawer-link">
-        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        <span>Preguntas Frecuentes</span>
+        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+        <span>Blog</span>
       </a>
       <a href="#contacto" class="drawer-link">
-        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        <span>Contacto Directo</span>
+        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+          <polyline points="22,6 12,13 2,6" />
+        </svg>
+        <span>Contacto</span>
       </a>
     </nav>
 
     <div class="drawer-footer">
-      <a href="#planes" class="btn btn-primary btn-sm" style="width: 100%; justify-content: center;">
-        Cotizar mi sitio web
+      <div class="drawer-theme-row">
+        <span>Apariencia</span>
+        <div class="theme-switcher" role="group" aria-label="Selector de tema móvil">
+          <button type="button" class="theme-btn" data-theme-value="light" aria-label="Modo claro">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+          <button type="button" class="theme-btn" data-theme-value="dark" aria-label="Modo oscuro">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <a href="#contacto" class="btn btn-primary btn-sm" style="width: 100%; justify-content: center;">
+        Solicitar cotización
       </a>
       <div class="drawer-meta-location">
         <span class="dot-pulse"></span>
-        Desarrollo desde Iquique, Chile
+        Iquique · Alto Hospicio · Chile
       </div>
     </div>
   </aside>
 
   <!-- ============================================================
-       1. HERO — PRESENTACIÓN MARCA PERSONAL
+       1. HERO — IMAGEN WEBP OPTIMIZADA + PROPUESTA DE VALOR
        ============================================================ -->
   <section class="hero" id="hero">
-    <div class="container hero-grid">
+    <div class="hero-bg-media" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 768px)" srcset="assets/hero-main-mobile.webp">
+        <img src="assets/hero-main.webp"
+          alt="Desarrollo web, software a medida y automatización con IA en Iquique, Chile" width="1344" height="756"
+          fetchpriority="high">
+      </picture>
+      <div class="hero-bg-overlay"></div>
+    </div>
+
+    <div class="container hero-inner">
       <div class="hero-content">
         <div class="hero-location-wrapper">
           <div class="badge-location">
-            <span class="dot-pulse"></span>
-            Desarrollo tecnológico desde Iquique, Chile
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color: #38BDF8; flex-shrink: 0;"
+              aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+            <span>Desde Iquique para todo Chile</span>
           </div>
         </div>
 
         <h1 class="hero-title">
-          Desarrollo tecnología que <span class="highlight">impulsa tu negocio.</span>
+          Desarrollo de software y <span class="highlight">soluciones tecnológicas</span> para empresas en <span
+            class="highlight-green">Iquique y Chile.</span>
         </h1>
 
         <p class="hero-subtitle">
-          Soy <strong>Diego Luque</strong>. Creo sitios web profesionales, software a medida y automatizaciones inteligentes para empresas que buscan crecer, optimizar sus procesos y trabajar mejor.
+          Automatización con IA, software a medida y páginas web profesionales para hacer crecer tu negocio.
         </p>
 
         <div class="hero-actions">
-          <a href="#planes" class="btn btn-primary btn-lg">Cotizar mi sitio web</a>
-          <a href="#portafolio" class="btn btn-secondary btn-lg">Conocer nuestros proyectos</a>
-        </div>
-
-        <div class="hero-trust-badges">
-          <div class="trust-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-            <span>Trato 100% directo con el programador</span>
-          </div>
-          <div class="trust-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Hosting gratis el primer año</span>
-          </div>
-          <div class="trust-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            <span>Comunicación ágil por WhatsApp</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Mockup Visual Tecnológico Personalizado -->
-      <div class="hero-visual">
-        <div class="hero-card-preview">
-          <div class="preview-window-bar">
-            <div class="window-dots">
-              <span class="dot-red"></span>
-              <span class="dot-yellow"></span>
-              <span class="dot-green"></span>
-            </div>
-            <div class="window-address">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              https://tuempresa.cl
-            </div>
-          </div>
-
-          <div class="preview-dashboard-grid">
-            <div class="preview-stat-card">
-              <div class="stat-header">
-                <span>Rendimiento Web</span>
-                <span class="stat-badge">100/100</span>
-              </div>
-              <div class="stat-number">Ultra Rápido</div>
-            </div>
-            <div class="preview-stat-card">
-              <div class="stat-header">
-                <span>Disponibilidad</span>
-                <span class="stat-badge">En línea</span>
-              </div>
-              <div class="stat-number">24/7 Activo</div>
-            </div>
-          </div>
-
-          <div class="preview-growth-box">
-            <div class="growth-header">
-              <span class="growth-badge">Crecimiento Digital</span>
-              <span class="growth-status"><span class="dot-live"></span> En Vivo</span>
-            </div>
-            <div class="growth-slogan">
-              «Crece, actualízate y destaca frente a tu competencia con tecnología que sí vende.»
-            </div>
-            <div class="growth-bullets">
-              <div class="growth-bullet-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--celeste-brillante)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Atracción continua de nuevos clientes</span>
-              </div>
-              <div class="growth-bullet-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--celeste-brillante)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Automatización de tareas repetitivas</span>
-              </div>
-              <div class="growth-bullet-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--celeste-brillante)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Imagen corporativa moderna y profesional</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="floating-badge badge-top-right">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--celeste-brillante)" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-            <span style="font-size: 0.82rem; font-weight: 600;">Crece & Actualízate</span>
-          </div>
-
-          <div class="floating-badge badge-bottom-left">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            <span style="font-size: 0.82rem; font-weight: 600;">Contacto Inmediato</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       2. PLANES DE DISEÑO WEB (SUBIDO PARA MÁXIMA CONVERSIÓN)
-       ============================================================ -->
-  <section class="section" id="planes">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Inversión Transparente</span>
-        <h2 class="section-title">Planes Web & Software a Medida</h2>
-        <p class="section-subtitle">
-          Precios claros en pesos chilenos (CLP). Sitios web profesionales de alto impacto y software adaptado a las operaciones de tu empresa.
-        </p>
-      </div>
-
-      <div class="pricing-grid" id="pricing-grid">
-        <!-- PLAN INICIAL -->
-        <article class="pricing-card">
-          <div class="plan-header">
-            <h3 class="plan-name">Plan inicial</h3>
-            <div class="plan-price-wrapper">
-              <span class="plan-price">$120.000</span>
-              <span class="plan-currency">CLP</span>
-            </div>
-            <span class="plan-badge-hosting">Hosting 1er año incluido gratis</span>
-          </div>
-
-          <div class="plan-divider"></div>
-
-          <ul class="plan-features">
-            <li class="feature-item">
-              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span>Sitio web profesional.</span>
-            </li>
-            <li class="feature-item">
-              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span>Diseño adaptable a celulares, tablets y computadores.</span>
-            </li>
-            <li class="feature-item">
-              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span>Secciones informativas según las necesidades del negocio.</span>
-            </li>
-            <li class="feature-item">
-              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span>Formulario de contacto.</span>
-            </li>
-            <li class="feature-item">
-              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span>Configuración inicial para publicar el sitio.</span>
-            </li>
-            <li class="feature-item">
-              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span>Hosting incluido gratis durante el primer año.</span>
-            </li>
-          </ul>
-
-          <a href="#" class="btn btn-secondary" data-plan-quote="Plan Inicial" data-plan-price="$120.000 CLP">
-            Cotizar este plan
+          <a href="#contacto" class="btn btn-primary btn-lg btn-pill">
+            <span>Solicitar cotización</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
           </a>
-        </article>
-
-        <!-- PLAN PROFESIONAL (RECOMENDADO) -->
-        <article class="pricing-card recommended">
-          <div class="pricing-ribbon">Recomendado</div>
-          
-          <div class="plan-header">
-            <h3 class="plan-name">Plan profesional</h3>
-            <div class="plan-price-wrapper">
-              <span class="plan-price">$180.000</span>
-              <span class="plan-currency">CLP</span>
-            </div>
-            <span class="plan-badge-hosting">Hosting 1er año incluido gratis</span>
-          </div>
-
-          <div class="plan-divider"></div>
-
-          <ul class="plan-features">
-            <li class="feature-item">
-              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span>Sitio web personalizado con mayor profundidad visual.</span>
-            </li>
-            <li class="feature-item">
-              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span>Diseño orientado a la identidad de la empresa.</span>
-            </li>
-            <li class="feature-item">
-              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span>Secciones adicionales según el proyecto.</span>
-            </li>
-            <li class="feature-item">
-              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span>Integración de botones de WhatsApp y formularios.</span>
-            </li>
-            <li class="feature-item">
-              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span>Optimización básica para motores de búsqueda (SEO).</span>
-            </li>
-            <li class="feature-item">
-              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span>Hosting incluido gratis durante el primer año.</span>
-            </li>
-          </ul>
-
-          <a href="#" class="btn btn-primary" data-plan-quote="Plan Profesional" data-plan-price="$180.000 CLP">
-            Cotizar este plan
+          <a href="#portafolio" class="btn btn-secondary btn-lg btn-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+            <span>Ver proyectos</span>
           </a>
-        </article>
-
-        <!-- SOFTWARE A MEDIDA (SISTEMA, NO ES UNA WEB) -->
-        <article class="pricing-card pricing-software-card">
-          <div class="software-badge-tag">No es una web · Es Software</div>
-          <div class="plan-header">
-            <h3 class="plan-name">Software a medida</h3>
-            <div class="plan-price-wrapper">
-              <span class="plan-price-prefix">desde</span>
-              <span class="plan-price">$250.000</span>
-              <span class="plan-currency">CLP</span>
-            </div>
-            <span class="plan-badge-hosting" style="background: rgba(25, 181, 254, 0.15); color: var(--celeste-brillante); border: 1px solid rgba(25, 181, 254, 0.3);">
-              Sistema operativo para empresas
-            </span>
-          </div>
-
-          <div class="plan-divider"></div>
-
-          <ul class="plan-features">
-            <li class="feature-item">
-              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span><strong>Desarrollo de software de gestión:</strong> ERP, CRM, inventarios o control interno.</span>
-            </li>
-            <li class="feature-item">
-              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span><strong>Base de datos relacional</strong> segura (PostgreSQL / MySQL) y lógica de negocio privada.</span>
-            </li>
-            <li class="feature-item">
-              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span><strong>Panel de administración</strong> con cuentas de usuario, roles y permisos de acceso.</span>
-            </li>
-            <li class="feature-item">
-              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span><strong>Automatización de procesos:</strong> reportes automáticos en PDF/Excel y notificaciones.</span>
-            </li>
-            <li class="feature-item">
-              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-              <span><strong>Puesta en marcha en servidor</strong> y soporte técnico directo conmigo.</span>
-            </li>
-          </ul>
-
-          <a href="#contacto" class="btn btn-secondary" data-software-quote data-plan-quote="Software a Medida" data-plan-price="desde $250.000 CLP">
-            Cotizar software a medida
-          </a>
-        </article>
+        </div>
       </div>
 
-      <!-- Cuadro de Transparencia de Hosting -->
-      <div class="pricing-transparency-box">
-        <div class="transparency-content">
-          <div class="transparency-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="12" y1="16" x2="12" y2="12"/>
-              <line x1="12" y1="8" x2="12.01" y2="8"/>
-            </svg>
-          </div>
-          <div class="transparency-text">
-            <h4>Renovación del hosting transparente</h4>
-            <p>
-              Después del primer año, el servicio de hosting se renueva por <strong>$60.000 CLP anuales</strong>. Mantenemos tus costos claros y previsibles, sin cláusulas ocultas ni sorpresas.
-            </p>
+      <!-- 4 Tarjetas Flotantes Glassmorphism (Automatización, IA, Software, Web) -->
+      <div class="hero-glass-cards" aria-label="Áreas tecnológicas">
+        <div class="hero-glass-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+            <polyline points="17 6 23 6 23 12" />
+            <rect x="3" y="19" width="3" height="3" />
+            <rect x="9" y="16" width="3" height="6" />
+            <rect x="15" y="13" width="3" height="9" />
+          </svg>
+          <span>Automatización</span>
+        </div>
+        <div class="hero-glass-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="4" y="8" width="16" height="11" rx="3" />
+            <path d="M12 8V4" />
+            <circle cx="12" cy="3" r="1" />
+            <circle cx="9.5" cy="13.5" r="1.2" fill="currentColor" />
+            <circle cx="14.5" cy="13.5" r="1.2" fill="currentColor" />
+            <path d="M9.5 16.5h5" />
+          </svg>
+          <span>IA</span>
+        </div>
+        <div class="hero-glass-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+            <polyline points="12 12 12 17" />
+            <polyline points="9.5 14.5 12 12 14.5 14.5" />
+          </svg>
+          <span>Software</span>
+        </div>
+        <div class="hero-glass-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span>Web</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra inferior: Empresas / Clientes (Dinámica desde /api/portafolio: mín. 3, máx. 5) -->
+    <div class="hero-featured-bar" id="hero-featured-bar">
+      <div class="container hero-featured-inner">
+        <div class="hero-featured-logos" id="hero-featured-logos">
+          <a href="#portafolio" class="hero-featured-item">
+            <img src="assets/logos/vinzer.svg" alt="Vinzer" width="24" height="24" />
+            <span>Vinzer</span>
+          </a>
+          <a href="#portafolio" class="hero-featured-item">
+            <img src="assets/logos/ac-norte.svg" alt="AC NORTE" width="24" height="24" />
+            <span>AC NORTE</span>
+          </a>
+          <a href="#portafolio" class="hero-featured-item">
+            <img src="assets/logos/garritas.svg" alt="Garritas al Cielo" width="24" height="24" />
+            <span>Garritas al Cielo</span>
+          </a>
+          <a href="#portafolio" class="hero-featured-item">
+            <img src="assets/logos/santiago-filtros.svg" alt="Santiago Filtros" width="24" height="24" />
+            <span>Santiago Filtros</span>
+          </a>
+          <a href="#portafolio" class="hero-featured-item">
+            <img src="assets/logos/kirey-lashes.svg" alt="Kirey Lashes" width="24" height="24" />
+            <span>Kirey Lashes</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       1.1 INDICADORES DE CONFIANZA Y CAPACIDADES REALES
+       ============================================================ -->
+  <section class="trust-strip" aria-label="Capacidades y enfoque técnico">
+    <!-- Onda luminosa decorativa azul & naranja eléctrico -->
+    <svg class="trust-wave-bg" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="trust-wave-orange" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.1" />
+          <stop offset="30%" stop-color="#ff6b00" stop-opacity="0.85" />
+          <stop offset="65%" stop-color="#ff8a33" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.15" />
+        </linearGradient>
+        <linearGradient id="trust-wave-blue" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#2563eb" stop-opacity="0.15" />
+          <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.65" />
+          <stop offset="100%" stop-color="#ff6b00" stop-opacity="0.45" />
+        </linearGradient>
+      </defs>
+      <path d="M0,115 C240,55 480,150 760,105 C1040,60 1240,135 1440,85" fill="none" stroke="url(#trust-wave-blue)" stroke-width="1.6" />
+      <path d="M0,128 C280,155 520,75 820,120 C1100,155 1280,80 1440,52" fill="none" stroke="url(#trust-wave-orange)" stroke-width="2.2" />
+      <path d="M0,138 C320,95 600,155 920,112 C1180,78 1320,120 1440,95" fill="none" stroke="url(#trust-wave-blue)" stroke-width="1" stroke-dasharray="3 6" />
+    </svg>
+
+    <div class="container trust-strip-grid">
+      <!-- 1. Experiencia aplicada -->
+      <div class="trust-metric-card">
+        <div class="trust-iso-icon" aria-hidden="true">
+          <svg viewBox="0 0 88 74" fill="none">
+            <defs>
+              <linearGradient id="iso-blue-1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#1d4ed8" />
+              </linearGradient>
+              <linearGradient id="iso-orange-1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff9e44" />
+                <stop offset="100%" stop-color="#ff6b00" />
+              </linearGradient>
+            </defs>
+            <polygon points="44,68 10,50 44,32 78,50" fill="rgba(37, 99, 235, 0.22)" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1" />
+            <!-- Pantalla laptop isométrica -->
+            <polygon points="22,14 64,6 64,38 22,46" rx="3" fill="rgba(11, 24, 52, 0.95)" stroke="url(#iso-blue-1)" stroke-width="2" stroke-linejoin="round" />
+            <polygon points="25,17 61,10 61,35 25,42" fill="rgba(37, 99, 235, 0.25)" />
+            <!-- Código </> naranja eléctrico -->
+            <path d="M36,24 L31,29 L36,33" stroke="url(#iso-orange-1)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M50,21 L55,25 L50,30" stroke="url(#iso-orange-1)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="45" y1="20" x2="41" y2="33" stroke="url(#iso-orange-1)" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Base teclado -->
+            <polygon points="22,46 64,38 78,49 36,58" fill="rgba(15, 34, 72, 0.95)" stroke="url(#iso-blue-1)" stroke-width="1.8" stroke-linejoin="round" />
+            <polygon points="46,47 56,45 60,48 50,50" fill="rgba(56, 189, 248, 0.45)" />
+          </svg>
+        </div>
+        <div class="trust-metric-body">
+          <div class="trust-metric-value">Experiencia aplicada</div>
+          <span class="trust-accent-bar" aria-hidden="true"></span>
+          <div class="trust-metric-label">Proyectos reales en software, plataformas digitales y soluciones empresariales.</div>
+        </div>
+      </div>
+
+      <!-- 2. Soluciones multisectoriales -->
+      <div class="trust-metric-card">
+        <div class="trust-iso-icon" aria-hidden="true">
+          <svg viewBox="0 0 88 74" fill="none">
+            <defs>
+              <linearGradient id="iso-blue-2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#1e40af" />
+              </linearGradient>
+              <linearGradient id="iso-orange-2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff9e44" />
+                <stop offset="100%" stop-color="#ff6b00" />
+              </linearGradient>
+            </defs>
+            <polygon points="44,68 12,51 44,34 76,51" fill="rgba(37, 99, 235, 0.2)" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1" />
+            <!-- Capa inferior azul -->
+            <polygon points="44,54 20,42 44,30 68,42" fill="rgba(29, 78, 216, 0.45)" stroke="url(#iso-blue-2)" stroke-width="1.8" stroke-linejoin="round" />
+            <!-- Capa media azul -->
+            <polygon points="44,42 20,30 44,18 68,30" fill="rgba(37, 99, 235, 0.55)" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round" />
+            <!-- Capa superior naranja eléctrico -->
+            <polygon points="44,30 20,18 44,6 68,18" fill="rgba(255, 107, 0, 0.35)" stroke="url(#iso-orange-2)" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="trust-metric-body">
+          <div class="trust-metric-value">Soluciones multisectoriales</div>
+          <span class="trust-accent-bar" aria-hidden="true"></span>
+          <div class="trust-metric-label">Experiencia en industria, comercio, educación y servicios.</div>
+        </div>
+      </div>
+
+      <!-- 3. Tecnología e integración -->
+      <div class="trust-metric-card">
+        <div class="trust-iso-icon" aria-hidden="true">
+          <svg viewBox="0 0 88 74" fill="none">
+            <defs>
+              <linearGradient id="iso-blue-3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#2563eb" />
+              </linearGradient>
+              <linearGradient id="iso-orange-3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff9e44" />
+                <stop offset="100%" stop-color="#ff6b00" />
+              </linearGradient>
+            </defs>
+            <!-- Engranaje azul eléctrico -->
+            <path d="M35 16 L39 16 L40.5 21.5 A13 13 0 0 1 44.5 23 L49.5 20 L52.5 23 L49.5 28 A13 13 0 0 1 51 32 L56.5 33.5 L56.5 37.5 L51 39 A13 13 0 0 1 49.5 43 L52.5 48 L49.5 51 L44.5 48 A13 13 0 0 1 40.5 49.5 L39 55 L35 55 L33.5 49.5 A13 13 0 0 1 29.5 48 L24.5 51 L21.5 48 L24.5 43 A13 13 0 0 1 23 39 L17.5 37.5 L17.5 33.5 L23 32 A13 13 0 0 1 24.5 28 L21.5 23 L24.5 20 L29.5 23 A13 13 0 0 1 33.5 21.5 Z"
+              fill="rgba(37, 99, 235, 0.3)" stroke="url(#iso-blue-3)" stroke-width="2" stroke-linejoin="round" />
+            <circle cx="37" cy="35.5" r="7" fill="rgba(10, 22, 48, 0.95)" stroke="#38bdf8" stroke-width="1.8" />
+            <!-- Conectores y nodos naranja eléctrico -->
+            <path d="M55 31 L65 22 L72 22" stroke="url(#iso-orange-3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M57 35.5 L73 35.5" stroke="url(#iso-orange-3)" stroke-width="2" stroke-linecap="round" />
+            <path d="M55 40 L65 49 L72 49" stroke="url(#iso-orange-3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="74" cy="22" r="3.5" fill="#ff6b00" stroke="#ffb36b" stroke-width="1.2" />
+            <circle cx="75" cy="35.5" r="3.5" fill="#ff6b00" stroke="#ffb36b" stroke-width="1.2" />
+            <circle cx="74" cy="49" r="3.5" fill="#ff6b00" stroke="#ffb36b" stroke-width="1.2" />
+          </svg>
+        </div>
+        <div class="trust-metric-body">
+          <div class="trust-metric-value">Tecnología e integración</div>
+          <span class="trust-accent-bar" aria-hidden="true"></span>
+          <div class="trust-metric-label">Software, APIs, automatización e inteligencia artificial.</div>
+        </div>
+      </div>
+
+      <!-- 4. Iquique · Todo Chile -->
+      <div class="trust-metric-card">
+        <div class="trust-iso-icon" aria-hidden="true">
+          <svg viewBox="0 0 88 74" fill="none">
+            <defs>
+              <linearGradient id="iso-orange-4" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff9e44" />
+                <stop offset="100%" stop-color="#ff6b00" />
+              </linearGradient>
+            </defs>
+            <!-- Plataforma mapa azul eléctrico -->
+            <polygon points="44,66 10,48 44,30 78,48" fill="rgba(29, 78, 216, 0.32)" stroke="#38bdf8" stroke-width="1.6" stroke-linejoin="round" />
+            <ellipse cx="44" cy="47" rx="16" ry="8" fill="none" stroke="rgba(56, 189, 248, 0.55)" stroke-width="1.4" />
+            <ellipse cx="44" cy="47" rx="8" ry="4" fill="rgba(255, 107, 0, 0.28)" stroke="#ff6b00" stroke-width="1.2" />
+            <!-- Pin ubicación naranja eléctrico -->
+            <path d="M44 46 C44 46 31 32.5 31 22.5 C31 15.3 36.8 9.5 44 9.5 C51.2 9.5 57 15.3 57 22.5 C57 32.5 44 46 44 46 Z"
+              fill="url(#iso-orange-4)" stroke="#ffb36b" stroke-width="1.8" stroke-linejoin="round" />
+            <circle cx="44" cy="22.5" r="5" fill="#0b1736" stroke="#ffcca0" stroke-width="1.2" />
+          </svg>
+        </div>
+        <div class="trust-metric-body">
+          <div class="trust-metric-value">Iquique · Todo Chile</div>
+          <span class="trust-accent-bar" aria-hidden="true"></span>
+          <div class="trust-metric-label">Atención directa desde Iquique y Alto Hospicio, con cobertura nacional.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2. SOBRE MÍ · ENFOQUE PROFESIONAL Y ARQUITECTURA
+       ============================================================ -->
+  <section class="section diff-section" id="sobre-mi">
+    <div class="container">
+      <div class="diff-layout" data-diff-interactive>
+        <!-- COLUMNA IZQUIERDA: PRESENTACIÓN PERSONAL, ENFOQUE Y 4 CAPACIDADES -->
+        <div class="diff-editorial">
+          <span class="section-tag">SOBRE MÍ · ENFOQUE PROFESIONAL</span>
+          <h2 class="diff-title">
+            Entiendo los problemas.
+            <span class="diff-title-accent">Desarrollo la tecnología para resolverlos.</span>
+          </h2>
+          <p class="diff-lead">
+            Soy <strong>Diego Luque</strong>, desarrollador de software y soluciones tecnológicas.
+          </p>
+          <p class="diff-lead diff-lead-secondary">
+            Me especializo en entender cómo funcionan los negocios, identificar oportunidades de mejora y transformar necesidades empresariales en herramientas digitales.
+          </p>
+          <p class="diff-lead diff-lead-secondary">
+            Trabajo en desarrollo web, software a medida, integración de sistemas y automatización, combinando tecnología y visión práctica para crear soluciones que aporten valor real.
+          </p>
+
+          <div class="diff-blocks diff-blocks-grid" role="list">
+            <article class="diff-block" role="listitem" tabindex="0" data-arch-stage="1">
+              <div class="diff-block-icon" aria-hidden="true">
+                <!-- Lucide: code-2 -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m18 16 4-4-4-4" />
+                  <path d="m6 8-4 4 4 4" />
+                  <path d="m14.5 4-5 16" />
+                </svg>
+              </div>
+              <div class="diff-block-content">
+                <h3>Desarrollo de software</h3>
+                <p>Sistemas web y aplicaciones pensadas para la forma en que opera tu negocio.</p>
+              </div>
+            </article>
+
+            <article class="diff-block" role="listitem" tabindex="0" data-arch-stage="1">
+              <div class="diff-block-icon" aria-hidden="true">
+                <!-- Lucide: search-check -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m8 11 2 2 4-4" />
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              </div>
+              <div class="diff-block-content">
+                <h3>Análisis de procesos empresariales</h3>
+                <p>Comprendo tus flujos de trabajo reales antes de proponer una herramienta.</p>
+              </div>
+            </article>
+
+            <article class="diff-block" role="listitem" tabindex="0" data-arch-stage="2">
+              <div class="diff-block-icon" aria-hidden="true">
+                <!-- Lucide: git-branch -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="6" x2="6" y1="3" y2="15" />
+                  <circle cx="18" cy="6" r="3" />
+                  <circle cx="6" cy="18" r="3" />
+                  <path d="M18 9a9 9 0 0 1-9 9" />
+                </svg>
+              </div>
+              <div class="diff-block-content">
+                <h3>Integración de sistemas</h3>
+                <p>Conexión ordenada entre plataformas, APIs, ERP y bases de datos.</p>
+              </div>
+            </article>
+
+            <article class="diff-block diff-block-emerald" role="listitem" tabindex="0" data-arch-stage="3">
+              <div class="diff-block-icon" aria-hidden="true">
+                <!-- Lucide: cpu -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="16" height="16" x="4" y="4" rx="2" />
+                  <rect width="6" height="6" x="9" y="9" rx="1" />
+                  <path d="M15 2v2" /><path d="M15 20v2" /><path d="M2 15h2" /><path d="M2 9h2" />
+                  <path d="M20 15h2" /><path d="M20 9h2" /><path d="M9 2v2" /><path d="M9 20v2" />
+                </svg>
+              </div>
+              <div class="diff-block-content">
+                <h3>Automatización e inteligencia artificial</h3>
+                <p>Flujos automáticos e IA aplicada para reducir trabajo manual y escalar.</p>
+              </div>
+            </article>
           </div>
         </div>
-        <a href="#contacto" class="btn btn-outline btn-sm">Consultar detalles</a>
-      </div>
 
-      <p class="pricing-note">
-        * Los precios finales y el alcance se confirman según los requerimientos de cada proyecto.
-      </p>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       3. SERVICIOS PRINCIPALES
-       ============================================================ -->
-  <section class="section section-darker" id="servicios">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Soluciones Especializadas</span>
-        <h2 class="section-title">Servicios diseñados para tu negocio</h2>
-        <p class="section-subtitle">
-          Herramientas prácticas que resuelven problemas reales y generan impacto comercial medible.
-        </p>
-      </div>
-
-      <div class="services-grid">
-        <article class="service-card">
-          <div class="service-icon-wrapper">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-              <line x1="8" y1="21" x2="16" y2="21"/>
-              <line x1="12" y1="17" x2="12" y2="21"/>
-            </svg>
-          </div>
-          <h3 class="service-title">Desarrollo de sitios web</h3>
-          <p class="service-desc">
-            Diseñamos y desarrollamos páginas web profesionales, rápidas, responsivas y adaptadas a las necesidades de cada negocio. Ideales para empresas, emprendedores y marcas que buscan fortalecer su presencia digital.
-          </p>
-          <a href="#planes" class="btn btn-outline">Ver planes web</a>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon-wrapper">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="16 18 22 12 16 6"/>
-              <polyline points="8 6 2 12 8 18"/>
-            </svg>
-          </div>
-          <h3 class="service-title">Software a medida</h3>
-          <p class="service-desc">
-            Creamos sistemas y plataformas personalizados para resolver problemas específicos, optimizar procesos internos, centralizar información y mejorar la productividad de las empresas.
-          </p>
-          <a href="#software" class="btn btn-outline">Ver soluciones</a>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon-wrapper">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-            </svg>
-          </div>
-          <h3 class="service-title">Automatización e inteligencia artificial</h3>
-          <p class="service-desc">
-            Desarrollamos bots y herramientas de automatización capaces de generar y enviar reportes por correo electrónico, procesar información, reducir tareas repetitivas e incorporar inteligencia artificial cuando realmente aporta valor.
-          </p>
-          <a href="#contacto" class="btn btn-outline">Automatizar tareas</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       4. SOFTWARE A MEDIDA & SECTORES DE EXPERIENCIA
-       ============================================================ -->
-  <section class="section" id="software">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Desarrollo a la Medida</span>
-        <h2 class="section-title">Software diseñado para resolver problemas reales.</h2>
-        <p class="section-subtitle">
-          No todas las empresas trabajan de la misma manera. Desarrollamos software personalizado para automatizar tareas, mejorar el control de la información y crear herramientas adaptadas a cada operación.
-        </p>
-      </div>
-
-      <div class="software-sectors-grid">
-        <article class="sector-card">
-          <div class="sector-header">
-            <div class="sector-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <!-- COLUMNA DERECHA: ECOSISTEMA TECNOLÓGICO INTERACTIVO -->
+        <div class="arch-ecosystem"
+          aria-label="Arquitectura tecnológica: Sistemas y datos, Integraciones y automatización, Resultados y gestión">
+          <div class="arch-header">
+            <div class="arch-header-title">
+              <span class="arch-window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </span>
+              <span>ARQUITECTURA DE SOLUCIÓN</span>
             </div>
-            <h3 class="sector-title">Crematorios de mascotas</h3>
-          </div>
-          <p class="sector-desc">
-            Sistemas para gestionar servicios, clientes, operaciones, trazabilidad y experiencias conmemorativas.
-          </p>
-        </article>
-
-        <article class="sector-card">
-          <div class="sector-header">
-            <div class="sector-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <div class="arch-status-pill">
+              <span class="arch-status-dot" aria-hidden="true"></span>
+              <span>Flujo conectado</span>
             </div>
-            <h3 class="sector-title">Finanzas y contabilidad</h3>
           </div>
-          <p class="sector-desc">
-            Herramientas de gestión, procesamiento de información, automatización de tareas y generación de reportes.
-          </p>
-        </article>
 
-        <article class="sector-card">
-          <div class="sector-header">
-            <div class="sector-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <div class="arch-flow">
+            <!-- ETAPA 1: SISTEMAS Y DATOS -->
+            <div class="arch-stage" data-arch-stage="1">
+              <div class="arch-stage-meta">
+                <span class="arch-stage-index">01</span>
+                <span class="arch-stage-label">Sistemas y datos</span>
+                <span class="arch-stage-tag">Origen</span>
+              </div>
+              <div class="arch-nodes-row arch-nodes-3">
+                <div class="arch-node">
+                  <div class="arch-node-head">
+                    <span class="arch-node-icon">
+                      <!-- Lucide: database -->
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <ellipse cx="12" cy="5" rx="9" ry="3" />
+                        <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+                        <path d="M3 12A9 3 0 0 0 21 12" />
+                      </svg>
+                    </span>
+                    <span class="arch-node-led arch-led-blue" aria-hidden="true"></span>
+                  </div>
+                  <div class="arch-node-title">Bases de datos</div>
+                  <div class="arch-node-sub">Estructura segura</div>
+                </div>
+
+                <div class="arch-node">
+                  <div class="arch-node-head">
+                    <span class="arch-node-icon">
+                      <!-- Lucide: plug-zap / webhook -->
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22v-5" />
+                        <path d="M9 8V2" />
+                        <path d="M15 8V2" />
+                        <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" />
+                      </svg>
+                    </span>
+                    <span class="arch-node-led arch-led-blue" aria-hidden="true"></span>
+                  </div>
+                  <div class="arch-node-title">APIs</div>
+                  <div class="arch-node-sub">Servicios externos</div>
+                </div>
+
+                <div class="arch-node">
+                  <div class="arch-node-head">
+                    <span class="arch-node-icon">
+                      <!-- Lucide: blocks -->
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="7" height="7" x="14" y="3" rx="1" />
+                        <path
+                          d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3" />
+                      </svg>
+                    </span>
+                    <span class="arch-node-led arch-led-blue" aria-hidden="true"></span>
+                  </div>
+                  <div class="arch-node-title">ERP</div>
+                  <div class="arch-node-sub">Gestión interna</div>
+                </div>
+              </div>
             </div>
-            <h3 class="sector-title">Colegios e instituciones educativas</h3>
-          </div>
-          <p class="sector-desc">
-            Plataformas de apoyo a la gestión, automatización de procesos, reportes y optimización de tareas administrativas.
-          </p>
-        </article>
 
-        <article class="sector-card">
-          <div class="sector-header">
-            <div class="sector-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <!-- CONECTOR SVG 1 -> 2 -->
+            <div class="arch-connector" aria-hidden="true">
+              <svg viewBox="0 0 480 42" fill="none" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="archGradBlue" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.75" />
+                    <stop offset="100%" stop-color="#2563EB" stop-opacity="0.9" />
+                  </linearGradient>
+                </defs>
+                <!-- Desde nodo izquierdo (80) hacia motor izquierdo (125) -->
+                <path class="arch-path" d="M 80 0 V 14 C 80 22, 125 20, 125 28 V 42" stroke="url(#archGradBlue)"
+                  stroke-width="1.6" />
+                <!-- Desde nodo central (240) ramificado hacia ambos motores (125 y 355) -->
+                <path class="arch-path" d="M 240 0 V 15 C 240 22, 125 20, 125 28 V 42" stroke="url(#archGradBlue)"
+                  stroke-width="1.4" stroke-dasharray="4 4" />
+                <path class="arch-path" d="M 240 0 V 15 C 240 22, 355 20, 355 28 V 42" stroke="url(#archGradBlue)"
+                  stroke-width="1.4" stroke-dasharray="4 4" />
+                <!-- Desde nodo derecho (400) hacia motor derecho (355) -->
+                <path class="arch-path" d="M 400 0 V 14 C 400 22, 355 20, 355 28 V 42" stroke="url(#archGradBlue)"
+                  stroke-width="1.6" />
+                <!-- Nodos de entrada -->
+                <circle cx="80" cy="2" r="2.6" fill="#38BDF8" />
+                <circle cx="240" cy="2" r="2.6" fill="#38BDF8" />
+                <circle cx="400" cy="2" r="2.6" fill="#38BDF8" />
+                <!-- Nodos de llegada -->
+                <circle cx="125" cy="39" r="3" fill="#60A5FA" />
+                <circle cx="355" cy="39" r="3" fill="#60A5FA" />
+              </svg>
             </div>
-            <h3 class="sector-title">Ventas B2B</h3>
-          </div>
-          <p class="sector-desc">
-            Sistemas para gestionar operaciones comerciales, clientes empresariales, procesos de venta y seguimiento.
-          </p>
-        </article>
 
-        <article class="sector-card">
-          <div class="sector-header">
-            <div class="sector-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <!-- ETAPA 2: INTEGRACIONES Y AUTOMATIZACIÓN -->
+            <div class="arch-stage arch-stage-core" data-arch-stage="2">
+              <div class="arch-stage-meta">
+                <span class="arch-stage-index">02</span>
+                <span class="arch-stage-label">Integraciones y automatización</span>
+                <span class="arch-stage-tag arch-tag-core">Motor lógico</span>
+              </div>
+              <div class="arch-nodes-row arch-nodes-2">
+                <div class="arch-node arch-node-core">
+                  <div class="arch-node-head">
+                    <span class="arch-node-icon arch-icon-cyan">
+                      <!-- Lucide: workflow -->
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="8" height="8" x="3" y="3" rx="2" />
+                        <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+                        <rect width="8" height="8" x="13" y="13" rx="2" />
+                      </svg>
+                    </span>
+                    <span class="arch-node-led arch-led-cyan" aria-hidden="true"></span>
+                  </div>
+                  <div class="arch-node-title">Automatizaciones</div>
+                  <div class="arch-node-sub">Reglas, alertas y sincronización</div>
+                </div>
+
+                <div class="arch-node arch-node-core">
+                  <div class="arch-node-head">
+                    <span class="arch-node-icon arch-icon-cyan">
+                      <!-- Lucide: cpu -->
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="16" height="16" x="4" y="4" rx="2" />
+                        <rect width="6" height="6" x="9" y="9" rx="1" />
+                        <path d="M15 2v2" />
+                        <path d="M15 20v2" />
+                        <path d="M2 15h2" />
+                        <path d="M2 9h2" />
+                        <path d="M20 15h2" />
+                        <path d="M20 9h2" />
+                        <path d="M9 2v2" />
+                        <path d="M9 20v2" />
+                      </svg>
+                    </span>
+                    <span class="arch-node-led arch-led-green" aria-hidden="true"></span>
+                  </div>
+                  <div class="arch-node-title">Inteligencia artificial</div>
+                  <div class="arch-node-sub">Clasificación, asistentes y análisis</div>
+                </div>
+              </div>
             </div>
-            <h3 class="sector-title">Automatización empresarial</h3>
-          </div>
-          <p class="sector-desc">
-            Bots que procesan datos y envían informes por correo electrónico, ayudando a reducir el trabajo manual.
-          </p>
-        </article>
 
-        <article class="sector-card">
-          <div class="sector-header">
-            <div class="sector-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            <!-- CONECTOR SVG 2 -> 3 -->
+            <div class="arch-connector" aria-hidden="true">
+              <svg viewBox="0 0 480 42" fill="none" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="archGradEmerald" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.85" />
+                    <stop offset="100%" stop-color="#10B981" stop-opacity="0.95" />
+                  </linearGradient>
+                </defs>
+                <!-- Convergencia desde ambos motores (125 y 355) hacia resultados (240) -->
+                <path class="arch-path" d="M 125 0 V 14 C 125 24, 240 20, 240 30 V 42" stroke="url(#archGradEmerald)"
+                  stroke-width="1.8" />
+                <path class="arch-path" d="M 355 0 V 14 C 355 24, 240 20, 240 30 V 42" stroke="url(#archGradEmerald)"
+                  stroke-width="1.8" />
+                <circle cx="125" cy="2" r="2.8" fill="#38BDF8" />
+                <circle cx="355" cy="2" r="2.8" fill="#38BDF8" />
+                <circle cx="240" cy="39" r="3.4" fill="#10B981" />
+              </svg>
             </div>
-            <h3 class="sector-title">Soluciones con inteligencia artificial</h3>
-          </div>
-          <p class="sector-desc">
-            Incorporación de IA para analizar información, asistir en tareas específicas, optimizar flujos de trabajo y mejorar determinados procesos.
-          </p>
-        </article>
-      </div>
 
-      <!-- Bloque Destacado de Llamado a la Acción -->
-      <div class="software-callout-card">
-        <div class="callout-text">
-          <h3>¿Tienes un proceso que consume demasiado tiempo?</h3>
-          <p>Podemos convertirlo en una solución tecnológica.</p>
+            <!-- ETAPA 3: RESULTADOS Y GESTIÓN -->
+            <div class="arch-stage arch-stage-output" data-arch-stage="3">
+              <div class="arch-stage-meta">
+                <span class="arch-stage-index arch-index-green">03</span>
+                <span class="arch-stage-label">Resultados y gestión</span>
+                <span class="arch-stage-tag arch-tag-green">Operación</span>
+              </div>
+              <div class="arch-node arch-node-output">
+                <div class="arch-output-main">
+                  <span class="arch-node-icon arch-icon-green">
+                    <!-- Lucide: layout-dashboard -->
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="7" height="9" x="3" y="3" rx="1" />
+                      <rect width="7" height="5" x="14" y="3" rx="1" />
+                      <rect width="7" height="9" x="14" y="12" rx="1" />
+                      <rect width="7" height="5" x="3" y="16" rx="1" />
+                    </svg>
+                  </span>
+                  <div class="arch-output-text">
+                    <div class="arch-node-title">Dashboards y reportes</div>
+                    <div class="arch-node-sub">Control operativo, trazabilidad e información clara para decidir mejor
+                    </div>
+                  </div>
+                </div>
+                <div class="arch-output-chips">
+                  <span>Paneles en tiempo real</span>
+                  <span>Reportes automáticos</span>
+                  <span>Control centralizado</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <a href="#contacto" class="btn btn-primary btn-lg" data-software-quote>
-          Cuéntanos tu proyecto
-        </a>
+      </div>
+
+      <!-- FRANJA INFERIOR: UBICACIÓN Y CTAs -->
+      <div class="diff-footer-bar">
+        <div class="diff-location-info">
+          <span class="diff-location-dot" aria-hidden="true"></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>Iquique, Chile · Atención remota y presencial · Proyectos en todo Chile</span>
+        </div>
+
+        <div class="diff-footer-actions">
+          <a href="#contacto" class="btn btn-primary">
+            <span>Hablemos de tu proyecto</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+          <a href="#portafolio" class="btn btn-secondary">Ver proyectos realizados</a>
+          <a href="/sobre-mi" class="btn btn-outline">Perfil completo →</a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ============================================================
-       5. PORTAFOLIO — PROYECTOS REALIZADOS
+       3. PORTAFOLIO — PROYECTOS REALIZADOS
        ============================================================ -->
   <section class="section section-darker" id="portafolio">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Trabajos & Soluciones</span>
-        <h2 class="section-title">Portafolio de soluciones tecnológicas</h2>
+        <span class="section-tag">Proyectos Reales</span>
+        <h2 class="section-title">Portafolio de proyectos y plataformas</h2>
         <p class="section-subtitle">
-          Ejemplos de plataformas de gestión, bots de automatización y sitios web corporativos diseñados a medida.
+          Sitios web corporativos, comerciales y plataformas SaaS desarrolladas para empresas reales. Explora cada
+          proyecto o revisa su caso de estudio.
         </p>
       </div>
 
+      <div class="portfolio-filters" id="portfolio-filters" role="group" aria-label="Filtrar proyectos por categoría">
+        <button type="button" class="portfolio-filter-btn active" data-filter="todos">Todos</button>
+        <button type="button" class="portfolio-filter-btn" data-filter="desarrollo-web">Desarrollo web</button>
+        <button type="button" class="portfolio-filter-btn" data-filter="software">Software y plataformas</button>
+        <button type="button" class="portfolio-filter-btn" data-filter="automatizacion">Automatización</button>
+      </div>
+
       <div class="portfolio-grid" id="portfolio-container">
-        <!-- Hidratado dinámicamente desde /api/portafolio con paginación de 6 ítems -->
+        <!-- Hidratado dinámicamente desde /api/portafolio con filtros y paginación de 6 ítems -->
       </div>
       <div class="portfolio-pagination" id="portfolio-pagination" aria-label="Paginación de portafolio"></div>
+
+      <div style="text-align: center; margin-top: 32px;">
+        <a href="proyectos/" class="btn btn-secondary">Ver todos los casos de estudio →</a>
+      </div>
     </div>
   </section>
 
   <!-- ============================================================
-       6. CÓMO TRABAJAMOS — PROCESO EN 4 ETAPAS
+       4. SERVICIOS PRINCIPALES — SOLUCIONES TECNOLÓGICAS
+       ============================================================ -->
+  <section class="section services-section" id="servicios">
+    <div class="container">
+      <div class="section-header services-header">
+        <span class="section-tag">Soluciones Tecnológicas</span>
+        <h2 class="section-title">Tecnología que <span class="services-title-accent">impulsa tu negocio.</span></h2>
+        <p class="section-subtitle">
+          Desde una página web hasta sistemas empresariales inteligentes. Desarrollo soluciones para trabajar mejor,
+          automatizar procesos y crecer.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- TARJETA 1: DESARROLLO WEB -->
+        <article class="service-card service-card-web">
+          <div class="service-media">
+            <img src="/assets/servicios/desarrollo-web.webp"
+              alt="Mockup de sitio web moderno en pantalla de escritorio acompañado de vista móvil responsive"
+              width="800" height="520" loading="lazy" decoding="async">
+            <span class="service-media-badge">01 · Presencia Digital</span>
+          </div>
+
+          <div class="service-body">
+            <h3 class="service-title">Desarrollo web</h3>
+            <p class="service-desc">
+              Experiencias digitales modernas en planes Normal, Pro y Ultra orientadas a conversión y crecimiento.
+            </p>
+            <ul class="service-bullets">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="10" x="2" y="4" rx="2" />
+                  <rect width="6" height="10" x="16" y="10" rx="1" />
+                </svg>
+                <span>Diseño personalizado y adaptable a dispositivos.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+                <span>Optimización SEO y rendimiento.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                </svg>
+                <span>1er año de hosting gratis, SSL y WhatsApp.</span>
+              </li>
+            </ul>
+            <a href="/servicios/desarrollo-web" class="btn btn-outline service-cta">
+              <span>Conocer desarrollo web</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- TARJETA 2: SOFTWARE A MEDIDA -->
+        <article class="service-card service-card-software">
+          <div class="service-media">
+            <img src="/assets/servicios/software-a-medida.webp"
+              alt="Interfaz de dashboard administrativo empresarial con gráficos, indicadores y módulos de gestión"
+              width="800" height="520" loading="lazy" decoding="async">
+            <span class="service-media-badge">02 · Sistemas Empresariales</span>
+          </div>
+
+          <div class="service-body">
+            <h3 class="service-title">Software a medida</h3>
+            <p class="service-desc">
+              Plataformas propias adaptadas a tu operación, con IA integrada opcional y conexión directa a tus datos.
+            </p>
+            <ul class="service-bullets">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect width="7" height="7" x="3" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="14" rx="1" />
+                  <rect width="7" height="7" x="3" y="14" rx="1" />
+                </svg>
+                <span>Sistemas de gestión, ERP, CRM y portales.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 3v18h18" />
+                  <path d="M18 17V9" />
+                  <path d="M13 17V5" />
+                  <path d="M8 17v-3" />
+                </svg>
+                <span>Módulo de IA opcional y propiedad sin licencias.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                  <path d="M3 12a9 3 0 0 0 18 0" />
+                </svg>
+                <span>Integración con Softland, ERPs y bases de datos.</span>
+              </li>
+            </ul>
+            <a href="/servicios/software-a-medida" class="btn btn-outline service-cta">
+              <span>Conocer software a medida</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- TARJETA 3: AUTOMATIZACIÓN E IA -->
+        <article class="service-card service-card-ai">
+          <div class="service-media">
+            <img src="/assets/servicios/automatizacion-ia.webp"
+              alt="Flujo tecnológico de automatización conectando aplicaciones, bases de datos, inteligencia artificial y notificaciones"
+              width="800" height="520" loading="lazy" decoding="async">
+            <span class="service-media-badge service-badge-teal">03 · Eficiencia &amp; IA</span>
+          </div>
+
+          <div class="service-body">
+            <h3 class="service-title">Automatización, ERP e IA</h3>
+            <p class="service-desc">
+              Reportes automáticos de Softland y ERPs por correo, intermediarios que hablan con tu software e integración de IA.
+            </p>
+            <ul class="service-bullets">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect width="8" height="8" x="3" y="3" rx="2" />
+                  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+                  <rect width="8" height="8" x="13" y="13" rx="2" />
+                </svg>
+                <span>Intermediarios que conectan con tu sistema actual.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                  <path d="M10 13H8" />
+                  <path d="M16 17H8" />
+                  <path d="M16 13h-2" />
+                </svg>
+                <span>Reportes personalizados Softland / ERP por correo.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 8V4H8" />
+                  <rect width="16" height="12" x="4" y="8" rx="2" />
+                  <path d="M2 14h2" />
+                  <path d="M20 14h2" />
+                  <path d="M15 13v2" />
+                  <path d="M9 13v2" />
+                </svg>
+                <span>Agentes de Inteligencia Artificial y lectura documental.</span>
+              </li>
+            </ul>
+            <a href="/servicios/automatizacion-ia" class="btn btn-outline service-cta service-cta-teal">
+              <span>Conocer automatización e IA</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div style="text-align: center; margin-top: 32px;">
+        <a href="/servicios" class="btn btn-secondary">Explorar todos los servicios →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5. SOLUCIONES POR INDUSTRIA
+       ============================================================ -->
+  <section class="section section-darker sw-section" id="software">
+    <div class="container">
+      <!-- Encabezado -->
+      <div class="section-header sw-header">
+        <span class="section-tag">Soluciones Especializadas</span>
+        <h2 class="section-title">
+          Tu negocio tiene desafíos únicos.
+          <span class="sw-title-accent">Tu software también debería serlo.</span>
+        </h2>
+        <p class="section-subtitle">
+          Desarrollamos sistemas que simplifican procesos, conectan información y automatizan tareas. Transformamos necesidades reales de tu empresa en herramientas tecnológicas que facilitan el trabajo y mejoran la gestión.
+        </p>
+      </div>
+
+      <!-- SOLUCIONES POR INDUSTRIA (4 CATEGORÍAS) -->
+      <div class="sw-group">
+        <div class="sw-group-head">
+          <div class="sw-group-label">
+            <span class="sw-group-dot sw-dot-blue" aria-hidden="true"></span>
+            <span>Soluciones por Industria</span>
+          </div>
+          <span class="sw-group-line" aria-hidden="true"></span>
+          <span class="sw-group-caption">Sistemas adaptados a cada operación</span>
+        </div>
+
+        <div class="sw-industry-grid">
+          <!-- Industria 1: Crematorios de mascotas -->
+          <article class="sw-card">
+            <div class="sw-card-top">
+              <div class="sw-icon">
+                <!-- Lucide: heart -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                </svg>
+              </div>
+              <div class="sw-card-heading">
+                <h3>Crematorios de mascotas</h3>
+                <span class="sw-card-tag">Trazabilidad y atención</span>
+              </div>
+            </div>
+
+            <p class="sw-problem-desc">
+              Sistemas para gestionar clientes, servicios, operaciones y trazabilidad, incorporando herramientas digitales que mejoran la experiencia de atención.
+            </p>
+
+            <!-- Mini representación gráfica de trazabilidad -->
+            <div class="sw-mini-ui" aria-hidden="true">
+              <div class="sw-mini-bar">
+                <span class="sw-mini-step is-done"><i></i>Recepción</span>
+                <span class="sw-mini-sep"></span>
+                <span class="sw-mini-step is-active"><i></i>Seguimiento</span>
+                <span class="sw-mini-sep"></span>
+                <span class="sw-mini-step"><i></i>Memorial digital</span>
+              </div>
+            </div>
+            <div style="margin-top: 12px;">
+              <a href="/soluciones/crematorios-mascotas" style="font-size: 0.84rem; font-weight: 600; color: var(--accent-primary);">Ver solución para crematorios →</a>
+            </div>
+          </article>
+
+          <!-- Industria 2: Finanzas y contabilidad -->
+          <article class="sw-card">
+            <div class="sw-card-top">
+              <div class="sw-icon">
+                <!-- Lucide: landmark -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="3" x2="21" y1="22" y2="22"/>
+                  <line x1="6" x2="6" y1="18" y2="11"/>
+                  <line x1="10" x2="10" y1="18" y2="11"/>
+                  <line x1="14" x2="14" y1="18" y2="11"/>
+                  <line x1="18" x2="18" y1="18" y2="11"/>
+                  <polygon points="12 2 20 7 4 7"/>
+                </svg>
+              </div>
+              <div class="sw-card-heading">
+                <h3>Finanzas y contabilidad</h3>
+                <span class="sw-card-tag">Control y reportes</span>
+              </div>
+            </div>
+
+            <p class="sw-problem-desc">
+              Herramientas para organizar información financiera, conectar sistemas, automatizar tareas administrativas y generar reportes.
+            </p>
+
+            <!-- Mini representación gráfica de reporte financiero -->
+            <div class="sw-mini-ui" aria-hidden="true">
+              <div class="sw-mini-chart">
+                <div class="sw-mini-bars">
+                  <span style="height: 46%;"></span>
+                  <span style="height: 68%;"></span>
+                  <span style="height: 54%;"></span>
+                  <span style="height: 86%;" class="is-accent"></span>
+                  <span style="height: 74%;"></span>
+                  <span style="height: 94%;" class="is-teal"></span>
+                </div>
+                <div class="sw-mini-meta">
+                  <span>Flujo consolidado</span>
+                  <span class="sw-mini-pill">Exportar PDF / Excel</span>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top: 12px;">
+              <a href="/soluciones/finanzas-contabilidad" style="font-size: 0.84rem; font-weight: 600; color: var(--accent-primary);">Ver solución para finanzas →</a>
+            </div>
+          </article>
+
+          <!-- Industria 3: Colegios e instituciones educativas -->
+          <article class="sw-card">
+            <div class="sw-card-top">
+              <div class="sw-icon">
+                <!-- Lucide: graduation-cap -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/>
+                  <path d="M22 10v6"/>
+                  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
+                </svg>
+              </div>
+              <div class="sw-card-heading">
+                <h3>Colegios e instituciones educativas</h3>
+                <span class="sw-card-tag">Gestión administrativa</span>
+              </div>
+            </div>
+
+            <p class="sw-problem-desc">
+              Plataformas de apoyo a la gestión educativa, automatización de procesos administrativos y organización de información.
+            </p>
+
+            <!-- Mini representación gráfica de módulos institucionales -->
+            <div class="sw-mini-ui" aria-hidden="true">
+              <div class="sw-mini-modules">
+                <span>Registros</span>
+                <span>Reportes internos</span>
+                <span class="is-teal">Flujos activos</span>
+              </div>
+            </div>
+            <div style="margin-top: 12px;">
+              <a href="/soluciones/instituciones-educativas" style="font-size: 0.84rem; font-weight: 600; color: var(--accent-primary);">Ver solución para educación →</a>
+            </div>
+          </article>
+
+          <!-- Industria 4: Ventas B2B -->
+          <article class="sw-card">
+            <div class="sw-card-top">
+              <div class="sw-icon">
+                <!-- Lucide: briefcase-business -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 12h.01"/>
+                  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+                  <path d="M22 13a18.15 18.15 0 0 1-20 0"/>
+                  <rect width="20" height="14" x="2" y="6" rx="2"/>
+                </svg>
+              </div>
+              <div class="sw-card-heading">
+                <h3>Ventas B2B</h3>
+                <span class="sw-card-tag">Operación comercial</span>
+              </div>
+            </div>
+
+            <p class="sw-problem-desc">
+              Sistemas para gestionar clientes empresariales, operaciones comerciales, procesos de venta y seguimiento.
+            </p>
+
+            <!-- Mini representación gráfica de embudo comercial -->
+            <div class="sw-mini-ui" aria-hidden="true">
+              <div class="sw-mini-bar">
+                <span class="sw-mini-step is-done"><i></i>Cotización</span>
+                <span class="sw-mini-sep"></span>
+                <span class="sw-mini-step is-active"><i></i>Seguimiento</span>
+                <span class="sw-mini-sep"></span>
+                <span class="sw-mini-step"><i></i>Cierre B2B</span>
+              </div>
+            </div>
+            <div style="margin-top: 12px;">
+              <a href="/soluciones/ventas-b2b" style="font-size: 0.84rem; font-weight: 600; color: var(--accent-primary);">Ver solución para ventas B2B →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- BLOQUE CTA FINAL -->
+      <div class="sw-cta-banner">
+        <div class="sw-cta-content">
+          <span class="sw-cta-badge">
+            <span class="sw-group-dot sw-dot-teal" aria-hidden="true"></span>
+            Evaluación de procesos
+          </span>
+          <h3>¿Qué cambiarías de la forma en que trabaja tu empresa?</h3>
+          <p>
+            Cuéntame qué proceso quieres mejorar. Analizaremos tus necesidades y buscaremos una solución tecnológica adecuada para tu negocio.
+          </p>
+        </div>
+        <div class="sw-cta-action">
+          <a href="#contacto" class="btn btn-primary btn-lg sw-cta-btn" data-software-quote>
+            <span>Quiero mejorar mi negocio</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       7. PRECIOS Y PLANES COMERCIALES (3 PLANES WEB + 4 SOLUCIONES B2B)
+       ============================================================ -->
+  <section class="section section-darker" id="planes">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Precios en Pesos Chilenos (CLP)</span>
+        <h2 class="section-title">Planes de Desarrollo Web</h2>
+        <p class="section-subtitle">
+          Tres planes claros para sitios web profesionales: <strong>Web Normal</strong>, <strong>Web Pro</strong> y <strong>Web Ultra</strong>. Todos incluyen <strong>1er año de hosting gratis</strong>.
+        </p>
+      </div>
+
+      <div class="pricing-grid" id="pricing-grid">
+        <!-- PLAN WEB NORMAL -->
+        <article class="pricing-card">
+          <div class="pricing-ribbon" style="background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-color);">Entrada</div>
+          <div class="plan-header">
+            <h3 class="plan-name">Plan Web Normal</h3>
+            <div class="plan-price-wrapper">
+              <span class="plan-price">$149.990</span>
+              <span class="plan-currency">CLP</span>
+            </div>
+            <span class="plan-badge-hosting">1er año hosting gratis · Luego $70.000/año · SSL</span>
+          </div>
+
+          <div class="plan-divider"></div>
+
+          <ul class="plan-features">
+            <li class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>Landing page profesional de 1 página enfocada en conversión (hasta 5 secciones).</span>
+            </li>
+            <li class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>Diseño personalizado alineado a la identidad de tu negocio.</span>
+            </li>
+            <li class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>Adaptación completa para celulares, tablets y escritorio.</span>
+            </li>
+            <li class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>Formulario de contacto directo e integración con botón de WhatsApp.</span>
+            </li>
+            <li class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>SEO técnico base y optimización inicial de velocidad de carga.</span>
+            </li>
+            <li class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>Entrega llave en mano lista para recibir consultas y campañas.</span>
+            </li>
+          </ul>
+
+          <a href="#" class="btn btn-secondary" data-plan-quote="Plan Web Normal" data-plan-price="$149.990 CLP">
+            Cotizar Web Normal
+          </a>
+        </article>
+
+        <!-- PLAN WEB PRO (RECOMENDADO) -->
+        <article class="pricing-card recommended">
+          <div class="pricing-ribbon">Recomendado</div>
+          <div class="plan-header">
+            <h3 class="plan-name">Plan Web Pro</h3>
+            <div class="plan-price-wrapper">
+              <span class="plan-price">$249.990</span>
+              <span class="plan-currency">CLP</span>
+            </div>
+            <span class="plan-badge-hosting">1er año hosting gratis · Luego $70.000/año · SSL</span>
+          </div>
+
+          <div class="plan-divider"></div>
+
+          <ul class="plan-features">
+            <li class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>Sitio web corporativo multipágina (Inicio + hasta 5 páginas internas de servicios).</span>
+            </li>
+            <li class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>Diseño corporativo a medida orientado a confianza y generación de leads.</span>
+            </li>
+            <li class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>Formularios diferenciados por servicio, Google Maps e integración con WhatsApp.</span>
+            </li>
+            <li class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>SEO estructurado inicial + vinculación con Google Analytics y Search Console.</span>
+            </li>
+            <li class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>Configuración de correos corporativos o secciones informativas editables.</span>
+            </li>
+            <li class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>Optimización responsive completa y rendimiento optimizado para Google.</span>
+            </li>
+          </ul>
+
+          <a href="#" class="btn btn-primary" data-plan-quote="Plan Web Pro" data-plan-price="$249.990 CLP">
+            Cotizar Web Pro
+          </a>
+        </article>
+
+        <!-- PLAN WEB ULTRA -->
+        <article class="pricing-card">
+          <div class="pricing-ribbon" style="background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-color);">Corporativo</div>
+          <div class="plan-header">
+            <h3 class="plan-name">Plan Web Ultra</h3>
+            <div class="plan-price-wrapper">
+              <span class="plan-price">$399.990</span>
+              <span class="plan-currency">CLP</span>
+            </div>
+            <span class="plan-badge-hosting">1er año hosting gratis · Luego $70.000/año · SSL</span>
+          </div>
+
+          <div class="plan-divider"></div>
+
+          <ul class="plan-features">
+            <li class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>Estructura corporativa completa (hasta 10 páginas + Catálogo de productos/servicios o Blog).</span>
+            </li>
+            <li class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>Panel autoadministrable para gestionar catálogo, noticias o contenidos.</span>
+            </li>
+            <li class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>Formularios inteligentes o cotizador web avanzado según alcance.</span>
+            </li>
+            <li class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>Envío automático de leads hacia correo estructurado, planilla o CRM.</span>
+            </li>
+            <li class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>SEO avanzado on-page, analítica y preparación para campañas publicitarias.</span>
+            </li>
+            <li class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              <span>Integración inicial con herramientas externas y optimización avanzada de velocidad.</span>
+            </li>
+          </ul>
+
+          <a href="#" class="btn btn-secondary" data-plan-quote="Plan Web Ultra" data-plan-price="$399.990 CLP">
+            Cotizar Web Ultra
+          </a>
+        </article>
+      </div>
+
+      <!-- Franja común de política de hosting -->
+      <div class="hosting-policy-banner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>
+          Todos los planes alojados en nuestro hosting incluyen <strong>1er año de hosting gratis + Certificado SSL + Diseño adaptable a móviles</strong>. Renovación desde el 2° año: <strong>$70.000 CLP anuales</strong>.
+        </span>
+      </div>
+
+      <!-- BLOQUE B: 4 SOLUCIONES EMPRESARIALES B2B (A COTIZAR) -->
+      <div class="quote-services-section">
+        <div class="b2b-section-header">
+          <span class="section-tag">Soluciones Empresariales B2B · A Cotizar</span>
+          <h3>ERP, Intermediarios de Software, IA y Sistemas a Medida</h3>
+          <p>
+            Si el sistema, portal o conector se aloja en nuestro hosting, incluye <strong>1er año gratis</strong> y luego <strong>$70.000 CLP anuales</strong>.
+          </p>
+        </div>
+
+        <div class="planes-b2b-grid" id="b2b-planes-grid">
+          <article class="quote-service-card">
+            <div class="quote-service-top">
+              <span class="quote-service-tag">ERP &amp; Datos</span>
+              <span class="quote-service-price-label">A cotizar</span>
+            </div>
+            <h3>Reportes Automáticos, Softland y Extracción ERP</h3>
+            <p class="b2b-card-subtitle">Softland ERP · ERPs personalizadas · Reportes por correo</p>
+            <ul class="b2b-features-list">
+              <li>Reportes personalizados de Softland ERP conectados de forma directa y segura.</li>
+              <li>Obtención y consolidación de información desde cualquier ERP o base de datos personalizada.</li>
+              <li>Envío automático de reportes programados por correo en Excel, PDF o resumen ejecutivo.</li>
+            </ul>
+            <a href="#contacto" class="btn btn-primary" data-b2b-plan-id="4">Cotizar reportes / ERP</a>
+          </article>
+
+          <article class="quote-service-card">
+            <div class="quote-service-top">
+              <span class="quote-service-tag">Conectores &amp; APIs</span>
+              <span class="quote-service-price-label">A cotizar</span>
+            </div>
+            <h3>Integraciones e Intermediarios de Software</h3>
+            <p class="b2b-card-subtitle">Intermediarios a medida · Automatización de procesos</p>
+            <ul class="b2b-features-list">
+              <li>Intermediarios (middleware / conectores) que hablan directamente con tu software actual.</li>
+              <li>Sincronización entre ERP, web, e-commerce, CRM, facturación, correo y WhatsApp.</li>
+              <li>Automatización de flujos internos para eliminar el doble tipeo y errores humanos.</li>
+            </ul>
+            <a href="#contacto" class="btn btn-secondary" data-b2b-plan-id="5">Cotizar integración</a>
+          </article>
+
+          <article class="quote-service-card">
+            <div class="quote-service-top">
+              <span class="quote-service-tag">IA Aplicada</span>
+              <span class="quote-service-price-label">A cotizar</span>
+            </div>
+            <h3>Integración de Inteligencia Artificial (IA)</h3>
+            <p class="b2b-card-subtitle">Agentes IA · Lectura documental · Conexión a tu software</p>
+            <ul class="b2b-features-list">
+              <li>Asistentes y agentes de IA (Web / WhatsApp) conectados a tu software o ERP con datos reales.</li>
+              <li>Lectura y extracción inteligente de documentos (PDFs, facturas, órdenes o correos).</li>
+              <li>Resúmenes gerenciales automáticos redactados con IA directo a tu correo.</li>
+            </ul>
+            <a href="#contacto" class="btn btn-secondary" data-b2b-plan-id="6">Cotizar integración de IA</a>
+          </article>
+
+          <article class="quote-service-card">
+            <div class="quote-service-top">
+              <span class="quote-service-tag">Software a Medida</span>
+              <span class="quote-service-price-label">A cotizar</span>
+            </div>
+            <h3>Software a Medida (Con IA Integrada Opcional)</h3>
+            <p class="b2b-card-subtitle">Sistemas web propios · IA opcional · Sin licencias por usuario</p>
+            <ul class="b2b-features-list">
+              <li>Sistemas web diseñados 100% para tu operación sin pago de licencias mensuales por usuario.</li>
+              <li>Módulo de Inteligencia Artificial integrado si lo deseas (asistencia, búsqueda o análisis).</li>
+              <li>Integración nativa con Softland, ERPs personalizadas y herramientas actuales.</li>
+            </ul>
+            <a href="#contacto" class="btn btn-primary" data-b2b-plan-id="7">Cotizar software a medida</a>
+          </article>
+        </div>
+      </div>
+
+      <!-- Renovación de Hosting -->
+      <div class="pricing-transparency-box">
+        <div class="transparency-content">
+          <div class="transparency-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+          </div>
+          <div class="transparency-text">
+            <h4>Renovación de hosting: $70.000 CLP anuales (1er año gratis incluido)</h4>
+            <p>
+              Todos los planes y soluciones alojados en nuestro hosting incluyen el primer año gratis, certificado SSL,
+              respaldos y soporte asociado al alojamiento. Desde el 2° año la renovación es de $70.000 CLP anuales. No
+              incluye dominio, correos corporativos externos ni desarrollos adicionales.
+            </p>
+          </div>
+        </div>
+        <a href="precios" class="btn btn-outline btn-sm">Ver condiciones completas</a>
+      </div>
+
+      <!-- Condiciones Comerciales -->
+      <div class="commercial-conditions-box">
+        <h4>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          Condiciones comerciales claras
+        </h4>
+        <ul class="conditions-list">
+          <li><svg viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                clip-rule="evenodd" />
+            </svg>Los precios publicados están expresados en CLP (consultar detalle de IVA al cotizar según emisión
+            tributaria).</li>
+          <li><svg viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                clip-rule="evenodd" />
+            </svg>Hosting: 1er año gratis en todos los planes alojados en nuestro hosting; desde el 2° año $70.000 CLP
+            anuales (proyectos de alto tráfico o dedicados se cotizan aparte).</li>
+          <li><svg viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                clip-rule="evenodd" />
+            </svg>El registro de dominio (.cl / .com) y correos corporativos pueden contratarse como servicios
+            adicionales.</li>
+          <li><svg viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                clip-rule="evenodd" />
+            </svg>Soporte y mantención evolutiva mensual (opcional) para conectores, reportes automáticos, integraciones IA
+            y software a medida.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       7. METODOLOGÍA DE TRABAJO — TIMELINE TECNOLÓGICO EN 5 ETAPAS
        ============================================================ -->
   <section class="section" id="proceso">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Metodología Ágil</span>
-        <h2 class="section-title">Cómo trabajamos</h2>
+        <span class="section-tag">Metodología de Trabajo</span>
+        <h2 class="section-title">De una idea a una solución tecnológica.</h2>
         <p class="section-subtitle">
-          Un proceso claro en cuatro etapas sin sorpresas ni demoras innecesarias.
+          Cada proyecto sigue un proceso estructurado: entendemos tus necesidades, diseñamos la solución, desarrollamos e implementamos tecnología que evoluciona junto a tu negocio.
         </p>
       </div>
 
-      <div class="process-grid">
-        <div class="process-step">
-          <span class="step-number">01</span>
-          <h3 class="step-title">Conversamos</h3>
-          <p class="step-desc">Entendemos las necesidades, los objetivos y los problemas del negocio.</p>
-        </div>
+      <div class="process-timeline-wrapper" id="process-timeline-wrapper">
+        <!-- Línea SVG horizontal de conexión entre los 5 nodos (Desktop) -->
+        <svg class="process-timeline-svg" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="process-flow-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3b82f6" />
+              <stop offset="45%" stop-color="#ff6b00" />
+              <stop offset="78%" stop-color="#ff8a33" />
+              <stop offset="100%" stop-color="#10b981" />
+            </linearGradient>
+          </defs>
+          <line class="process-svg-track" x1="100" y1="20" x2="900" y2="20" />
+          <line class="process-svg-flow" x1="100" y1="20" x2="900" y2="20" stroke="url(#process-flow-grad)" />
+        </svg>
 
-        <div class="process-step">
-          <span class="step-number">02</span>
-          <h3 class="step-title">Proponemos</h3>
-          <p class="step-desc">Definimos la solución, las funcionalidades, el alcance y el presupuesto.</p>
-        </div>
+        <ol class="process-timeline" aria-label="Etapas de metodología de trabajo">
+          <li class="process-stage" style="--stage-index: 0;">
+            <div class="process-node-wrap">
+              <div class="process-node" aria-hidden="true">
+                <!-- Lucide: search -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              </div>
+            </div>
+            <article class="process-stage-card">
+              <div class="process-stage-meta">
+                <span class="process-stage-num">01</span>
+                <span class="process-stage-phase">DISCOVER</span>
+              </div>
+              <h3 class="process-stage-title">Análisis</h3>
+              <p class="process-stage-desc">Entendemos tu negocio, identificamos problemas y oportunidades.</p>
+            </article>
+          </li>
 
-        <div class="process-step">
-          <span class="step-number">03</span>
-          <h3 class="step-title">Desarrollamos</h3>
-          <p class="step-desc">Construimos la página web, el software o la automatización acordada.</p>
-        </div>
+          <li class="process-stage" style="--stage-index: 1;">
+            <div class="process-node-wrap">
+              <div class="process-node" aria-hidden="true">
+                <!-- Lucide: layers -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+                  <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+                  <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+                </svg>
+              </div>
+            </div>
+            <article class="process-stage-card">
+              <div class="process-stage-meta">
+                <span class="process-stage-num">02</span>
+                <span class="process-stage-phase">PLAN</span>
+              </div>
+              <h3 class="process-stage-title">Planificación</h3>
+              <p class="process-stage-desc">Definimos funcionalidades, arquitectura y tecnologías.</p>
+            </article>
+          </li>
 
-        <div class="process-step">
-          <span class="step-number">04</span>
-          <h3 class="step-title">Implementamos</h3>
-          <p class="step-desc">Entregamos la solución y coordinamos su puesta en marcha.</p>
-        </div>
+          <li class="process-stage" style="--stage-index: 2;">
+            <div class="process-node-wrap">
+              <div class="process-node" aria-hidden="true">
+                <!-- Lucide: code-2 -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m18 16 4-4-4-4" />
+                  <path d="m6 8-4 4 4 4" />
+                  <path d="m14.5 4-5 16" />
+                </svg>
+              </div>
+            </div>
+            <article class="process-stage-card">
+              <div class="process-stage-meta">
+                <span class="process-stage-num">03</span>
+                <span class="process-stage-phase">BUILD</span>
+              </div>
+              <h3 class="process-stage-title">Desarrollo</h3>
+              <p class="process-stage-desc">Diseñamos, programamos e integramos la solución.</p>
+            </article>
+          </li>
+
+          <li class="process-stage" style="--stage-index: 3;">
+            <div class="process-node-wrap">
+              <div class="process-node" aria-hidden="true">
+                <!-- Lucide: rocket -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+                  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+                </svg>
+              </div>
+            </div>
+            <article class="process-stage-card">
+              <div class="process-stage-meta">
+                <span class="process-stage-num">04</span>
+                <span class="process-stage-phase">DEPLOY</span>
+              </div>
+              <h3 class="process-stage-title">Implementación</h3>
+              <p class="process-stage-desc">Probamos, configuramos y ponemos el sistema en funcionamiento.</p>
+            </article>
+          </li>
+
+          <li class="process-stage" style="--stage-index: 4;">
+            <div class="process-node-wrap">
+              <div class="process-node" aria-hidden="true">
+                <!-- Lucide: activity -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+                </svg>
+              </div>
+            </div>
+            <article class="process-stage-card">
+              <div class="process-stage-meta">
+                <span class="process-stage-num">05</span>
+                <span class="process-stage-phase">EVOLVE</span>
+              </div>
+              <h3 class="process-stage-title">Acompañamiento</h3>
+              <p class="process-stage-desc">Damos soporte y mejoramos la solución según las necesidades.</p>
+            </article>
+          </li>
+        </ol>
       </div>
 
-      <div class="process-notice">
-        <div class="process-notice-text">
-          <strong>Software a Medida:</strong> El precio depende de la complejidad, las funcionalidades, las integraciones y el alcance del proyecto. Te invito a solicitar una evaluación y cotización personalizada.
+      <div class="process-cta-card">
+        <div class="process-cta-content">
+          <span class="process-cta-tag">¿TIENES UN PROYECTO EN MENTE?</span>
+          <h3 class="process-cta-title">Cada gran solución comienza entendiendo el problema.</h3>
+          <p class="process-cta-desc">
+            Cuéntame qué necesitas desarrollar. Analizaremos tu idea y prepararemos una propuesta adaptada a tu negocio.
+          </p>
         </div>
-        <a href="#contacto" class="btn btn-outline btn-sm">Solicitar cotización</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       7. SOBRE MÍ — DESARROLLO DESDE IQUIQUE
-       ============================================================ -->
-  <section class="section section-darker" id="nosotros">
-    <div class="container about-grid">
-      <div class="about-content">
-        <span class="section-tag">Marca Personal</span>
-        <h2>Tecnología con propósito, desde Iquique para empresas de Chile.</h2>
-        <p>
-          Nos dedicamos al desarrollo de sitios web, software personalizado y soluciones de automatización orientadas a mejorar la forma en que trabajan las empresas. Combinamos desarrollo de software, optimización de procesos e inteligencia artificial para crear herramientas útiles, eficientes y adaptadas a cada necesidad.
-        </p>
-        <p>
-          Al trabajar conmigo, cuentas con un trato directo y cercano: hablas con quien diseña y programa tu solución, entendiendo tanto los desafíos operativos cotidianos como las metas comerciales de tu proyecto.
-        </p>
-        <div style="margin-top: 24px;">
-          <a href="#contacto" class="btn btn-primary">Conversemos directamente</a>
-        </div>
-      </div>
-
-      <div class="about-location-card">
-        <div class="location-spotlight-header">
-          <div class="location-icon-pin">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
-          </div>
-          <div>
-            <h3 class="location-spotlight-title">Iquique, Chile</h3>
-            <span style="font-size: 0.85rem; color: var(--celeste-brillante);">Desarrollo Tecnológico Remoto & Presencial</span>
-          </div>
-        </div>
-
-        <p class="location-spotlight-desc">
-          Atención a empresas de la Región de Tarapacá y de todo Chile con reuniones ágiles y soporte continuo.
-        </p>
-
-        <div class="location-pills">
-          <div class="location-pill-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--celeste-brillante)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Trato directo con el desarrollador, sin intermediarios</span>
-          </div>
-          <div class="location-pill-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--celeste-brillante)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Facturación y presupuestos claros en pesos chilenos (CLP)</span>
-          </div>
-          <div class="location-pill-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--celeste-brillante)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Respuesta rápida y soporte vía WhatsApp</span>
-          </div>
+        <div class="process-cta-action">
+          <a href="#contacto" class="btn process-cta-btn">Solicitar evaluación</a>
         </div>
       </div>
     </div>
@@ -790,24 +1774,27 @@
   <!-- ============================================================
        8. BLOG & RECURSOS SEO (COLA LARGA)
        ============================================================ -->
-  <section class="section section-darker" id="blog">
+  <section class="section" id="blog">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Estrategia & Conocimiento</span>
         <h2 class="section-title">Blog & Guías SEO para Negocios</h2>
         <p class="section-subtitle">
-          Artículos breves, directos y profesionales sobre desarrollo web, Inteligencia Artificial y cómo captar clientes en Chile.
+          Artículos breves, directos y profesionales sobre desarrollo web, Inteligencia Artificial y cómo captar
+          clientes en Chile.
         </p>
       </div>
 
       <div class="blog-grid">
         <!-- Artículo 1 -->
-        <a href="blog/por-que-tener-pagina-web-ia.html" class="blog-card">
+        <a href="blog/por-que-tener-pagina-web-ia" class="blog-card">
           <div>
             <span class="blog-card-tag">Inteligencia Artificial & GEO</span>
-            <h3 class="blog-card-title">¿Por Qué Tener una Página Web Hoy es Más Importante que Nunca? (El Factor IA)</h3>
+            <h3 class="blog-card-title">¿Por Qué Tener una Página Web Hoy es Más Importante que Nunca? (El Factor IA)
+            </h3>
             <p class="blog-card-excerpt">
-              ChatGPT, Perplexity y Gemini ya no solo buscan enlaces: consultan sitios web en vivo para recomendar a quién contratar. Descubre cómo no quedar fuera del radar.
+              ChatGPT, Perplexity y Gemini ya no solo buscan enlaces: consultan sitios web en vivo para recomendar a
+              quién contratar. Descubre cómo no quedar fuera del radar.
             </p>
           </div>
           <div class="blog-card-footer">
@@ -817,12 +1804,13 @@
         </a>
 
         <!-- Artículo 2 -->
-        <a href="blog/es-mas-barato-tener-web-hoy.html" class="blog-card">
+        <a href="blog/es-mas-barato-tener-web-hoy" class="blog-card">
           <div>
             <span class="blog-card-tag">Finanzas & Presupuesto</span>
             <h3 class="blog-card-title">¿Es Más Barato Tener una Página Web Hoy en Día? Mitos y Costos Reales</h3>
             <p class="blog-card-excerpt">
-              Cómo la infraestructura moderna y el trato 100% directo redujeron el costo de servidores y desarrollo web en más de un 70% para pymes en Chile.
+              Cómo la infraestructura moderna y el trato 100% directo redujeron el costo de servidores y desarrollo web
+              en más de un 70% para pymes en Chile.
             </p>
           </div>
           <div class="blog-card-footer">
@@ -832,12 +1820,13 @@
         </a>
 
         <!-- Artículo 3 -->
-        <a href="blog/pagina-web-chile-paso-a-paso.html" class="blog-card">
+        <a href="blog/pagina-web-chile-paso-a-paso" class="blog-card">
           <div>
             <span class="blog-card-tag">Guía Práctica Chile</span>
             <h3 class="blog-card-title">Página Web en Chile Paso a Paso: Guía para Empresas y Profesionales</h3>
             <p class="blog-card-excerpt">
-              Desde el registro formal del dominio .CL en NIC Chile hasta la captación directa por WhatsApp y posicionamiento en Google Maps.
+              Desde el registro formal del dominio .CL en NIC Chile hasta la captación directa por WhatsApp y
+              posicionamiento en Google Maps.
             </p>
           </div>
           <div class="blog-card-footer">
@@ -848,113 +1837,229 @@
       </div>
 
       <div style="text-align: center; margin-top: 36px;">
-        <a href="blog/index.html" class="btn btn-secondary">
+        <a href="blog/" class="btn btn-secondary">
           <span>Ver todos los artículos del blog</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
         </a>
       </div>
     </div>
   </section>
 
   <!-- ============================================================
-       9. PREGUNTAS FRECUENTES (FAQ INTERACTIVO)
+       9. PREGUNTAS FRECUENTES POR CATEGORÍA (FAQ INTERACTIVO)
        ============================================================ -->
-  <section class="section" id="faq">
+  <section class="section section-darker" id="faq">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Resolviendo Dudas</span>
         <h2 class="section-title">Preguntas frecuentes</h2>
         <p class="section-subtitle">
-          Todo lo que necesitas saber antes de iniciar tu proyecto.
+          Respuestas claras organizadas por tipo de servicio antes de iniciar tu proyecto.
         </p>
       </div>
 
-      <div class="faq-container">
-        <div class="faq-item active">
-          <button class="faq-question" type="button">
-            <span>¿Cuánto cuesta crear un sitio web?</span>
-            <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-answer">
-            <p>Los planes parten en $120.000 CLP y llegan hasta $250.000 CLP, según el alcance y las funcionalidades.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" type="button">
-            <span>¿El hosting está incluido?</span>
-            <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-answer">
-            <p>Sí, el primer año está incluido sin costo adicional. Después, la renovación anual es de $60.000 CLP.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" type="button">
-            <span>¿Puedo solicitar cambios o funcionalidades especiales?</span>
-            <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-answer">
-            <p>Sí, se evalúan según los requerimientos del proyecto.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" type="button">
-            <span>¿Cuánto cuesta desarrollar un software a medida?</span>
-            <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-answer">
-            <p>Depende de la complejidad, las funcionalidades y las integraciones necesarias. Se prepara una cotización personalizada.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" type="button">
-            <span>¿Pueden automatizar reportes por correo electrónico?</span>
-            <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-answer">
-            <p>Sí, desarrollamos bots y automatizaciones para generar y enviar reportes y reducir tareas repetitivas.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" type="button">
-            <span>¿Trabajan con inteligencia artificial?</span>
-            <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-answer">
-            <p>Sí, incorporamos herramientas de IA cuando son apropiadas para optimizar procesos o resolver necesidades específicas.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" type="button">
-            <span>¿Dónde están ubicados?</span>
-            <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-answer">
-            <p>En Iquique, Chile, con enfoque en soluciones para empresas.</p>
-          </div>
-        </div>
+      <div class="portfolio-filters" id="faq-category-tabs" role="group"
+        aria-label="Categorías de preguntas frecuentes">
+        <button type="button" class="portfolio-filter-btn active" data-faq-cat="web">Desarrollo web</button>
+        <button type="button" class="portfolio-filter-btn" data-faq-cat="software">Software</button>
+        <button type="button" class="portfolio-filter-btn" data-faq-cat="automatizacion">Automatización</button>
       </div>
-    </div>
-  </section>
 
-  <!-- ============================================================
-       9. LLAMADO A LA ACCIÓN FINAL
-       ============================================================ -->
-  <section class="final-cta">
-    <div class="container cta-box">
-      <h2 class="cta-title">Tu próximo proyecto tecnológico comienza aquí.</h2>
-      <p class="cta-desc">
-        Cuéntanos qué necesitas. Te ayudaremos a encontrar una solución práctica, personalizada y acorde a tus objetivos.
-      </p>
-      <div class="cta-buttons">
-        <a href="#planes" class="btn btn-primary btn-lg" data-plan-quote="Sitio Web">Cotizar sitio web</a>
-        <a href="#contacto" class="btn btn-secondary btn-lg" data-software-quote>Solicitar software a medida</a>
+      <div class="faq-container" id="faq-container">
+        <!-- DESARROLLO WEB -->
+        <div class="faq-item" data-faq-group="web">
+          <button class="faq-question" type="button"><span>¿Cuánto cuesta crear una página web?</span><svg
+              class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>Contamos con tres planes claros: Plan Web Normal ($149.990 CLP), Plan Web Pro ($249.990 CLP) y
+              Plan Web Ultra ($399.990 CLP). Todos incluyen 1er año de hosting gratis y SSL.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq-group="web">
+          <button class="faq-question" type="button"><span>¿Cuánto demora el desarrollo?</span><svg
+              class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>El plazo de entrega se establece según el alcance del proyecto y la disponibilidad del contenido inicial
+              del cliente, definiéndose claramente durante la etapa de planificación.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq-group="web">
+          <button class="faq-question" type="button"><span>¿El sitio funciona en celulares?</span><svg
+              class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>Sí, todos los sitios se desarrollan con diseño responsive optimizado para teléfonos móviles, tablets,
+              notebooks y escritorio.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq-group="web">
+          <button class="faq-question" type="button"><span>¿Incluye hosting?</span><svg class="faq-icon-chevron"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>Sí, los planes web indicados incluyen el primer año de alojamiento con certificado SSL, respaldos según
+              política del servicio y soporte asociado al alojamiento.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq-group="web">
+          <button class="faq-question" type="button"><span>¿El dominio está incluido?</span><svg
+              class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>No. El registro del dominio (.cl en NIC Chile o .com) puede tener un costo adicional y se gestiona a
+              nombre del cliente.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq-group="web">
+          <button class="faq-question" type="button"><span>¿Puedo modificar mi web después?</span><svg
+              class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>Sí. Las nuevas secciones, funcionalidades adicionales o mantenimiento evolutivo posteriores se cotizan
+              según los cambios requeridos.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq-group="web">
+          <button class="faq-question" type="button"><span>¿Qué sucede después del primer año?</span><svg
+              class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>A partir del segundo año, la renovación anual de nuestro hosting es de $70.000 CLP anuales en todos los planes alojados en él (1er año gratis incluido).</p>
+          </div>
+        </div>
+
+        <!-- SOFTWARE -->
+        <div class="faq-item" data-faq-group="software" style="display: none;">
+          <button class="faq-question" type="button"><span>¿Pueden crear reportes personalizados de Softland o conectarse a una ERP propia?</span><svg
+              class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>Sí. Nos conectamos de forma directa y segura a Softland ERP o a cualquier ERP o base de datos personalizada (SQL, vistas o APIs) para extraer información, generar reportes gerenciales en Excel/PDF o enviarlos automáticamente por correo.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq-group="software" style="display: none;">
+          <button class="faq-question" type="button"><span>¿Qué es un intermediario de software y debo cambiar mi sistema actual?</span><svg
+              class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>No necesitas cambiar tu sistema actual. Un intermediario (middleware o conector) es una pieza de software hecha a medida que habla directamente con tu ERP, web, e-commerce, CRM o facturación para sincronizar datos y eliminar el doble tipeo.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq-group="software" style="display: none;">
+          <button class="faq-question" type="button"><span>¿Qué es un software a medida?</span><svg
+              class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>Es un sistema web o plataforma diseñada específicamente para los procesos, reglas y operación de tu
+              empresa (ERP, CRM, inventarios, trazabilidad o control interno).</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq-group="software" style="display: none;">
+          <button class="faq-question" type="button"><span>¿Pueden desarrollar un sistema desde cero?</span><svg
+              class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>Sí, diseñamos la arquitectura, base de datos, lógica de negocio e interfaz de usuario desde cero según el
+              levantamiento realizado contigo.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq-group="software" style="display: none;">
+          <button class="faq-question" type="button"><span>¿Pueden integrar sistemas existentes?</span><svg
+              class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>Sí, evaluamos APIs, webhooks o exportaciones de datos para conectar tu nuevo sistema con plataformas que
+              ya utiliza tu empresa.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq-group="software" style="display: none;">
+          <button class="faq-question" type="button"><span>¿Pueden trabajar con bases de datos?</span><svg
+              class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>Sí, trabajamos con bases de datos relacionales como MySQL, MariaDB y PostgreSQL con migraciones ordenadas
+              y respaldos.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq-group="software" style="display: none;">
+          <button class="faq-question" type="button"><span>¿Cómo se calcula el presupuesto?</span><svg
+              class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>El presupuesto se evalúa caso a caso según cantidad de módulos, usuarios y roles, complejidad de los
+              procesos, integraciones, seguridad e infraestructura.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq-group="software" style="display: none;">
+          <button class="faq-question" type="button"><span>¿Ofrecen mantenimiento?</span><svg class="faq-icon-chevron"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>Sí, el mantenimiento evolutivo y soporte continuo se acuerdan con condiciones propias según la criticidad
+              y tamaño del sistema.</p>
+          </div>
+        </div>
+
+        <!-- AUTOMATIZACIÓN -->
+        <div class="faq-item" data-faq-group="automatizacion" style="display: none;">
+          <button class="faq-question" type="button"><span>¿Qué tareas pueden automatizar?</span><svg
+              class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>Automatizamos envío de reportes, procesamiento de documentos, sincronización de datos entre plataformas y
+              tareas administrativas repetitivas.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq-group="automatizacion" style="display: none;">
+          <button class="faq-question" type="button"><span>¿Se puede integrar WhatsApp?</span><svg
+              class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>Sí, desde botones contextuales hasta flujos automatizados y bots conectados con sistemas internos o APIs
+              de mensajería.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq-group="automatizacion" style="display: none;">
+          <button class="faq-question" type="button"><span>¿Pueden automatizar reportes?</span><svg
+              class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>Sí, generamos reportes automáticos en PDF o Excel a partir de tus bases de datos y los enviamos por
+              correo de forma programada.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-faq-group="automatizacion" style="display: none;">
+          <button class="faq-question" type="button"><span>¿Cómo se integra la Inteligencia Artificial en un software a medida o en mi sistema actual?</span><svg
+              class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></button>
+          <div class="faq-answer">
+            <p>Podemos incorporar IA dentro de un software nuevo o conectarla mediante un intermediario a tu sistema actual: asistentes web/WhatsApp que consultan datos reales (stock, pedidos, precios), lectura automática de facturas/PDFs y resúmenes gerenciales por correo.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -963,102 +2068,135 @@
        10. CONTACTO DIRECTO & FORMULARIO
        ============================================================ -->
   <section class="contact-section" id="contacto">
-    <div class="container contact-layout">
-      <!-- Columna Información Personal -->
-      <div class="contact-info-card">
-        <h3>Conversemos directamente</h3>
-        <p>
-          Escríbeme por WhatsApp o completa el formulario para coordinar una evaluación técnica sin compromiso.
+    <div class="container">
+      <div class="section-header contact-section-header">
+        <span class="section-tag">Hablemos de tu proyecto</span>
+        <h2 class="section-title">¿Tienes una idea o un proceso que necesita mejorar?</h2>
+        <p class="section-subtitle">
+          Cuéntame qué necesitas. Revisaremos tu proyecto y encontraremos una alternativa tecnológica que se adapte a tus objetivos.
         </p>
-
-        <div class="direct-channels">
-          <div class="channel-item">
-            <div class="channel-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-            </div>
-            <div>
-              <div class="channel-label">Ubicación</div>
-              <div class="channel-value">Iquique, Chile</div>
-            </div>
-          </div>
-
-          <div class="channel-item">
-            <div class="channel-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-              </svg>
-            </div>
-            <div>
-              <div class="channel-label">Correo Electrónico</div>
-              <div class="channel-value" data-config-email>contacto@diegoluque.cl</div>
-            </div>
-          </div>
-
-          <div class="channel-item">
-            <div class="channel-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-              </svg>
-            </div>
-            <div>
-              <div class="channel-label">WhatsApp Directo</div>
-              <div class="channel-value" data-config-phone>+56 9 8239 5940</div>
-            </div>
-          </div>
-        </div>
-
-        <a href="#" class="btn btn-whatsapp" style="width: 100%;" data-plan-quote="Consulta General">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.97.581 1.782.895 2.796.895 3.182 0 5.767-2.587 5.767-5.766.001-3.181-2.585-5.766-5.767-5.766zm9.969 5.766c0 5.514-4.486 10-10 10-1.741 0-3.376-.452-4.808-1.246l-7.192 1.886 1.921-7.021c-.886-1.488-1.401-3.235-1.401-5.101 0-5.514 4.486-10 10-10s10 4.486 10 10z"/>
-          </svg>
-          Escribirme por WhatsApp
-        </a>
       </div>
 
-      <!-- Formulario -->
-      <div class="contact-form-wrapper">
-        <form id="contact-form" novalidate>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="nombre" class="form-label">Nombre o Empresa *</label>
-              <input type="text" id="nombre" name="nombre" class="form-input" placeholder="Ej: Juan Pérez / Mi Negocio" required>
+      <div class="contact-layout">
+        <!-- Columna Información Personal -->
+        <div class="contact-info-card">
+          <h3>Conversemos directamente</h3>
+          <p>
+            Escríbeme por WhatsApp o completa el formulario para revisar tu necesidad sin compromiso.
+          </p>
+
+          <div class="direct-channels">
+            <div class="channel-item">
+              <div class="channel-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <div class="channel-label">Ubicación</div>
+                <div class="channel-value">Iquique, Chile · Atención en todo Chile</div>
+              </div>
             </div>
 
-            <div class="form-group">
-              <label for="email" class="form-label">Correo Electrónico *</label>
-              <input type="email" id="email" name="email" class="form-input" placeholder="ejemplo@empresa.cl" required>
+            <div class="channel-item">
+              <div class="channel-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </div>
+              <div>
+                <div class="channel-label">Correo Electrónico</div>
+                <div class="channel-value" data-config-email>contacto@diegoluque.cl</div>
+              </div>
             </div>
 
-            <div class="form-group">
-              <label for="telefono" class="form-label">Teléfono / WhatsApp</label>
-              <input type="tel" id="telefono" name="telefono" class="form-input" placeholder="+56 9 ...">
-            </div>
-
-            <div class="form-group">
-              <label for="servicio" class="form-label">Servicio de Interés</label>
-              <select id="servicio" name="servicio" class="form-select">
-                <option value="Plan Inicial ($120.000 CLP)">Sitio Web - Plan Inicial ($120.000 CLP)</option>
-                <option value="Plan Profesional ($180.000 CLP)" selected>Sitio Web - Plan Profesional ($180.000 CLP)</option>
-                <option value="Software a Medida (Desde $250.000 CLP)">Software a Medida para Empresa (Desde $250.000 CLP)</option>
-                <option value="Automatización e Inteligencia Artificial">Automatización de Procesos / Bots / IA</option>
-                <option value="Otro">Otro requerimiento</option>
-              </select>
-            </div>
-
-            <div class="form-group form-group-full">
-              <label for="mensaje" class="form-label">Detalles de tu Requerimiento *</label>
-              <textarea id="mensaje" name="mensaje" class="form-textarea" placeholder="Cuéntame sobre tu proyecto o qué problema buscas resolver..." required></textarea>
+            <div class="channel-item">
+              <div class="channel-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <div>
+                <div class="channel-label">WhatsApp Directo</div>
+                <div class="channel-value" data-config-phone>+56 9 8239 5940</div>
+              </div>
             </div>
           </div>
 
-          <button type="submit" id="btn-submit-contacto" class="btn btn-primary btn-lg" style="width: 100%;">
-            Enviar solicitud de cotización
-          </button>
-        </form>
+          <a href="#" class="btn btn-whatsapp" style="width: 100%;" data-plan-quote="Consulta General">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.97.581 1.782.895 2.796.895 3.182 0 5.767-2.587 5.767-5.766.001-3.181-2.585-5.766-5.767-5.766zm9.969 5.766c0 5.514-4.486 10-10 10-1.741 0-3.376-.452-4.808-1.246l-7.192 1.886 1.921-7.021c-.886-1.488-1.401-3.235-1.401-5.101 0-5.514 4.486-10 10-10s10 4.486 10 10z" />
+            </svg>
+            Escribirme por WhatsApp
+          </a>
+        </div>
+
+        <!-- Formulario -->
+        <div class="contact-form-wrapper">
+          <form id="contact-form" novalidate>
+            <input type="text" name="website" tabindex="-1" autocomplete="off"
+              style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="nombre" class="form-label">Nombre *</label>
+                <input type="text" id="nombre" name="nombre" class="form-input" placeholder="Ej: Juan Pérez" required>
+              </div>
+
+              <div class="form-group">
+                <label for="empresa" class="form-label">Empresa</label>
+                <input type="text" id="empresa" name="empresa" class="form-input" placeholder="Ej: Mi Empresa SpA">
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Correo electrónico *</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="ejemplo@empresa.cl" required>
+              </div>
+
+              <div class="form-group">
+                <label for="telefono" class="form-label">WhatsApp (opcional)</label>
+                <input type="tel" id="telefono" name="telefono" class="form-input" placeholder="+56 9 ...">
+              </div>
+
+              <div class="form-group">
+                <label for="servicio" class="form-label">Tipo de proyecto</label>
+                <select id="servicio" name="servicio" class="form-select">
+                  <option value="Desarrollo web">Desarrollo web</option>
+                  <option value="Reportes Softland / Extracción ERP">Reportes Softland / Extracción ERP</option>
+                  <option value="Integraciones e Intermediarios de software">Integraciones e Intermediarios de software</option>
+                  <option value="Integración de Inteligencia Artificial (IA)">Integración de Inteligencia Artificial (IA)</option>
+                  <option value="Software a medida">Software a medida</option>
+                  <option value="Automatización y reportes por correo">Automatización y reportes por correo</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="presupuesto" class="form-label">Presupuesto estimado (opcional)</label>
+                <select id="presupuesto" name="presupuesto" class="form-select">
+                  <option value="Por definir">Por definir / Solicitar evaluación</option>
+                  <option value="$150.000 - $250.000 CLP">$150.000 - $250.000 CLP</option>
+                  <option value="$250.000 - $450.000 CLP">$250.000 - $450.000 CLP</option>
+                  <option value="$450.000 - $1.000.000 CLP">$450.000 - $1.000.000 CLP</option>
+                  <option value="Más de $1.000.000 CLP">Más de $1.000.000 CLP</option>
+                </select>
+              </div>
+
+              <div class="form-group form-group-full">
+                <label for="mensaje" class="form-label">Descripción de la necesidad *</label>
+                <textarea id="mensaje" name="mensaje" class="form-textarea"
+                  placeholder="Cuéntame sobre tu proyecto o qué proceso buscas mejorar..." required></textarea>
+              </div>
+            </div>
+
+            <button type="submit" id="btn-submit-contacto" class="btn btn-primary btn-lg" style="width: 100%;">
+              Enviar consulta
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -1071,18 +2209,15 @@
       <div class="footer-top">
         <div>
           <a href="#hero" class="brand-logo" style="margin-bottom: 14px;">
-            <div class="brand-badge-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="16 18 22 12 16 6"></polyline>
-                <polyline points="8 6 2 12 8 18"></polyline>
-              </svg>
-            </div>
-            <div class="brand-text">
-              Diego Luque<span style="color: var(--celeste-brillante);">.cl</span>
+            <img src="/assets/LOGO-DL.webp" alt="Logo Diego Luque" class="brand-isotipo-dl" width="40" height="40">
+            <div class="brand-text-stack">
+              <span class="brand-title">Diego Luque</span>
+              <span class="brand-subtitle-tag">Desarrollo · Software · IA</span>
             </div>
           </a>
           <p class="footer-brand-desc">
-            Desarrollo de sitios web profesionales, software a medida y automatizaciones inteligentes para empresas en Iquique y todo Chile.
+            Desarrollo de sitios web profesionales, software a medida y automatizaciones inteligentes para empresas en
+            Iquique y todo Chile.
           </p>
         </div>
 
@@ -1090,11 +2225,12 @@
           <h4 class="footer-col-title">Navegación</h4>
           <div class="footer-links">
             <a href="#hero">Inicio</a>
-            <a href="#planes">Planes Web</a>
-            <a href="#servicios">Servicios</a>
-            <a href="#software">Software a Medida</a>
+            <a href="#sobre-mi">Sobre Mí</a>
             <a href="#portafolio">Portafolio</a>
-            <a href="#blog">Artículos SEO</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#planes">Precios</a>
+            <a href="#blog">Blog</a>
+            <a href="#contacto">Contacto</a>
           </div>
         </div>
 
@@ -1102,8 +2238,8 @@
           <h4 class="footer-col-title">Información</h4>
           <div class="footer-links">
             <a href="#proceso">Cómo Trabajo</a>
-            <a href="#nosotros">Sobre Mí</a>
-            <a href="blog/index.html">Blog & Guías SEO</a>
+            <a href="#sobre-mi">Sobre Mí</a>
+            <a href="blog/">Blog & Guías SEO</a>
             <a href="#faq">Preguntas Frecuentes</a>
             <a href="#contacto">Contacto & Cotización</a>
           </div>
@@ -1112,15 +2248,24 @@
         <div>
           <h4 class="footer-col-title">Contacto</h4>
           <div class="footer-contact-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
             <span>Iquique, Chile</span>
           </div>
           <div class="footer-contact-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
             <span data-config-email>contacto@diegoluque.cl</span>
           </div>
           <div class="footer-contact-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
             <span data-config-phone>+56 9 8239 5940</span>
           </div>
         </div>
@@ -1131,7 +2276,10 @@
           &copy; <span id="footer-year">2026</span> Diego Luque. Todos los derechos reservados.
         </div>
         <div class="footer-location-tag">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 14 14" />
+          </svg>
           Desarrollo tecnológico desde Iquique, Chile
         </div>
       </div>
@@ -1140,14 +2288,16 @@
 
   <!-- Botón Flotante de WhatsApp -->
   <a href="#" class="whatsapp-float" aria-label="Contactar por WhatsApp">
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.97.581 1.782.895 2.796.895 3.182 0 5.767-2.587 5.767-5.766.001-3.181-2.585-5.766-5.767-5.766zm9.969 5.766c0 5.514-4.486 10-10 10-1.741 0-3.376-.452-4.808-1.246l-7.192 1.886 1.921-7.021c-.886-1.488-1.401-3.235-1.401-5.101 0-5.514 4.486-10 10-10s10 4.486 10 10z"/>
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path
+        d="M16.002 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 29l6.77-1.78a12.74 12.74 0 0 0 6.13 1.57h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.64-3.75-9.06A12.71 12.71 0 0 0 16.002 3.2zm0 23.43h-.01a10.6 10.6 0 0 1-5.41-1.48l-.39-.23-4.02 1.05 1.07-3.92-.25-.4a10.56 10.56 0 0 1-1.62-5.65c0-5.86 4.77-10.63 10.64-10.63 2.84 0 5.51 1.11 7.51 3.12a10.57 10.57 0 0 1 3.11 7.51c0 5.87-4.77 10.63-10.62 10.63zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.51-.16-.72.16-.21.32-.83 1.04-1.02 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.53-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z" />
     </svg>
   </a>
 
   <!-- Scripts ES Modules -->
-  <script type="module" src="js/config.js"></script>
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/config.js?v=20261201"></script>
+  <script type="module" src="js/main.js?v=20261205"></script>
   <script type="module" src="js/contacto.js"></script>
 </body>
+
 </html>

@@ -1,28 +1,58 @@
 import { Router } from 'express';
-import { listarPlanes, obtenerPlanPorId, actualizarPlan } from '../db.js';
+import {
+  listarPlanes,
+  obtenerPlanPorId,
+  actualizarPlan,
+  PLANES_IDS_VALIDOS,
+  POLITICA_HOSTING
+} from '../db.js';
 import { middlewareRequiereAdmin } from '../auth.js';
+import { generarPdfAnalisisPlanes } from '../pdfPlanes.js';
 
 const router = Router();
 
-// GET público: devuelve estrictamente los 3 planes comerciales
+// GET público: devuelve los 7 planes comerciales (3 Web fijos + 4 B2B a cotizar) y política de hosting
 router.get('/planes', async (_req, res) => {
   try {
     const planes = await listarPlanes();
-    return res.json({ ok: true, planes });
+    return res.json({
+      ok: true,
+      planes,
+      politicaHosting: POLITICA_HOSTING
+    });
   } catch (error) {
     console.error('Error listando planes:', error);
     return res.status(500).json({ ok: false, error: 'No se pudieron cargar los planes.' });
   }
 });
 
-// PUT protegido: actualiza uno de los 3 planes fijos (id 1, 2 o 3)
+// GET protegido: descarga un PDF de análisis con los planes Web, soluciones B2B y política de hosting
+router.get('/planes/pdf', middlewareRequiereAdmin, async (_req, res) => {
+  try {
+    const planes = await listarPlanes();
+    const pdfBuffer = await generarPdfAnalisisPlanes(planes);
+    const fechaSlug = new Date().toISOString().slice(0, 10);
+    const filename = `analisis-planes-diegoluque-${fechaSlug}.pdf`;
+
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    res.setHeader('Content-Length', pdfBuffer.length);
+    res.setHeader('Cache-Control', 'no-store');
+    return res.send(pdfBuffer);
+  } catch (error) {
+    console.error('Error generando PDF de planes:', error);
+    return res.status(500).json({ ok: false, error: 'No se pudo generar el PDF de análisis de planes.' });
+  }
+});
+
+// PUT protegido: actualiza uno de los 7 planes fijos (IDs 1..3 Web, IDs 4..7 B2B A cotizar)
 router.put('/planes/:id', middlewareRequiereAdmin, async (req, res) => {
   try {
     const numId = Number(req.params.id);
-    if (![1, 2, 3].includes(numId)) {
+    if (!PLANES_IDS_VALIDOS.includes(numId)) {
       return res.status(400).json({
         ok: false,
-        error: 'Solo existen 3 planes editables (ID 1, 2 o 3). No se pueden agregar ni eliminar planes.'
+        error: 'Solo existen 7 planes editables (ID 1..3 Web y 4..7 B2B).'
       });
     }
 
@@ -42,16 +72,19 @@ router.put('/planes/:id', middlewareRequiereAdmin, async (req, res) => {
       badgeSuperior,
       estiloTarjeta,
       caracteristicas,
-      textoBoton,
-      esSoftware
+      textoBoton
     } = req.body;
 
     if (!nombre || !String(nombre).trim()) {
       return res.status(400).json({ ok: false, error: 'El nombre del plan es obligatorio.' });
     }
 
-    if (precio === undefined || precio === '' || Number(precio) < 0 || Number.isNaN(Number(precio))) {
-      return res.status(400).json({ ok: false, error: 'Ingresa un precio válido en CLP.' });
+    const esB2b = Boolean(planActual.esSoftware || numId >= 4);
+
+    if (!esB2b) {
+      if (precio === undefined || precio === '' || Number(precio) <= 0 || Number.isNaN(Number(precio))) {
+        return res.status(400).json({ ok: false, error: 'Ingresa un precio válido mayor a 0 en CLP para planes Web.' });
+      }
     }
 
     const listaCaracteristicas = Array.isArray(caracteristicas)
@@ -64,17 +97,17 @@ router.put('/planes/:id', middlewareRequiereAdmin, async (req, res) => {
 
     const actualizado = await actualizarPlan(numId, {
       nombre: String(nombre),
-      prefijoPrecio: prefijoPrecio !== undefined ? String(prefijoPrecio) : planActual.prefijoPrecio,
-      precio: Number(precio),
-      tieneDescuento: Boolean(tieneDescuento),
-      precioAnterior: precioAnterior !== undefined ? precioAnterior : null,
-      etiquetaDescuento: etiquetaDescuento !== undefined ? String(etiquetaDescuento) : '',
-      subtituloBadge: subtituloBadge !== undefined ? String(subtituloBadge) : '',
-      badgeSuperior: badgeSuperior !== undefined ? String(badgeSuperior) : '',
+      prefijoPrecio: esB2b ? '' : (prefijoPrecio !== undefined ? String(prefijoPrecio) : planActual.prefijoPrecio),
+      precio: esB2b ? 0 : Number(precio),
+      tieneDescuento: esB2b ? false : Boolean(tieneDescuento),
+      precioAnterior: esB2b ? null : (precioAnterior !== undefined ? precioAnterior : null),
+      etiquetaDescuento: esB2b ? '' : (etiquetaDescuento !== undefined ? String(etiquetaDescuento) : ''),
+      subtituloBadge: subtituloBadge !== undefined ? String(subtituloBadge) : planActual.subtituloBadge,
+      badgeSuperior: badgeSuperior !== undefined ? String(badgeSuperior) : planActual.badgeSuperior,
       estiloTarjeta: estiloTarjeta || planActual.estiloTarjeta,
       caracteristicas: listaCaracteristicas,
       textoBoton: textoBoton !== undefined ? String(textoBoton) : planActual.textoBoton,
-      esSoftware: esSoftware !== undefined ? Boolean(esSoftware) : planActual.esSoftware
+      esSoftware: esB2b
     });
 
     return res.json({

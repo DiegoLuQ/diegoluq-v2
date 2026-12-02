@@ -60,9 +60,11 @@ export async function enviarCorreoLead(lead, idRegistro = '') {
   const destinatario = (process.env.MAIL_TO || 'jdluquelinares@gmail.com').trim();
 
   const nombreSeguro = escapeHtml(lead.nombre);
+  const empresaSeguro = escapeHtml(lead.empresa || 'No especificada');
   const emailSeguro = escapeHtml(lead.email);
   const telefonoSeguro = escapeHtml(lead.telefono);
   const servicioSeguro = escapeHtml(lead.servicio);
+  const presupuestoSeguro = escapeHtml(lead.presupuesto || 'No especificado');
   const mensajeSeguro = escapeHtml(lead.mensaje).replace(/\n/g, '<br>');
   const fechaFormateada = new Date(lead.fecha || Date.now()).toLocaleString('es-CL', {
     timeZone: 'America/Santiago'
@@ -86,12 +88,20 @@ export async function enviarCorreoLead(lead, idRegistro = '') {
       <div style="padding: 28px;">
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
           <tr>
-            <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); color: #94A3B8; width: 140px; font-size: 14px;">Cliente / Empresa:</td>
+            <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); color: #94A3B8; width: 150px; font-size: 14px;">Cliente:</td>
             <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); color: #FFFFFF; font-weight: 600; font-size: 15px;">${nombreSeguro}</td>
           </tr>
           <tr>
-            <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); color: #94A3B8; font-size: 14px;">Servicio de interés:</td>
+            <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); color: #94A3B8; font-size: 14px;">Empresa:</td>
+            <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); color: #FFFFFF; font-size: 14px;">${empresaSeguro}</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); color: #94A3B8; font-size: 14px;">Tipo de proyecto:</td>
             <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); color: #19B5FE; font-weight: 700; font-size: 14px;">${servicioSeguro}</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); color: #94A3B8; font-size: 14px;">Presupuesto est.:</td>
+            <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); color: #34D399; font-weight: 600; font-size: 14px;">${presupuestoSeguro}</td>
           </tr>
           <tr>
             <td style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); color: #94A3B8; font-size: 14px;">Correo electrónico:</td>

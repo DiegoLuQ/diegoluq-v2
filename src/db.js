@@ -14,70 +14,161 @@ const FALLBACK_PLANES_FILE = path.join(__dirname, '..', 'database', 'planes_resp
 let pool = null;
 
 /**
- * 3 Planes fijos semilla (siempre serán estrictamente 3)
+ * 7 Planes semilla (3 Web con precio fijo + 4 B2B "A cotizar")
  */
+export const PLANES_IDS_VALIDOS = [1, 2, 3, 4, 5, 6, 7];
+export const POLITICA_HOSTING = {
+  primerAnioGratis: true,
+  renovacionAnualClp: 70000
+};
+
 const PLANES_SEMILLA = [
   {
     id: 1,
-    nombre: 'Plan inicial',
+    nombre: 'Plan Web Normal',
     prefijo_precio: '',
-    precio: 120000,
+    precio: 149990,
     tiene_descuento: 0,
     precio_anterior: null,
     etiqueta_descuento: '',
-    subtitulo_badge: 'Hosting 1er año incluido gratis',
-    badge_superior: '',
-    estilo_tarjeta: 'normal',
+    subtitulo_badge: '1er año hosting gratis · Luego $70.000/año · SSL',
+    badge_superior: 'Entrada',
+    estilo_tarjeta: 'standard',
     caracteristicas: [
-      'Sitio web profesional.',
-      'Diseño adaptable a celulares, tablets y computadores.',
-      'Secciones informativas según las necesidades del negocio.',
-      'Formulario de contacto.',
-      'Configuración inicial para publicar el sitio.',
-      'Hosting incluido gratis durante el primer año.'
+      'Landing page profesional de 1 página enfocada en conversión (hasta 5 secciones).',
+      'Diseño personalizado alineado a la identidad de tu negocio.',
+      'Adaptación completa para celulares, tablets y escritorio.',
+      'Formulario de contacto directo e integración con botón de WhatsApp.',
+      'SEO técnico base y optimización inicial de velocidad de carga.',
+      'Entrega llave en mano lista para recibir consultas y campañas.'
     ],
-    texto_boton: 'Cotizar este plan',
+    texto_boton: 'Cotizar Web Normal',
     es_software: 0
   },
   {
     id: 2,
-    nombre: 'Plan profesional',
+    nombre: 'Plan Web Pro',
     prefijo_precio: '',
-    precio: 180000,
+    precio: 249990,
     tiene_descuento: 0,
     precio_anterior: null,
     etiqueta_descuento: '',
-    subtitulo_badge: 'Hosting 1er año incluido gratis',
+    subtitulo_badge: '1er año hosting gratis · Luego $70.000/año · SSL',
     badge_superior: 'Recomendado',
-    estilo_tarjeta: 'recommended',
+    estilo_tarjeta: 'featured',
     caracteristicas: [
-      'Sitio web personalizado con mayor profundidad visual.',
-      'Diseño orientado a la identidad de la empresa.',
-      'Secciones adicionales según el proyecto.',
-      'Integración de botones de WhatsApp y formularios.',
-      'Optimización básica para motores de búsqueda (SEO).',
-      'Hosting incluido gratis durante el primer año.'
+      'Sitio web corporativo multipágina (Inicio + hasta 5 páginas internas de servicios).',
+      'Diseño corporativo a medida orientado a confianza y generación de leads.',
+      'Formularios diferenciados por servicio, Google Maps e integración con WhatsApp.',
+      'SEO estructurado inicial + vinculación con Google Analytics y Search Console.',
+      'Configuración de correos corporativos o secciones informativas editables.',
+      'Optimización responsive completa y rendimiento optimizado para Google.'
     ],
-    texto_boton: 'Cotizar este plan',
+    texto_boton: 'Cotizar Web Pro',
     es_software: 0
   },
   {
     id: 3,
-    nombre: 'Software a medida',
-    prefijo_precio: 'desde',
-    precio: 250000,
+    nombre: 'Plan Web Ultra',
+    prefijo_precio: '',
+    precio: 399990,
     tiene_descuento: 0,
     precio_anterior: null,
     etiqueta_descuento: '',
-    subtitulo_badge: 'Sistema operativo para empresas',
-    badge_superior: 'No es una web · Es Software',
-    estilo_tarjeta: 'software',
+    subtitulo_badge: '1er año hosting gratis · Luego $70.000/año · SSL',
+    badge_superior: 'Corporativo',
+    estilo_tarjeta: 'corporate',
     caracteristicas: [
-      'Desarrollo de software de gestión: ERP, CRM, inventarios o control interno.',
-      'Base de datos relacional segura (PostgreSQL / MySQL) y lógica de negocio privada.',
-      'Panel de administración con cuentas de usuario, roles y permisos de acceso.',
-      'Automatización de procesos: reportes automáticos en PDF/Excel y notificaciones.',
-      'Puesta en marcha en servidor y soporte técnico directo conmigo.'
+      'Estructura corporativa completa (hasta 10 páginas + Catálogo de productos/servicios o Blog).',
+      'Panel autoadministrable para gestionar catálogo, noticias o contenidos.',
+      'Formularios inteligentes o cotizador web avanzado según alcance.',
+      'Envío automático de leads hacia correo estructurado, planilla o CRM.',
+      'SEO avanzado on-page, analítica y preparación para campañas publicitarias.',
+      'Integración inicial con herramientas externas y optimización avanzada de velocidad.'
+    ],
+    texto_boton: 'Cotizar Web Ultra',
+    es_software: 0
+  },
+  {
+    id: 4,
+    nombre: 'Reportes Automáticos, Softland y Extracción ERP',
+    prefijo_precio: '',
+    precio: 0,
+    tiene_descuento: 0,
+    precio_anterior: null,
+    etiqueta_descuento: '',
+    subtitulo_badge: 'Softland ERP · ERPs personalizadas · Reportes por correo',
+    badge_superior: 'ERP & Datos',
+    estilo_tarjeta: 'b2b-erp',
+    caracteristicas: [
+      'Reportes personalizados de Softland ERP conectados de forma directa y segura.',
+      'Obtención y consolidación de información desde cualquier ERP o base de datos personalizada (SQL, vistas o APIs).',
+      'Envío automático de reportes programados por correo (diario, semanal o mensual en Excel, PDF o resumen ejecutivo).',
+      'Informes gerenciales de ventas, márgenes, cobranza, stock crítico y KPIs sin macros lentas ni trabajo manual.',
+      'Opción de tablero web en tiempo real y alertas automáticas para gerencia.'
+    ],
+    texto_boton: 'Cotizar reportes / ERP',
+    es_software: 1
+  },
+  {
+    id: 5,
+    nombre: 'Integraciones e Intermediarios de Software',
+    prefijo_precio: '',
+    precio: 0,
+    tiene_descuento: 0,
+    precio_anterior: null,
+    etiqueta_descuento: '',
+    subtitulo_badge: 'Intermediarios a medida · Automatización de procesos',
+    badge_superior: 'Conectores & APIs',
+    estilo_tarjeta: 'b2b-integracion',
+    caracteristicas: [
+      'Desarrollo de intermediarios (middleware / conectores) que hablan directamente con tu software actual sin obligarte a cambiar de sistema.',
+      'Sincronización automática entre ERP, página web, e-commerce, CRM, facturación, correo y WhatsApp.',
+      'Automatización de flujos internos para eliminar el doble tipeo y reducir errores humanos.',
+      'Lectura y escritura controlada de datos mediante APIs, Webhooks o puentes seguros.',
+      'Monitoreo, registro de eventos y mantención evolutiva opcional.'
+    ],
+    texto_boton: 'Cotizar integración',
+    es_software: 1
+  },
+  {
+    id: 6,
+    nombre: 'Integración de Inteligencia Artificial (IA)',
+    prefijo_precio: '',
+    precio: 0,
+    tiene_descuento: 0,
+    precio_anterior: null,
+    etiqueta_descuento: '',
+    subtitulo_badge: 'Agentes IA · Lectura documental · Conexión a tu software',
+    badge_superior: 'IA Aplicada',
+    estilo_tarjeta: 'b2b-ia',
+    caracteristicas: [
+      'Asistentes y agentes de IA (Web / WhatsApp) conectados a tu software o ERP para responder con datos reales (stock, estado de pedidos, precios o agendas).',
+      'Lectura y extracción inteligente de documentos (PDFs, facturas, órdenes de compra o correos) para ingresarlos a tu sistema.',
+      'Resúmenes gerenciales e informes automáticos redactados con IA y enviados directo a tu correo.',
+      'Intermediarios inteligentes que clasifican solicitudes, derivan clientes o automatizan tareas operativas.',
+      'Implementación segura, controlada y adaptada a las reglas privadas de tu empresa.'
+    ],
+    texto_boton: 'Cotizar integración de IA',
+    es_software: 1
+  },
+  {
+    id: 7,
+    nombre: 'Software a Medida (Con IA Integrada Opcional)',
+    prefijo_precio: '',
+    precio: 0,
+    tiene_descuento: 0,
+    precio_anterior: null,
+    etiqueta_descuento: '',
+    subtitulo_badge: 'Sistemas web propios · IA opcional · Sin licencias por usuario',
+    badge_superior: 'Software a Medida',
+    estilo_tarjeta: 'b2b-software',
+    caracteristicas: [
+      'Sistemas web diseñados 100% para tu operación (gestión interna, órdenes de trabajo, inventario, trazabilidad o portales de clientes).',
+      'Módulo de Inteligencia Artificial integrado si lo deseas (asistencia operativa, búsqueda inteligente o análisis automático).',
+      'Integración nativa con Softland, ERPs personalizadas, correo corporativo y herramientas actuales.',
+      'Arquitectura escalable y propiedad del desarrollo sin pago de licencias mensuales por usuario.',
+      '1er año de hosting gratis si se aloja en nuestro hosting (luego $70.000/año) o despliegue en servidor propio.'
     ],
     texto_boton: 'Cotizar software a medida',
     es_software: 1
@@ -87,77 +178,91 @@ const PLANES_SEMILLA = [
 /**
  * Proyectos semilla iniciales (se cargan automáticamente si la base está vacía)
  */
+const LOGOS_CONOCIDOS = {
+  'vinzer': '/assets/logos/vinzer.svg',
+  'ac norte': '/assets/logos/ac-norte.svg',
+  'garritas al cielo': '/assets/logos/garritas.svg',
+  'santiago filtros': '/assets/logos/santiago-filtros.svg',
+  'kirey lashes': '/assets/logos/kirey-lashes.svg'
+};
+
+export const HERO_MIN_PROYECTOS = 3;
+export const HERO_MAX_PROYECTOS = 5;
+
 const PROYECTOS_SEMILLA = [
   {
     id: 1,
-    titulo: 'Sistema de Gestión para Crematorio de Mascotas',
-    categoria: 'Software a Medida',
-    descripcion: 'Plataforma integral para trazabilidad de servicios, registro de clientes, control operativo por etapas, generación de certificados PDF y memoriales digitales.',
-    etiqueta_visual: 'ERP · Trazabilidad & Certificados',
-    enlace: '',
-    plan_sugerido: 'Software a Medida (Desde $250.000 CLP)',
+    titulo: 'Vinzer',
+    categoria: 'Software y plataformas',
+    descripcion: 'Plataforma tecnológica orientada a la gestión operativa de crematorios de mascotas, centralizando procesos, seguimiento de servicios y creación de memoriales digitales.',
+    etiqueta_visual: 'SaaS · Gestión Operativa',
+    enlace: 'https://vinzer.cl/',
+    caso_url: 'proyectos/vinzer',
+    plan_sugerido: 'Software a medida (A cotizar)',
     imagenes: [],
+    logo: '/assets/logos/vinzer.svg',
     orden: 1,
+    destacado_hero: 1,
     activo: 1
   },
   {
     id: 2,
-    titulo: 'Bot de Reportes Financieros & Correo Automático',
-    categoria: 'Automatización & IA',
-    descripcion: 'Sistema automatizado que procesa cierres contables, consolida indicadores clave en archivos PDF/Excel y envía reportes ejecutivos por correo sin intervención humana.',
-    etiqueta_visual: 'Bot · Reportes PDF/Excel',
-    enlace: '',
-    plan_sugerido: 'Automatización e Inteligencia Artificial',
+    titulo: 'AC Norte',
+    categoria: 'Desarrollo web',
+    descripcion: 'Proyecto de presencia digital corporativa para AC Norte, con estructura de servicios, identidad visual clara, diseño responsive y navegación directa.',
+    etiqueta_visual: 'Sitio Corporativo',
+    enlace: 'https://acnorte.cl/',
+    caso_url: 'proyectos/acnorte',
+    plan_sugerido: 'Plan Web Profesional ($249.990 CLP)',
     imagenes: [],
+    logo: '/assets/logos/ac-norte.svg',
     orden: 2,
+    destacado_hero: 1,
     activo: 1
   },
   {
     id: 3,
-    titulo: 'Plataforma de Gestión Administrativa para Colegios',
-    categoria: 'Software Educativo',
-    descripcion: 'Sistema web con control de roles y permisos para optimizar procesos administrativos, seguimiento documental, reportes internos y comunicación institucional.',
-    etiqueta_visual: 'Intranet · Multi-Rol',
-    enlace: '',
-    plan_sugerido: 'Software a Medida (Desde $250.000 CLP)',
+    titulo: 'Garritas al Cielo',
+    categoria: 'Desarrollo web',
+    descripcion: 'Desarrollo de presencia digital para crematorio de mascotas, orientada a comunicar sus servicios con cercanía y acompañar a las familias desde cualquier dispositivo.',
+    etiqueta_visual: 'Servicios · Mobile-First',
+    enlace: 'https://crematoriogarritasalcielo.cl/',
+    caso_url: 'proyectos/garritas-al-cielo',
+    plan_sugerido: 'Plan Web Profesional ($249.990 CLP)',
     imagenes: [],
+    logo: '/assets/logos/garritas.svg',
     orden: 3,
+    destacado_hero: 1,
     activo: 1
   },
   {
     id: 4,
-    titulo: 'Portal Comercial & Control de Ventas B2B',
-    categoria: 'Software Empresarial',
-    descripcion: 'Herramienta para empresas proveedoras con gestión de cartera de clientes corporativos, cotizaciones rápidas, estados de pedidos e historial comercial centralizado.',
-    etiqueta_visual: 'CRM · Cotizaciones B2B',
-    enlace: '',
-    plan_sugerido: 'Software a Medida (Desde $250.000 CLP)',
+    titulo: 'Santiago Filtros',
+    categoria: 'Desarrollo web',
+    descripcion: 'Proyecto digital comercial para empresa del rubro de filtros, enfocado en presentación comercial, organización de productos o servicios y navegación responsive.',
+    etiqueta_visual: 'Sitio Comercial',
+    enlace: 'https://santiagofiltros.cl/',
+    caso_url: 'proyectos/santiago-filtros',
+    plan_sugerido: 'Plan Web Profesional ($249.990 CLP)',
     imagenes: [],
+    logo: '/assets/logos/santiago-filtros.svg',
     orden: 4,
+    destacado_hero: 1,
     activo: 1
   },
   {
     id: 5,
-    titulo: 'Sitio Web Corporativo de Alta Conversión',
-    categoria: 'Diseño & Desarrollo Web',
-    descripcion: 'Página web empresarial ultrarrápida (100/100 en rendimiento), adaptable a móviles, optimizada para SEO local en Chile y motores de IA con contacto directo a WhatsApp.',
-    etiqueta_visual: 'Web Pro · SEO & WhatsApp',
-    enlace: '',
-    plan_sugerido: 'Plan Profesional ($180.000 CLP)',
+    titulo: 'Kirey Lashes',
+    categoria: 'Desarrollo web',
+    descripcion: 'Presencia digital para negocio especializado en belleza y pestañas, destacando identidad visual, presentación de servicios, galería y experiencia móvil.',
+    etiqueta_visual: 'Belleza & Servicios',
+    enlace: 'https://kireylashes.cl/',
+    caso_url: 'proyectos/kirey-lashes',
+    plan_sugerido: 'Plan Web Inicial ($149.990 CLP)',
     imagenes: [],
+    logo: '/assets/logos/kirey-lashes.svg',
     orden: 5,
-    activo: 1
-  },
-  {
-    id: 6,
-    titulo: 'Asistente de Análisis Operativo con IA',
-    categoria: 'Inteligencia Artificial',
-    descripcion: 'Integración de modelos de IA en flujos de trabajo internos para clasificar solicitudes, resumir documentos extensos y acelerar la toma de decisiones.',
-    etiqueta_visual: 'IA · Flujos Inteligentes',
-    enlace: '',
-    plan_sugerido: 'Automatización e Inteligencia Artificial',
-    imagenes: [],
-    orden: 6,
+    destacado_hero: 1,
     activo: 1
   }
 ];
@@ -224,20 +329,32 @@ export async function inicializarBaseDeDatos() {
         enlace VARCHAR(255) DEFAULT '',
         plan_sugerido VARCHAR(120) DEFAULT 'Software a Medida (Desde $250.000 CLP)',
         imagenes JSON DEFAULT NULL,
+        logo VARCHAR(255) DEFAULT '',
         orden INT DEFAULT 0,
+        destacado_hero TINYINT(1) DEFAULT 0,
         activo TINYINT(1) DEFAULT 1,
         creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         actualizado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
 
+    // Migraciones idempotentes para tablas existentes de portafolio
+    try {
+      await dbPool.execute(`ALTER TABLE portafolio_proyectos ADD COLUMN logo VARCHAR(255) DEFAULT '' AFTER imagenes`);
+    } catch { /* Columna ya existe */ }
+    let columnaDestacadoRecienCreada = false;
+    try {
+      await dbPool.execute(`ALTER TABLE portafolio_proyectos ADD COLUMN destacado_hero TINYINT(1) DEFAULT 0 AFTER orden`);
+      columnaDestacadoRecienCreada = true;
+    } catch { /* Columna ya existe */ }
+
     // Insertar semilla inicial si la tabla de portafolio está vacía
     const [rows] = await dbPool.execute('SELECT COUNT(*) AS total FROM portafolio_proyectos');
     if (rows[0].total === 0) {
       for (const item of PROYECTOS_SEMILLA) {
         await dbPool.execute(
-          `INSERT INTO portafolio_proyectos (titulo, categoria, descripcion, etiqueta_visual, enlace, plan_sugerido, imagenes, orden, activo)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          `INSERT INTO portafolio_proyectos (titulo, categoria, descripcion, etiqueta_visual, enlace, plan_sugerido, imagenes, logo, orden, destacado_hero, activo)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           [
             item.titulo,
             item.categoria,
@@ -246,26 +363,49 @@ export async function inicializarBaseDeDatos() {
             item.enlace,
             item.plan_sugerido,
             JSON.stringify(item.imagenes),
+            item.logo || '',
             item.orden,
+            item.destacado_hero ? 1 : 0,
             item.activo
           ]
         );
       }
       console.log('✓ [MySQL]: Proyectos iniciales del portafolio cargados.');
+    } else {
+      // Si se acaba de migrar o todavía no hay ningún destacado en Hero, activar hasta 5 iniciales y asignar logos conocidos faltantes
+      const [heroRows] = await dbPool.execute(
+        'SELECT COUNT(*) AS total FROM portafolio_proyectos WHERE activo = 1 AND destacado_hero = 1'
+      );
+      if (columnaDestacadoRecienCreada || heroRows[0].total === 0) {
+        const [existentes] = await dbPool.execute(
+          'SELECT id, titulo, logo FROM portafolio_proyectos WHERE activo = 1 ORDER BY orden ASC, id ASC'
+        );
+        for (let i = 0; i < existentes.length; i++) {
+          const proj = existentes[i];
+          const tituloLower = String(proj.titulo || '').trim().toLowerCase();
+          const logoDefecto = (!proj.logo && LOGOS_CONOCIDOS[tituloLower]) ? LOGOS_CONOCIDOS[tituloLower] : (proj.logo || '');
+          const activarHero = i < HERO_MAX_PROYECTOS ? 1 : 0;
+          await dbPool.execute(
+            'UPDATE portafolio_proyectos SET logo = ?, destacado_hero = ? WHERE id = ?',
+            [logoDefecto, activarHero, proj.id]
+          );
+        }
+        console.log('✓ [MySQL]: Logos por defecto y barra Hero inicial (máx. 5) sincronizados.');
+      }
     }
 
     await dbPool.execute(`
       CREATE TABLE IF NOT EXISTS planes_servicios (
         id INT PRIMARY KEY,
-        nombre VARCHAR(100) NOT NULL,
+        nombre VARCHAR(120) NOT NULL,
         prefijo_precio VARCHAR(30) DEFAULT '',
         precio INT NOT NULL DEFAULT 0,
         tiene_descuento TINYINT(1) DEFAULT 0,
         precio_anterior INT DEFAULT NULL,
         etiqueta_descuento VARCHAR(40) DEFAULT '',
-        subtitulo_badge VARCHAR(120) DEFAULT '',
+        subtitulo_badge VARCHAR(140) DEFAULT '',
         badge_superior VARCHAR(80) DEFAULT '',
-        estilo_tarjeta ENUM('normal', 'recommended', 'software') DEFAULT 'normal',
+        estilo_tarjeta VARCHAR(40) DEFAULT 'standard',
         caracteristicas JSON NOT NULL,
         texto_boton VARCHAR(80) DEFAULT 'Cotizar este plan',
         es_software TINYINT(1) DEFAULT 0,
@@ -273,8 +413,17 @@ export async function inicializarBaseDeDatos() {
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
 
-    const [planesRows] = await dbPool.execute('SELECT COUNT(*) AS total FROM planes_servicios');
-    if (planesRows[0].total === 0) {
+    // Migraciones idempotentes de columnas para soportar estilos B2B y títulos largos
+    try {
+      await dbPool.execute(`ALTER TABLE planes_servicios MODIFY COLUMN nombre VARCHAR(120) NOT NULL`);
+      await dbPool.execute(`ALTER TABLE planes_servicios MODIFY COLUMN subtitulo_badge VARCHAR(140) DEFAULT ''`);
+      await dbPool.execute(`ALTER TABLE planes_servicios MODIFY COLUMN estilo_tarjeta VARCHAR(40) DEFAULT 'standard'`);
+    } catch { /* Columnas ya actualizadas */ }
+
+    const [planesExistentes] = await dbPool.execute('SELECT id, nombre FROM planes_servicios ORDER BY id ASC');
+    const idsExistentes = new Set(planesExistentes.map((r) => Number(r.id)));
+
+    if (planesExistentes.length === 0) {
       for (const plan of PLANES_SEMILLA) {
         await dbPool.execute(
           `INSERT INTO planes_servicios (id, nombre, prefijo_precio, precio, tiene_descuento, precio_anterior, etiqueta_descuento, subtitulo_badge, badge_superior, estilo_tarjeta, caracteristicas, texto_boton, es_software)
@@ -296,10 +445,115 @@ export async function inicializarBaseDeDatos() {
           ]
         );
       }
-      console.log('✓ [MySQL]: Los 3 planes comerciales semilla fueron cargados.');
+      console.log('✓ [MySQL]: Los 7 planes comerciales (3 Web + 4 B2B) fueron cargados.');
+    } else {
+      // Migrar IDs 1..3 solo si aún conservan los nombres legacy anteriores
+      const nombresLegacy = new Set(['Plan Web Inicial', 'Plan Web Profesional', 'Plan Web Empresarial']);
+      const tieneLegacyWeb = planesExistentes.some((r) => [1, 2, 3].includes(Number(r.id)) && nombresLegacy.has(r.nombre));
+      if (tieneLegacyWeb) {
+        for (const plan of PLANES_SEMILLA.filter((p) => p.id <= 3)) {
+          await dbPool.execute(
+            `UPDATE planes_servicios
+             SET nombre = ?, prefijo_precio = ?, precio = ?, subtitulo_badge = ?, badge_superior = ?, estilo_tarjeta = ?, caracteristicas = ?, texto_boton = ?, es_software = ?
+             WHERE id = ?`,
+            [
+              plan.nombre,
+              plan.prefijo_precio,
+              plan.precio,
+              plan.subtitulo_badge,
+              plan.badge_superior,
+              plan.estilo_tarjeta,
+              JSON.stringify(plan.caracteristicas),
+              plan.texto_boton,
+              plan.es_software,
+              plan.id
+            ]
+          );
+        }
+        console.log('✓ [MySQL]: Planes web 1..3 migrados a Normal / Pro / Ultra ($70.000/año hosting).');
+      }
+
+      // Insertar IDs 4..7 faltantes sin sobrescribir planes ya editados
+      let insertadosB2b = 0;
+      for (const plan of PLANES_SEMILLA.filter((p) => p.id >= 4)) {
+        if (!idsExistentes.has(plan.id)) {
+          await dbPool.execute(
+            `INSERT INTO planes_servicios (id, nombre, prefijo_precio, precio, tiene_descuento, precio_anterior, etiqueta_descuento, subtitulo_badge, badge_superior, estilo_tarjeta, caracteristicas, texto_boton, es_software)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
+              plan.id,
+              plan.nombre,
+              plan.prefijo_precio,
+              plan.precio,
+              plan.tiene_descuento,
+              plan.precio_anterior,
+              plan.etiqueta_descuento,
+              plan.subtitulo_badge,
+              plan.badge_superior,
+              plan.estilo_tarjeta,
+              JSON.stringify(plan.caracteristicas),
+              plan.texto_boton,
+              plan.es_software
+            ]
+          );
+          insertadosB2b++;
+        }
+      }
+      if (insertadosB2b > 0) {
+        console.log(`✓ [MySQL]: Se agregaron ${insertadosB2b} planes B2B (IDs 4..7).`);
+      }
     }
 
-    console.log('✓ [MySQL]: Tablas `leads_contacto`, `portafolio_proyectos` y `planes_servicios` verificadas.');
+    try {
+      await dbPool.execute(`ALTER TABLE leads_contacto ADD COLUMN empresa VARCHAR(150) DEFAULT 'No especificada' AFTER nombre`);
+    } catch { /* Columna ya existe */ }
+    try {
+      await dbPool.execute(`ALTER TABLE leads_contacto ADD COLUMN presupuesto VARCHAR(100) DEFAULT 'No especificado' AFTER servicio`);
+    } catch { /* Columna ya existe */ }
+
+    await dbPool.execute(`
+      CREATE TABLE IF NOT EXISTS clientes (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        proyecto_id INT NULL,
+        nombre_cliente VARCHAR(160) NOT NULL,
+        empresa VARCHAR(160) DEFAULT '',
+        sitio_web VARCHAR(255) DEFAULT '',
+        telefono VARCHAR(40) DEFAULT '',
+        correo VARCHAR(160) DEFAULT '',
+        estado_web VARCHAR(60) NOT NULL DEFAULT 'En producción',
+        tipo_servicio VARCHAR(80) NOT NULL DEFAULT 'Desarrollo Web',
+        precio_sitio_clp INT UNSIGNED DEFAULT 0,
+        fecha_adquisicion DATE NULL,
+        frecuencia_pago VARCHAR(40) NOT NULL DEFAULT 'Anual',
+        fecha_proximo_pago DATE NULL,
+        precio_renovacion_clp INT UNSIGNED DEFAULT 70000,
+        logo VARCHAR(255) DEFAULT '',
+        imagenes JSON DEFAULT NULL,
+        observaciones TEXT,
+        creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        actualizado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    try {
+      await dbPool.execute(`ALTER TABLE clientes ADD COLUMN logo VARCHAR(255) DEFAULT '' AFTER precio_renovacion_clp`);
+    } catch { /* Columna ya existe */ }
+    try {
+      await dbPool.execute(`ALTER TABLE clientes ADD COLUMN imagenes JSON DEFAULT NULL AFTER logo`);
+    } catch { /* Columna ya existe */ }
+
+    await dbPool.execute(`
+      CREATE TABLE IF NOT EXISTS clientes_bitacora (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        cliente_id INT NOT NULL,
+        tipo VARCHAR(50) NOT NULL DEFAULT 'Nota',
+        detalle TEXT NOT NULL,
+        creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_bitacora_cliente (cliente_id)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    console.log('✓ [MySQL]: Tablas `leads_contacto`, `portafolio_proyectos`, `planes_servicios`, `clientes` y `clientes_bitacora` verificadas.');
   } catch (error) {
     console.warn(`⚠️ [MySQL]: No se pudo conectar a MySQL (${error.message}). Operando con almacenamiento local en database/*.json.`);
   }
@@ -316,13 +570,15 @@ export async function guardarLeadContacto(lead) {
     const dbPool = await obtenerPool();
     if (dbPool) {
       const [result] = await dbPool.execute(
-        `INSERT INTO leads_contacto (nombre, email, telefono, servicio, mensaje, ip_origen, user_agent)
-         VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO leads_contacto (nombre, empresa, email, telefono, servicio, presupuesto, mensaje, ip_origen, user_agent)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           lead.nombre,
+          lead.empresa || 'No especificada',
           lead.email,
           lead.telefono,
           lead.servicio,
+          lead.presupuesto || 'No especificado',
           lead.mensaje,
           lead.ip || null,
           lead.userAgent ? lead.userAgent.substring(0, 250) : null
@@ -409,16 +665,29 @@ function normalizarProyecto(row) {
       imagenes = [];
     }
   }
+  const casosConocidos = {
+    'vinzer': 'proyectos/vinzer',
+    'ac norte': 'proyectos/acnorte',
+    'garritas al cielo': 'proyectos/garritas-al-cielo',
+    'santiago filtros': 'proyectos/santiago-filtros',
+    'kirey lashes': 'proyectos/kirey-lashes'
+  };
+  const tituloLower = String(row.titulo || '').trim().toLowerCase();
+  const casoUrl = row.caso_url || row.casoUrl || casosConocidos[tituloLower] || '';
+
   return {
     id: Number(row.id),
     titulo: row.titulo,
     categoria: row.categoria,
     descripcion: row.descripcion,
-    etiquetaVisual: row.etiqueta_visual || row.etiquetaVisual || 'Desarrollo a Medida',
+    etiquetaVisual: row.etiqueta_visual || row.etiquetaVisual || 'Desarrollo a medida',
     enlace: row.enlace || '',
-    planSugerido: row.plan_sugerido || row.planSugerido || 'Software a Medida (Desde $250.000 CLP)',
+    casoUrl,
+    planSugerido: row.plan_sugerido || row.planSugerido || 'Software a medida (A cotizar)',
     imagenes: Array.isArray(imagenes) ? imagenes.slice(0, 3) : [],
+    logo: row.logo || '',
     orden: Number(row.orden || 0),
+    destacadoHero: Boolean(row.destacado_hero ?? row.destacadoHero ?? false),
     activo: row.activo !== undefined ? Boolean(row.activo) : true
   };
 }
@@ -459,12 +728,15 @@ export async function obtenerProyectoPorId(id) {
 
 export async function crearProyectoPortafolio(datos) {
   const imagenesArray = Array.isArray(datos.imagenes) ? datos.imagenes.slice(0, 3) : [];
+  const logoRuta = typeof datos.logo === 'string' ? datos.logo.trim() : '';
+  const destacadoHeroVal = datos.destacadoHero ? 1 : 0;
+
   try {
     const dbPool = await obtenerPool();
     if (dbPool) {
       const [result] = await dbPool.execute(
-        `INSERT INTO portafolio_proyectos (titulo, categoria, descripcion, etiqueta_visual, enlace, plan_sugerido, imagenes, orden, activo)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)`,
+        `INSERT INTO portafolio_proyectos (titulo, categoria, descripcion, etiqueta_visual, enlace, plan_sugerido, imagenes, logo, orden, destacado_hero, activo)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`,
         [
           datos.titulo,
           datos.categoria,
@@ -473,7 +745,9 @@ export async function crearProyectoPortafolio(datos) {
           datos.enlace || '',
           datos.planSugerido || 'Software a Medida (Desde $250.000 CLP)',
           JSON.stringify(imagenesArray),
-          Number(datos.orden || 1)
+          logoRuta,
+          Number(datos.orden || 1),
+          destacadoHeroVal
         ]
       );
       return await obtenerProyectoPorId(result.insertId);
@@ -493,7 +767,9 @@ export async function crearProyectoPortafolio(datos) {
     enlace: datos.enlace || '',
     plan_sugerido: datos.planSugerido || 'Software a Medida (Desde $250.000 CLP)',
     imagenes: imagenesArray,
+    logo: logoRuta,
     orden: Number(datos.orden || nuevoId),
+    destacado_hero: destacadoHeroVal,
     activo: 1
   };
   lista.push(nuevo);
@@ -504,13 +780,15 @@ export async function crearProyectoPortafolio(datos) {
 export async function actualizarProyectoPortafolio(id, datos) {
   const numId = Number(id);
   const imagenesArray = Array.isArray(datos.imagenes) ? datos.imagenes.slice(0, 3) : [];
+  const logoRuta = typeof datos.logo === 'string' ? datos.logo.trim() : '';
+  const destacadoHeroVal = datos.destacadoHero ? 1 : 0;
 
   try {
     const dbPool = await obtenerPool();
     if (dbPool) {
       await dbPool.execute(
         `UPDATE portafolio_proyectos
-         SET titulo = ?, categoria = ?, descripcion = ?, etiqueta_visual = ?, enlace = ?, plan_sugerido = ?, imagenes = ?, orden = ?
+         SET titulo = ?, categoria = ?, descripcion = ?, etiqueta_visual = ?, enlace = ?, plan_sugerido = ?, imagenes = ?, logo = ?, orden = ?, destacado_hero = ?
          WHERE id = ?`,
         [
           datos.titulo,
@@ -520,7 +798,9 @@ export async function actualizarProyectoPortafolio(id, datos) {
           datos.enlace || '',
           datos.planSugerido || 'Software a Medida (Desde $250.000 CLP)',
           JSON.stringify(imagenesArray),
+          logoRuta,
           Number(datos.orden || 1),
+          destacadoHeroVal,
           numId
         ]
       );
@@ -543,7 +823,38 @@ export async function actualizarProyectoPortafolio(id, datos) {
     enlace: datos.enlace || '',
     plan_sugerido: datos.planSugerido || 'Software a Medida (Desde $250.000 CLP)',
     imagenes: imagenesArray,
-    orden: Number(datos.orden || lista[idx].orden || 1)
+    logo: logoRuta,
+    orden: Number(datos.orden || lista[idx].orden || 1),
+    destacado_hero: destacadoHeroVal
+  };
+  await escribirPortafolioJsonFallback(lista);
+  return normalizarProyecto(lista[idx]);
+}
+
+export async function actualizarDestacadoHeroProyecto(id, destacadoHero) {
+  const numId = Number(id);
+  const destacadoVal = destacadoHero ? 1 : 0;
+
+  try {
+    const dbPool = await obtenerPool();
+    if (dbPool) {
+      await dbPool.execute(
+        'UPDATE portafolio_proyectos SET destacado_hero = ? WHERE id = ?',
+        [destacadoVal, numId]
+      );
+      return await obtenerProyectoPorId(numId);
+    }
+  } catch (err) {
+    console.warn('⚠️ [MySQL]: Actualizando destacado Hero en JSON fallback:', err.message);
+  }
+
+  const lista = await leerPortafolioJsonFallback();
+  const idx = lista.findIndex((p) => Number(p.id) === numId);
+  if (idx === -1) return null;
+
+  lista[idx] = {
+    ...lista[idx],
+    destacado_hero: destacadoVal
   };
   await escribirPortafolioJsonFallback(lista);
   return normalizarProyecto(lista[idx]);
@@ -555,6 +866,21 @@ export async function eliminarProyectoPortafolio(id) {
     const dbPool = await obtenerPool();
     if (dbPool) {
       await dbPool.execute('DELETE FROM portafolio_proyectos WHERE id = ?', [numId]);
+
+      // Si quedaron menos de 3 activos en Hero y existen otros proyectos, completar automáticamente hasta 3
+      const [activosRows] = await dbPool.execute(
+        'SELECT COUNT(*) AS total FROM portafolio_proyectos WHERE activo = 1 AND destacado_hero = 1'
+      );
+      const activosHero = activosRows[0]?.total || 0;
+      if (activosHero < HERO_MIN_PROYECTOS) {
+        const faltantes = Math.max(1, Math.min(HERO_MIN_PROYECTOS, HERO_MIN_PROYECTOS - activosHero));
+        const [candidatos] = await dbPool.execute(
+          `SELECT id FROM portafolio_proyectos WHERE activo = 1 AND destacado_hero = 0 ORDER BY orden ASC, id ASC LIMIT ${faltantes}`
+        );
+        for (const c of candidatos) {
+          await dbPool.execute('UPDATE portafolio_proyectos SET destacado_hero = 1 WHERE id = ?', [c.id]);
+        }
+      }
       return true;
     }
   } catch {
@@ -563,18 +889,30 @@ export async function eliminarProyectoPortafolio(id) {
 
   const lista = await leerPortafolioJsonFallback();
   const filtrada = lista.filter((p) => Number(p.id) !== numId);
+  const activosHero = filtrada.filter((p) => p.activo !== 0 && Boolean(p.destacado_hero ?? p.destacadoHero)).length;
+  if (activosHero < HERO_MIN_PROYECTOS) {
+    let faltantes = HERO_MIN_PROYECTOS - activosHero;
+    const ordenados = [...filtrada]
+      .filter((p) => p.activo !== 0 && !Boolean(p.destacado_hero ?? p.destacadoHero))
+      .sort((a, b) => (a.orden || 0) - (b.orden || 0));
+    for (const item of ordenados) {
+      if (faltantes <= 0) break;
+      item.destacado_hero = 1;
+      faltantes--;
+    }
+  }
   await escribirPortafolioJsonFallback(filtrada);
   return true;
 }
 
 /* ============================================================
-   GESTIÓN DE PLANES COMERCIALES (ESTRICTAMENTE 3 PLANES FIJOS)
+   GESTIÓN DE PLANES COMERCIALES (3 WEB FIJOS + 4 B2B A COTIZAR)
    ============================================================ */
 async function leerPlanesJsonFallback() {
   try {
     const contenido = await fs.readFile(FALLBACK_PLANES_FILE, 'utf-8');
     const parsed = JSON.parse(contenido);
-    if (Array.isArray(parsed) && parsed.length === 3) return parsed;
+    if (Array.isArray(parsed) && parsed.length === 7) return parsed;
   } catch {
     // Crear semilla inicial
   }
@@ -585,7 +923,7 @@ async function leerPlanesJsonFallback() {
 
 async function escribirPlanesJsonFallback(lista) {
   await fs.mkdir(path.dirname(FALLBACK_PLANES_FILE), { recursive: true });
-  await fs.writeFile(FALLBACK_PLANES_FILE, JSON.stringify(lista.slice(0, 3), null, 2), 'utf-8');
+  await fs.writeFile(FALLBACK_PLANES_FILE, JSON.stringify(lista.slice(0, 7), null, 2), 'utf-8');
 }
 
 function normalizarPlan(row) {
@@ -612,7 +950,7 @@ function normalizarPlan(row) {
     etiquetaDescuento: row.etiqueta_descuento ?? row.etiquetaDescuento ?? '',
     subtituloBadge: row.subtitulo_badge ?? row.subtituloBadge ?? '',
     badgeSuperior: row.badge_superior ?? row.badgeSuperior ?? '',
-    estiloTarjeta: row.estilo_tarjeta || row.estiloTarjeta || 'normal',
+    estiloTarjeta: row.estilo_tarjeta || row.estiloTarjeta || 'standard',
     caracteristicas: Array.isArray(caracteristicas) ? caracteristicas : [],
     textoBoton: row.texto_boton || row.textoBoton || 'Cotizar este plan',
     esSoftware: Boolean(row.es_software ?? row.esSoftware)
@@ -624,9 +962,9 @@ export async function listarPlanes() {
     const dbPool = await obtenerPool();
     if (dbPool) {
       const [rows] = await dbPool.execute(
-        'SELECT * FROM planes_servicios WHERE id IN (1, 2, 3) ORDER BY id ASC LIMIT 3'
+        'SELECT * FROM planes_servicios WHERE id IN (1, 2, 3, 4, 5, 6, 7) ORDER BY id ASC LIMIT 7'
       );
-      if (rows.length === 3) {
+      if (rows.length >= 3) {
         return rows.map(normalizarPlan);
       }
     }
@@ -635,12 +973,12 @@ export async function listarPlanes() {
   }
 
   const lista = await leerPlanesJsonFallback();
-  return lista.slice(0, 3).sort((a, b) => a.id - b.id).map(normalizarPlan);
+  return lista.slice(0, 7).sort((a, b) => a.id - b.id).map(normalizarPlan);
 }
 
 export async function obtenerPlanPorId(id) {
   const numId = Number(id);
-  if (![1, 2, 3].includes(numId)) return null;
+  if (!PLANES_IDS_VALIDOS.includes(numId)) return null;
 
   try {
     const dbPool = await obtenerPool();
@@ -657,20 +995,36 @@ export async function obtenerPlanPorId(id) {
   return encontrado ? normalizarPlan(encontrado) : null;
 }
 
+const ESTILOS_PLAN_VALIDOS = new Set([
+  'normal',
+  'recommended',
+  'software',
+  'standard',
+  'featured',
+  'corporate',
+  'b2b-erp',
+  'b2b-integracion',
+  'b2b-ia',
+  'b2b-software'
+]);
+
 export async function actualizarPlan(id, datos) {
   const numId = Number(id);
-  if (![1, 2, 3].includes(numId)) return null;
+  if (!PLANES_IDS_VALIDOS.includes(numId)) return null;
 
   const caracteristicasArray = Array.isArray(datos.caracteristicas)
     ? datos.caracteristicas.map((c) => String(c).trim()).filter(Boolean)
     : [];
 
-  const precioNum = Math.max(0, Math.round(Number(datos.precio) || 0));
-  const tieneDescuento = datos.tieneDescuento ? 1 : 0;
+  const esB2b = Boolean(datos.esSoftware || numId >= 4);
+  const precioNum = esB2b ? 0 : Math.max(0, Math.round(Number(datos.precio) || 0));
+  const tieneDescuento = !esB2b && datos.tieneDescuento ? 1 : 0;
   const precioAnteriorNum =
-    tieneDescuento && datos.precioAnterior !== null && datos.precioAnterior !== '' && Number(datos.precioAnterior) > 0
+    !esB2b && tieneDescuento && datos.precioAnterior !== null && datos.precioAnterior !== '' && Number(datos.precioAnterior) > 0
       ? Math.round(Number(datos.precioAnterior))
       : null;
+  const etiquetaDesc = !esB2b && tieneDescuento ? (datos.etiquetaDescuento || '').trim() : '';
+  const estiloFinal = ESTILOS_PLAN_VALIDOS.has(datos.estiloTarjeta) ? datos.estiloTarjeta : 'standard';
 
   try {
     const dbPool = await obtenerPool();
@@ -681,17 +1035,17 @@ export async function actualizarPlan(id, datos) {
          WHERE id = ?`,
         [
           datos.nombre.trim(),
-          (datos.prefijoPrecio || '').trim(),
+          esB2b ? '' : (datos.prefijoPrecio || '').trim(),
           precioNum,
           tieneDescuento,
           precioAnteriorNum,
-          (datos.etiquetaDescuento || '').trim(),
+          etiquetaDesc,
           (datos.subtituloBadge || '').trim(),
           (datos.badgeSuperior || '').trim(),
-          ['normal', 'recommended', 'software'].includes(datos.estiloTarjeta) ? datos.estiloTarjeta : 'normal',
+          estiloFinal,
           JSON.stringify(caracteristicasArray),
           (datos.textoBoton || 'Cotizar este plan').trim(),
-          datos.esSoftware ? 1 : 0,
+          esB2b ? 1 : 0,
           numId
         ]
       );
@@ -708,18 +1062,447 @@ export async function actualizarPlan(id, datos) {
   lista[idx] = {
     ...lista[idx],
     nombre: datos.nombre.trim(),
-    prefijo_precio: (datos.prefijoPrecio || '').trim(),
+    prefijo_precio: esB2b ? '' : (datos.prefijoPrecio || '').trim(),
     precio: precioNum,
     tiene_descuento: tieneDescuento,
     precio_anterior: precioAnteriorNum,
-    etiqueta_descuento: (datos.etiquetaDescuento || '').trim(),
+    etiqueta_descuento: etiquetaDesc,
     subtitulo_badge: (datos.subtituloBadge || '').trim(),
     badge_superior: (datos.badgeSuperior || '').trim(),
-    estilo_tarjeta: ['normal', 'recommended', 'software'].includes(datos.estiloTarjeta) ? datos.estiloTarjeta : 'normal',
+    estilo_tarjeta: estiloFinal,
     caracteristicas: caracteristicasArray,
     texto_boton: (datos.textoBoton || 'Cotizar este plan').trim(),
-    es_software: datos.esSoftware ? 1 : 0
+    es_software: esB2b ? 1 : 0
   };
   await escribirPlanesJsonFallback(lista);
   return normalizarPlan(lista[idx]);
+}
+
+/* ============================================================
+   GESTIÓN DE CLIENTES, RENOVACIONES Y BITÁCORA
+   ============================================================ */
+const CLIENTES_RESPALDO_PATH = path.join(__dirname, '..', 'database', 'clientes_respaldo.json');
+
+async function leerClientesJsonFallback() {
+  try {
+    const raw = await fs.readFile(CLIENTES_RESPALDO_PATH, 'utf-8');
+    const parsed = JSON.parse(raw);
+    return {
+      clientes: Array.isArray(parsed?.clientes) ? parsed.clientes : [],
+      bitacora: Array.isArray(parsed?.bitacora) ? parsed.bitacora : []
+    };
+  } catch {
+    return { clientes: [], bitacora: [] };
+  }
+}
+
+async function escribirClientesJsonFallback(data) {
+  await fs.mkdir(path.dirname(CLIENTES_RESPALDO_PATH), { recursive: true });
+  await fs.writeFile(CLIENTES_RESPALDO_PATH, JSON.stringify(data, null, 2), 'utf-8');
+}
+
+function formatearFechaIso(val) {
+  if (!val) return '';
+  if (val instanceof Date) {
+    if (Number.isNaN(val.getTime())) return '';
+    return val.toISOString().slice(0, 10);
+  }
+  const str = String(val).trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(str)) return str.slice(0, 10);
+  return '';
+}
+
+function parsearImagenesCliente(raw) {
+  if (Array.isArray(raw)) return raw.filter(Boolean).slice(0, 3);
+  if (typeof raw === 'string' && raw.trim()) {
+    try {
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.filter(Boolean).slice(0, 3) : [];
+    } catch {
+      return [];
+    }
+  }
+  return [];
+}
+
+function normalizarCliente(row) {
+  return {
+    id: Number(row.id),
+    proyectoId: row.proyecto_id ? Number(row.proyecto_id) : null,
+    proyectoTitulo: row.proyecto_titulo || '',
+    nombreCliente: row.nombre_cliente || '',
+    empresa: row.empresa || '',
+    sitioWeb: row.sitio_web || '',
+    telefono: row.telefono || '',
+    correo: row.correo || '',
+    estadoWeb: row.estado_web || 'En producción',
+    tipoServicio: row.tipo_servicio || 'Desarrollo Web',
+    precioSitioClp: Number(row.precio_sitio_clp || 0),
+    fechaAdquisicion: formatearFechaIso(row.fecha_adquisicion),
+    frecuenciaPago: row.frecuencia_pago || 'Anual',
+    fechaProximoPago: formatearFechaIso(row.fecha_proximo_pago),
+    precioRenovacionClp: Number(row.precio_renovacion_clp ?? 70000),
+    logo: row.logo || '',
+    imagenes: parsearImagenesCliente(row.imagenes),
+    observaciones: row.observaciones || '',
+    totalBitacora: Number(row.total_bitacora || 0),
+    ultimaNota: row.ultima_nota || '',
+    creadoEn: row.creado_en || null,
+    actualizadoEn: row.actualizado_en || null
+  };
+}
+
+function calcularProximaFecha(fechaBaseIso, frecuencia) {
+  const baseStr = formatearFechaIso(fechaBaseIso) || new Date().toISOString().slice(0, 10);
+  const [y, m, d] = baseStr.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  const freq = String(frecuencia || 'Anual').toLowerCase();
+
+  if (freq.includes('mensual')) {
+    dt.setUTCMonth(dt.getUTCMonth() + 1);
+  } else if (freq.includes('trimestral')) {
+    dt.setUTCMonth(dt.getUTCMonth() + 3);
+  } else if (freq.includes('semestral')) {
+    dt.setUTCMonth(dt.getUTCMonth() + 6);
+  } else if (freq.includes('único') || freq.includes('unico') || freq.includes('sin')) {
+    return null;
+  } else {
+    dt.setUTCFullYear(dt.getUTCFullYear() + 1);
+  }
+  return dt.toISOString().slice(0, 10);
+}
+
+export async function listarClientes() {
+  try {
+    const dbPool = await obtenerPool();
+    if (dbPool) {
+      const [rows] = await dbPool.execute(`
+        SELECT c.*,
+               p.titulo AS proyecto_titulo,
+               (SELECT COUNT(*) FROM clientes_bitacora b WHERE b.cliente_id = c.id) AS total_bitacora,
+               (SELECT b2.detalle FROM clientes_bitacora b2 WHERE b2.cliente_id = c.id ORDER BY b2.creado_en DESC, b2.id DESC LIMIT 1) AS ultima_nota
+        FROM clientes c
+        LEFT JOIN portafolio_proyectos p ON p.id = c.proyecto_id
+        ORDER BY
+          CASE WHEN c.fecha_proximo_pago IS NULL THEN 1 ELSE 0 END ASC,
+          c.fecha_proximo_pago ASC,
+          c.id DESC
+      `);
+      return rows.map(normalizarCliente);
+    }
+  } catch (err) {
+    console.warn('⚠️ [MySQL]: Listando clientes desde fallback:', err.message);
+  }
+
+  const fb = await leerClientesJsonFallback();
+  return fb.clientes
+    .map((c) => {
+      const notas = fb.bitacora.filter((b) => Number(b.cliente_id) === Number(c.id));
+      const ultima = notas.length ? notas[notas.length - 1].detalle : '';
+      return normalizarCliente({ ...c, total_bitacora: notas.length, ultima_nota: ultima });
+    })
+    .sort((a, b) => Number(b.id) - Number(a.id));
+}
+
+export async function obtenerClientePorId(id) {
+  const numId = Number(id);
+  if (!Number.isInteger(numId) || numId <= 0) return null;
+
+  try {
+    const dbPool = await obtenerPool();
+    if (dbPool) {
+      const [rows] = await dbPool.execute(
+        `SELECT c.*,
+                p.titulo AS proyecto_titulo,
+                (SELECT COUNT(*) FROM clientes_bitacora b WHERE b.cliente_id = c.id) AS total_bitacora
+         FROM clientes c
+         LEFT JOIN portafolio_proyectos p ON p.id = c.proyecto_id
+         WHERE c.id = ? LIMIT 1`,
+        [numId]
+      );
+      if (rows.length > 0) return normalizarCliente(rows[0]);
+      return null;
+    }
+  } catch (err) {
+    console.warn('⚠️ [MySQL]: Leyendo cliente desde fallback:', err.message);
+  }
+
+  const fb = await leerClientesJsonFallback();
+  const found = fb.clientes.find((c) => Number(c.id) === numId);
+  return found ? normalizarCliente(found) : null;
+}
+
+function construirPayloadCliente(datos, esCreacion = false) {
+  const fechaAdq = formatearFechaIso(datos.fechaAdquisicion) || null;
+  const frecuencia = (datos.frecuenciaPago || 'Anual').trim();
+  const esPagoUnico = frecuencia.toLowerCase().includes('único') || frecuencia.toLowerCase().includes('unico');
+
+  let fechaProx = null;
+  if (!esPagoUnico) {
+    fechaProx =
+      formatearFechaIso(datos.fechaProximoPago) ||
+      (esCreacion && fechaAdq ? calcularProximaFecha(fechaAdq, frecuencia) : null);
+  }
+
+  return {
+    proyecto_id: datos.proyectoId ? Number(datos.proyectoId) : null,
+    nombre_cliente: (datos.nombreCliente || '').trim(),
+    empresa: (datos.empresa || '').trim(),
+    sitio_web: (datos.sitioWeb || '').trim(),
+    telefono: (datos.telefono || '').trim(),
+    correo: (datos.correo || '').trim(),
+    estado_web: (datos.estadoWeb || 'En producción').trim(),
+    tipo_servicio: (datos.tipoServicio || 'Desarrollo Web').trim(),
+    precio_sitio_clp: Math.max(0, Math.round(Number(datos.precioSitioClp || 0))),
+    fecha_adquisicion: fechaAdq,
+    frecuencia_pago: frecuencia,
+    fecha_proximo_pago: fechaProx,
+    precio_renovacion_clp: esPagoUnico ? 0 : Math.max(0, Math.round(Number(datos.precioRenovacionClp ?? 70000))),
+    logo: (datos.logo || '').trim(),
+    imagenes: parsearImagenesCliente(datos.imagenes),
+    observaciones: (datos.observaciones || '').trim()
+  };
+}
+
+export async function crearCliente(datos) {
+  const payload = construirPayloadCliente(datos, true);
+
+  try {
+    const dbPool = await obtenerPool();
+    if (dbPool) {
+      const [res] = await dbPool.execute(
+        `INSERT INTO clientes
+          (proyecto_id, nombre_cliente, empresa, sitio_web, telefono, correo, estado_web, tipo_servicio,
+           precio_sitio_clp, fecha_adquisicion, frecuencia_pago, fecha_proximo_pago, precio_renovacion_clp,
+           logo, imagenes, observaciones)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          payload.proyecto_id,
+          payload.nombre_cliente,
+          payload.empresa,
+          payload.sitio_web,
+          payload.telefono,
+          payload.correo,
+          payload.estado_web,
+          payload.tipo_servicio,
+          payload.precio_sitio_clp,
+          payload.fecha_adquisicion,
+          payload.frecuencia_pago,
+          payload.fecha_proximo_pago,
+          payload.precio_renovacion_clp,
+          payload.logo,
+          JSON.stringify(payload.imagenes),
+          payload.observaciones
+        ]
+      );
+      await agregarBitacoraCliente(res.insertId, 'Nota', `Cliente registrado (${payload.tipo_servicio} · ${payload.estado_web}).`);
+      return await obtenerClientePorId(res.insertId);
+    }
+  } catch (err) {
+    console.warn('⚠️ [MySQL]: Creando cliente en fallback:', err.message);
+  }
+
+  const fb = await leerClientesJsonFallback();
+  const nextId = fb.clientes.reduce((max, c) => Math.max(max, Number(c.id || 0)), 0) + 1;
+  const nuevo = { id: nextId, ...payload, creado_en: new Date().toISOString() };
+  fb.clientes.push(nuevo);
+  fb.bitacora.push({
+    id: Date.now(),
+    cliente_id: nextId,
+    tipo: 'Nota',
+    detalle: `Cliente registrado (${payload.tipo_servicio} · ${payload.estado_web}).`,
+    creado_en: new Date().toISOString()
+  });
+  await escribirClientesJsonFallback(fb);
+  return normalizarCliente(nuevo);
+}
+
+export async function actualizarCliente(id, datos) {
+  const numId = Number(id);
+  if (!Number.isInteger(numId) || numId <= 0) return null;
+
+  const payload = construirPayloadCliente(datos, false);
+
+  try {
+    const dbPool = await obtenerPool();
+    if (dbPool) {
+      await dbPool.execute(
+        `UPDATE clientes SET
+          proyecto_id = ?, nombre_cliente = ?, empresa = ?, sitio_web = ?, telefono = ?, correo = ?,
+          estado_web = ?, tipo_servicio = ?, precio_sitio_clp = ?, fecha_adquisicion = ?,
+          frecuencia_pago = ?, fecha_proximo_pago = ?, precio_renovacion_clp = ?,
+          logo = ?, imagenes = ?, observaciones = ?
+         WHERE id = ?`,
+        [
+          payload.proyecto_id,
+          payload.nombre_cliente,
+          payload.empresa,
+          payload.sitio_web,
+          payload.telefono,
+          payload.correo,
+          payload.estado_web,
+          payload.tipo_servicio,
+          payload.precio_sitio_clp,
+          payload.fecha_adquisicion,
+          payload.frecuencia_pago,
+          payload.fecha_proximo_pago,
+          payload.precio_renovacion_clp,
+          payload.logo,
+          JSON.stringify(payload.imagenes),
+          payload.observaciones,
+          numId
+        ]
+      );
+      return await obtenerClientePorId(numId);
+    }
+  } catch (err) {
+    console.warn('⚠️ [MySQL]: Actualizando cliente en fallback:', err.message);
+  }
+
+  const fb = await leerClientesJsonFallback();
+  const idx = fb.clientes.findIndex((c) => Number(c.id) === numId);
+  if (idx === -1) return null;
+  fb.clientes[idx] = { ...fb.clientes[idx], ...payload, actualizado_en: new Date().toISOString() };
+  await escribirClientesJsonFallback(fb);
+  return normalizarCliente(fb.clientes[idx]);
+}
+
+export async function eliminarCliente(id) {
+  const numId = Number(id);
+  if (!Number.isInteger(numId) || numId <= 0) return false;
+
+  try {
+    const dbPool = await obtenerPool();
+    if (dbPool) {
+      await dbPool.execute('DELETE FROM clientes_bitacora WHERE cliente_id = ?', [numId]);
+      const [res] = await dbPool.execute('DELETE FROM clientes WHERE id = ?', [numId]);
+      return res.affectedRows > 0;
+    }
+  } catch (err) {
+    console.warn('⚠️ [MySQL]: Eliminando cliente en fallback:', err.message);
+  }
+
+  const fb = await leerClientesJsonFallback();
+  const prevLen = fb.clientes.length;
+  fb.clientes = fb.clientes.filter((c) => Number(c.id) !== numId);
+  fb.bitacora = fb.bitacora.filter((b) => Number(b.cliente_id) !== numId);
+  await escribirClientesJsonFallback(fb);
+  return fb.clientes.length < prevLen;
+}
+
+export async function listarBitacoraCliente(clienteId) {
+  const numId = Number(clienteId);
+  if (!Number.isInteger(numId) || numId <= 0) return [];
+
+  try {
+    const dbPool = await obtenerPool();
+    if (dbPool) {
+      const [rows] = await dbPool.execute(
+        'SELECT id, cliente_id, tipo, detalle, creado_en FROM clientes_bitacora WHERE cliente_id = ? ORDER BY creado_en DESC, id DESC',
+        [numId]
+      );
+      return rows.map((r) => ({
+        id: Number(r.id),
+        clienteId: Number(r.cliente_id),
+        tipo: r.tipo,
+        detalle: r.detalle,
+        creadoEn: r.creado_en
+      }));
+    }
+  } catch (err) {
+    console.warn('⚠️ [MySQL]: Leyendo bitácora en fallback:', err.message);
+  }
+
+  const fb = await leerClientesJsonFallback();
+  return fb.bitacora
+    .filter((b) => Number(b.cliente_id) === numId)
+    .sort((a, b) => Number(b.id) - Number(a.id))
+    .map((r) => ({
+      id: Number(r.id),
+      clienteId: Number(r.cliente_id),
+      tipo: r.tipo,
+      detalle: r.detalle,
+      creadoEn: r.creado_en
+    }));
+}
+
+export async function agregarBitacoraCliente(clienteId, tipo = 'Nota', detalle = '') {
+  const numId = Number(clienteId);
+  const texto = String(detalle || '').trim();
+  if (!Number.isInteger(numId) || numId <= 0 || !texto) return null;
+
+  const tipoLimpio = String(tipo || 'Nota').trim().slice(0, 50);
+
+  try {
+    const dbPool = await obtenerPool();
+    if (dbPool) {
+      const [res] = await dbPool.execute(
+        'INSERT INTO clientes_bitacora (cliente_id, tipo, detalle) VALUES (?, ?, ?)',
+        [numId, tipoLimpio, texto]
+      );
+      return { id: res.insertId, clienteId: numId, tipo: tipoLimpio, detalle: texto, creadoEn: new Date().toISOString() };
+    }
+  } catch (err) {
+    console.warn('⚠️ [MySQL]: Agregando bitácora en fallback:', err.message);
+  }
+
+  const fb = await leerClientesJsonFallback();
+  const nextId = fb.bitacora.reduce((max, b) => Math.max(max, Number(b.id || 0)), 0) + 1;
+  const item = { id: nextId, cliente_id: numId, tipo: tipoLimpio, detalle: texto, creado_en: new Date().toISOString() };
+  fb.bitacora.push(item);
+  await escribirClientesJsonFallback(fb);
+  return { id: nextId, clienteId: numId, tipo: tipoLimpio, detalle: texto, creadoEn: item.creado_en };
+}
+
+export async function eliminarBitacoraItem(entryId) {
+  const numId = Number(entryId);
+  if (!Number.isInteger(numId) || numId <= 0) return false;
+
+  try {
+    const dbPool = await obtenerPool();
+    if (dbPool) {
+      const [res] = await dbPool.execute('DELETE FROM clientes_bitacora WHERE id = ?', [numId]);
+      return res.affectedRows > 0;
+    }
+  } catch (err) {
+    console.warn('⚠️ [MySQL]: Eliminando bitácora en fallback:', err.message);
+  }
+
+  const fb = await leerClientesJsonFallback();
+  const prev = fb.bitacora.length;
+  fb.bitacora = fb.bitacora.filter((b) => Number(b.id) !== numId);
+  await escribirClientesJsonFallback(fb);
+  return fb.bitacora.length < prev;
+}
+
+export async function registrarPagoCliente(id, montoClp, notaExtra = '') {
+  const cliente = await obtenerClientePorId(id);
+  if (!cliente) return null;
+
+  const monto = Number.isFinite(Number(montoClp)) ? Math.round(Number(montoClp)) : cliente.precioRenovacionClp;
+  const baseFecha = cliente.fechaProximoPago || new Date().toISOString().slice(0, 10);
+  const nuevaProximaFecha = calcularProximaFecha(baseFecha, cliente.frecuenciaPago);
+
+  try {
+    const dbPool = await obtenerPool();
+    if (dbPool) {
+      await dbPool.execute('UPDATE clientes SET fecha_proximo_pago = ? WHERE id = ?', [nuevaProximaFecha, cliente.id]);
+    } else {
+      const fb = await leerClientesJsonFallback();
+      const idx = fb.clientes.findIndex((c) => Number(c.id) === cliente.id);
+      if (idx !== -1) {
+        fb.clientes[idx].fecha_proximo_pago = nuevaProximaFecha;
+        await escribirClientesJsonFallback(fb);
+      }
+    }
+  } catch (err) {
+    console.warn('⚠️ [MySQL]: Actualizando próxima fecha de pago:', err.message);
+  }
+
+  const montoTxt = `$${Number(monto || 0).toLocaleString('es-CL')} CLP`;
+  const proxTxt = nuevaProximaFecha ? ` Próximo cobro: ${nuevaProximaFecha}.` : '';
+  const detalle = `Pago registrado por ${montoTxt} (${cliente.frecuenciaPago}).${proxTxt}${notaExtra ? ` ${notaExtra.trim()}` : ''}`;
+  await agregarBitacoraCliente(cliente.id, 'Pago / Renovación', detalle);
+
+  return await obtenerClientePorId(cliente.id);
 }

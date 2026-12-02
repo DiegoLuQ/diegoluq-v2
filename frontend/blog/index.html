@@ -1,23 +1,27 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CL">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog SEO & Recursos Tecnológicos | Diego Luque - Iquique, Chile</title>
+  <title>Tecnología, Software y Automatización Empresarial | Diego Luque</title>
   
   <!-- SEO & Meta Tags -->
-  <meta name="description" content="Artículos breves y profesionales sobre desarrollo web en Chile, optimización para Inteligencia Artificial (GEO), costos reales y guías paso a paso para empresas.">
+  <meta name="description" content="Artículos y guías sobre desarrollo web, software empresarial, inteligencia artificial y automatización para empresas y emprendedores.">
   <meta name="keywords" content="blog seo chile, articulos desarrollo web, tecnologia chile, ia en sitios web, posicionamiento web pymes, diego luque iquique">
   <meta name="author" content="Diego Luque">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://diegoluque.cl/blog/">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="canonical" href="https://diegoluque.cl/blog">
+  <link rel="icon" type="image/webp" href="/assets/LOGO-DL.webp">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-dl.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <script src="../js/theme.js"></script>
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Blog & Recursos SEO · Diego Luque">
-  <meta property="og:description" content="Artículos breves, directos y profesionales sobre cómo potenciar tu negocio en internet con tecnología moderna e IA.">
-  <meta property="og:url" content="https://diegoluque.cl/blog/">
+  <meta property="og:title" content="Tecnología, Software y Automatización Empresarial | Diego Luque">
+  <meta property="og:description" content="Artículos y guías sobre desarrollo web, software empresarial, inteligencia artificial y automatización para empresas y emprendedores.">
+  <meta property="og:image" content="https://diegoluque.cl/assets/LOGO-DL.webp">
+  <meta property="og:url" content="https://diegoluque.cl/blog">
   <meta property="og:locale" content="es_CL">
 
   <!-- Tipografías Google Fonts -->
@@ -54,29 +58,42 @@
   <!-- HEADER NAVEGACIÓN -->
   <header class="site-header" id="site-header">
     <div class="nav-dock-container">
-      <a href="../index.html" class="brand-logo" aria-label="Inicio Diego Luque">
-        <div class="brand-badge-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
-          </svg>
+      <a href="../" class="brand-logo" aria-label="Inicio Diego Luque">
+        <img src="/assets/LOGO-DL.webp" alt="Logo Diego Luque" class="brand-isotipo-dl" width="40" height="40">
+        <div class="brand-text-stack">
+          <span class="brand-title">Diego Luque</span>
+          <span class="brand-subtitle-tag">Desarrollo · Software · IA</span>
         </div>
-        <span class="brand-title">Diego Luque<span class="brand-dot">.cl</span></span>
       </a>
 
-      <nav class="nav-desktop">
-        <a href="../index.html#planes" class="nav-item">Planes</a>
-        <a href="../index.html#servicios" class="nav-item">Servicios</a>
-        <a href="../index.html#software" class="nav-item">Software</a>
-        <a href="../index.html#portafolio" class="nav-item">Portafolio</a>
-        <a href="../index.html#nosotros" class="nav-item">Sobre Mí</a>
-        <a href="index.html" class="nav-item active">Blog</a>
-        <a href="../index.html#faq" class="nav-item">FAQ</a>
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <a href="/" class="nav-item">Inicio</a>
+        <a href="/#sobre-mi" class="nav-item">Sobre mí</a>
+        <a href="/#portafolio" class="nav-item">Portafolio</a>
+        <a href="/#servicios" class="nav-item">
+          <span>Servicios</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <a href="/precios" class="nav-item">Precios</a>
+        <a href="/blog" class="nav-item active">Blog</a>
+        <a href="/#contacto" class="nav-item">Contacto</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="../index.html#contacto" class="btn-dock-quote">
-          <span>Cotizar Web</span>
+        <div class="theme-switcher" role="group" aria-label="Selector de tema">
+          <button type="button" class="theme-btn" data-theme-value="light" title="Modo claro" aria-label="Modo claro" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+          <button type="button" class="theme-btn" data-theme-value="dark" title="Modo oscuro" aria-label="Modo oscuro" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button type="button" class="theme-btn" data-theme-value="system" title="Tema del sistema" aria-label="Usar tema del sistema" aria-pressed="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </button>
+        </div>
+
+        <a href="../#contacto" class="btn-dock-quote">
+          <span>Solicitar cotización</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
@@ -99,13 +116,11 @@
   <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menú móvil">
     <div class="drawer-header">
       <div class="brand-logo">
-        <div class="brand-badge-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
-          </svg>
+        <img src="/assets/LOGO-DL.webp" alt="Logo Diego Luque" class="brand-isotipo-dl" width="40" height="40">
+        <div class="brand-text-stack">
+          <span class="brand-title">Diego Luque</span>
+          <span class="brand-subtitle-tag">Desarrollo · Software · IA</span>
         </div>
-        <span class="brand-title">Diego Luque<span class="brand-dot">.cl</span></span>
       </div>
       <button class="drawer-close" id="drawer-close-btn" aria-label="Cerrar menú" type="button">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -116,43 +131,38 @@
     </div>
 
     <nav class="drawer-links">
-      <a href="../index.html#planes" class="drawer-link">
-        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><line x1="12" y1="18" x2="12" y2="20"/><line x1="12" y1="4" x2="12" y2="6"/></svg>
-        <span>Planes Web</span>
-        <span class="drawer-chip-highlight">Desde $120k</span>
+      <a href="/" class="drawer-link">
+        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Inicio</span>
       </a>
-      <a href="../index.html#servicios" class="drawer-link">
-        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        <span>Servicios</span>
+      <a href="/#sobre-mi" class="drawer-link">
+        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Sobre mí</span>
       </a>
-      <a href="../index.html#software" class="drawer-link">
-        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        <span>Software a Medida</span>
-      </a>
-      <a href="../index.html#portafolio" class="drawer-link">
+      <a href="/#portafolio" class="drawer-link">
         <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
         <span>Portafolio</span>
       </a>
-      <a href="../index.html#nosotros" class="drawer-link">
-        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span>Sobre Mí</span>
+      <a href="/#servicios" class="drawer-link">
+        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>Servicios</span>
       </a>
-      <a href="index.html" class="drawer-link active">
+      <a href="/precios" class="drawer-link">
+        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><line x1="12" y1="18" x2="12" y2="20"/><line x1="12" y1="4" x2="12" y2="6"/></svg>
+        <span>Precios</span>
+      </a>
+      <a href="/blog" class="drawer-link active">
         <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <span>Blog & Guías SEO</span>
+        <span>Blog</span>
       </a>
-      <a href="../index.html#faq" class="drawer-link">
-        <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        <span>Preguntas Frecuentes</span>
-      </a>
-      <a href="../index.html#contacto" class="drawer-link">
+      <a href="/#contacto" class="drawer-link">
         <svg class="drawer-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        <span>Contacto Directo</span>
+        <span>Contacto</span>
       </a>
     </nav>
 
     <div class="drawer-footer">
-      <a href="../index.html#planes" class="btn btn-primary btn-sm" style="width: 100%; justify-content: center;">
+      <a href="../#planes" class="btn btn-primary btn-sm" style="width: 100%; justify-content: center;">
         Cotizar mi sitio web
       </a>
       <div class="drawer-meta-location">
@@ -167,7 +177,7 @@
     
     <!-- Breadcrumbs -->
     <nav class="article-breadcrumbs" aria-label="Breadcrumb">
-      <a href="../index.html">Inicio</a>
+      <a href="../">Inicio</a>
       <span class="separator">/</span>
       <span style="color: var(--celeste-brillante);">Blog & Artículos SEO</span>
     </nav>
@@ -182,18 +192,27 @@
         Conocimiento Estratégico & SEO
       </div>
       <h1 class="article-title" style="margin-bottom: 16px;">
-        Artículos & Recursos para Crecer en Internet
+        Tecnología, desarrollo de software y automatización empresarial.
       </h1>
       <p style="font-size: 1.15rem; color: var(--gris-texto); max-width: 680px; margin: 0 auto; line-height: 1.6;">
         Guías breves, transparentes y profesionales sobre desarrollo web, Inteligencia Artificial y captación de clientes en Chile.
       </p>
     </div>
 
+    <!-- Categorías del Blog -->
+    <div class="portfolio-filters" style="margin-bottom: 32px;">
+      <a href="/" class="portfolio-filter-btn active">Todos</a>
+      <a href="desarrollo-web" class="portfolio-filter-btn">Desarrollo web</a>
+      <a href="software-empresarial" class="portfolio-filter-btn">Software empresarial</a>
+      <a href="automatizacion" class="portfolio-filter-btn">Automatización</a>
+      <a href="inteligencia-artificial" class="portfolio-filter-btn">Inteligencia artificial</a>
+    </div>
+
     <!-- Rejilla de Artículos del Blog -->
     <div class="blog-grid" style="grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 28px;">
 
       <!-- Artículo 1 -->
-      <a href="por-que-tener-pagina-web-ia.html" class="blog-card">
+      <a href="por-que-tener-pagina-web-ia" class="blog-card">
         <div>
           <span class="blog-card-tag">Inteligencia Artificial & GEO</span>
           <h2 class="blog-card-title">¿Por Qué Tener una Página Web Hoy es Más Importante que Nunca? (El Factor IA)</h2>
@@ -208,7 +227,7 @@
       </a>
 
       <!-- Artículo 2 -->
-      <a href="es-mas-barato-tener-web-hoy.html" class="blog-card">
+      <a href="es-mas-barato-tener-web-hoy" class="blog-card">
         <div>
           <span class="blog-card-tag">Finanzas & Presupuesto</span>
           <h2 class="blog-card-title">¿Es Más Barato Tener una Página Web Hoy en Día? Mitos y Costos Reales</h2>
@@ -223,7 +242,7 @@
       </a>
 
       <!-- Artículo 3 -->
-      <a href="pagina-web-chile-paso-a-paso.html" class="blog-card">
+      <a href="pagina-web-chile-paso-a-paso" class="blog-card">
         <div>
           <span class="blog-card-tag">Guía Práctica Chile</span>
           <h2 class="blog-card-title">Página Web en Chile Paso a Paso: Guía para Empresas y Profesionales</h2>
@@ -243,11 +262,11 @@
     <div class="article-cta" style="margin-top: 60px;">
       <h3>¿Listo para poner tu negocio en internet con calidad profesional?</h3>
       <p>
-        Hablemos directamente sin intermediarios. Planes desde $120.000 CLP con primer año de hosting incluido y entrega rápida.
+        Hablemos directamente sin intermediarios. Planes desde $149.990 CLP con primer año de hosting incluido y entrega rápida.
       </p>
       <div class="article-cta-buttons">
-        <a href="../index.html#contacto" class="btn btn-primary btn-lg">Solicitar Cotización</a>
-        <a href="../index.html#planes" class="btn btn-secondary btn-lg">Ver Planes Web</a>
+        <a href="../#contacto" class="btn btn-primary btn-lg">Solicitar Cotización</a>
+        <a href="../#planes" class="btn btn-secondary btn-lg">Ver Planes Web</a>
       </div>
     </div>
 
@@ -261,9 +280,9 @@
           &copy; <span id="footer-year">2026</span> Diego Luque. Desarrollo Web & Software · Iquique, Chile.
         </div>
         <div class="footer-links" style="display: flex; gap: 18px;">
-          <a href="../index.html" style="color: var(--gris-texto); text-decoration: none;">Inicio</a>
-          <a href="../index.html#planes" style="color: var(--gris-texto); text-decoration: none;">Planes</a>
-          <a href="../index.html#contacto" style="color: var(--celeste-brillante); text-decoration: none;">Contacto</a>
+          <a href="../" style="color: var(--gris-texto); text-decoration: none;">Inicio</a>
+          <a href="../#planes" style="color: var(--gris-texto); text-decoration: none;">Planes</a>
+          <a href="../#contacto" style="color: var(--celeste-brillante); text-decoration: none;">Contacto</a>
         </div>
       </div>
     </div>

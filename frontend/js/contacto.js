@@ -12,32 +12,33 @@ function initContactForm() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const nombre = form.nombre.value.trim();
-    const email = form.email.value.trim();
-    const telefono = form.telefono.value.trim();
-    const servicio = form.servicio.value;
-    const mensaje = form.mensaje.value.trim();
+    const nombre = form.nombre ? form.nombre.value.trim() : '';
+    const empresa = form.empresa ? form.empresa.value.trim() : '';
+    const email = form.email ? form.email.value.trim() : '';
+    const telefono = form.telefono ? form.telefono.value.trim() : '';
+    const servicio = form.servicio ? form.servicio.value : 'Otro';
+    const presupuesto = form.presupuesto ? form.presupuesto.value : '';
+    const mensaje = form.mensaje ? form.mensaje.value.trim() : '';
+    const website = form.website ? form.website.value.trim() : '';
 
-    // Validaciones del cliente
     if (!nombre) {
       showToast('Por favor ingrese su nombre.', 'error');
-      form.nombre.focus();
+      form.nombre?.focus();
       return;
     }
 
     if (!email || !email.includes('@') || !email.includes('.')) {
       showToast('Por favor ingrese un correo electrónico válido.', 'error');
-      form.email.focus();
+      form.email?.focus();
       return;
     }
 
     if (!mensaje) {
-      showToast('Por favor describa brevemente su requerimiento.', 'error');
-      form.mensaje.focus();
+      showToast('Por favor describa brevemente su necesidad o proyecto.', 'error');
+      form.mensaje?.focus();
       return;
     }
 
-    // Estado cargando
     const originalText = submitBtn.innerHTML;
     submitBtn.disabled = true;
     submitBtn.innerHTML = `
@@ -54,20 +55,20 @@ function initContactForm() {
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ nombre, email, telefono, servicio, mensaje })
+        body: JSON.stringify({ nombre, empresa, email, telefono, servicio, presupuesto, mensaje, website })
       });
 
       const data = await response.json();
 
       if (response.ok && data.ok) {
-        showToast(data.mensaje || '¡Solicitud recibida! Te contactaremos a la brevedad.', 'success');
+        showToast(data.mensaje || '¡Solicitud recibida! Te contactaré a la brevedad.', 'success');
         form.reset();
       } else {
         showToast(data.error || 'Ocurrió un inconveniente al enviar. Intenta por WhatsApp.', 'error');
       }
     } catch (err) {
       console.error('Error de red:', err);
-      showToast('No se pudo conectar con el servidor. Puedes escribirnos directamente por WhatsApp.', 'error');
+      showToast('No se pudo conectar con el servidor. Puedes escribirme directamente por WhatsApp.', 'error');
     } finally {
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalText;
@@ -103,12 +104,10 @@ export function showToast(mensaje, tipo = 'success') {
 
   container.appendChild(toast);
 
-  // Animación de entrada
   requestAnimationFrame(() => {
     toast.classList.add('show');
   });
 
-  // Autodescarte tras 5 segundos
   setTimeout(() => {
     toast.classList.remove('show');
     setTimeout(() => {
