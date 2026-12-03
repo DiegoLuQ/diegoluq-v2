@@ -1,6 +1,7 @@
 import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { guardarArchivoMediaDb, eliminarArchivoMediaDb } from './db.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -101,6 +102,7 @@ export async function procesarImagenesPortafolioDetallado(files = [], recortes =
     const nombreUnico = `proy_${Date.now()}_${i + 1}_${Math.random().toString(36).substring(2, 7)}.webp`;
     const rutaDestino = path.join(UPLOADS_PORTAFOLIO_DIR, nombreUnico);
     await fs.writeFile(rutaDestino, data);
+    await guardarArchivoMediaDb(nombreUnico, 'image/webp', data);
 
     const bytesWebp = data.length;
     resultados.push({
@@ -158,6 +160,7 @@ export async function procesarLogoProyectoDetallado(file) {
     const nombreSvg = `${idUnico}.svg`;
     const rutaDestino = path.join(UPLOADS_PORTAFOLIO_DIR, nombreSvg);
     await fs.writeFile(rutaDestino, svgContenido, 'utf-8');
+    await guardarArchivoMediaDb(nombreSvg, 'image/svg+xml', Buffer.from(svgContenido, 'utf-8'));
     const bytesFinal = Buffer.byteLength(svgContenido, 'utf-8');
     return {
       url: `/uploads/portafolio/${nombreSvg}`,
@@ -188,6 +191,7 @@ export async function procesarLogoProyectoDetallado(file) {
   const nombreWebp = `${idUnico}.webp`;
   const rutaDestino = path.join(UPLOADS_PORTAFOLIO_DIR, nombreWebp);
   await fs.writeFile(rutaDestino, data);
+  await guardarArchivoMediaDb(nombreWebp, 'image/webp', data);
 
   const bytesWebp = data.length;
   return {
@@ -227,7 +231,8 @@ export async function eliminarImagenesDisco(rutas = []) {
       if (!rutaPublica || !rutaPublica.startsWith('/uploads/portafolio/')) continue;
       const nombreArchivo = path.basename(rutaPublica);
       const rutaAbsoluta = path.join(UPLOADS_PORTAFOLIO_DIR, nombreArchivo);
-      await fs.unlink(rutaAbsoluta);
+      await fs.unlink(rutaAbsoluta).catch(() => {});
+      await eliminarArchivoMediaDb(nombreArchivo);
     } catch {
       // Ignorar si el archivo ya no existe en disco
     }

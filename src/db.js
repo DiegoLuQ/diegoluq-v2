@@ -553,7 +553,16 @@ export async function inicializarBaseDeDatos() {
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
 
-    console.log('✓ [MySQL]: Tablas `leads_contacto`, `portafolio_proyectos`, `planes_servicios`, `clientes` y `clientes_bitacora` verificadas.');
+    await dbPool.execute(`
+      CREATE TABLE IF NOT EXISTS archivos_media (
+        nombre VARCHAR(255) PRIMARY KEY,
+        mime VARCHAR(80) NOT NULL DEFAULT 'image/webp',
+        contenido LONGBLOB NOT NULL,
+        creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    console.log('✓ [MySQL]: Tablas `leads_contacto`, `portafolio_proyectos`, `planes_servicios`, `clientes`, `clientes_bitacora` y `archivos_media` verificadas.');
   } catch (error) {
     console.warn(`⚠️ [MySQL]: No se pudo conectar a MySQL (${error.message}). Operando con almacenamiento local en database/*.json.`);
   }
@@ -1508,4 +1517,50 @@ export async function registrarPagoCliente(id, montoClp, notaExtra = '') {
   await agregarBitacoraCliente(cliente.id, 'Pago / Renovación', detalle);
 
   return await obtenerClientePorId(cliente.id);
+}
+
+/* ============================================================
+   RESPALDO PERSISTENTE DE IMÁGENES WEBP / SVG EN MYSQL
+   ============================================================ */
+export async function guardarArchivoMediaDb(nombre, mime, buffer) {
+  try {
+    const dbPool = await obtenerPool();
+    if (!dbPool || !nombre || !buffer) return false;
+    await dbPool.execute(
+      `INSERT INTO archivos_media (nombre, mime, contenido)
+       VALUES (?, ?, ?)
+       ON DUPLICATE KEY UPDATE mime = VALUES(mime), contenido = VALUES(contenido)`,
+      [String(nombre).slice(0, 255), String(mime || 'image/webp').slice(0, 80), buffer]
+    );
+    return true;
+  } catch (err) {
+    console.warn('⚠️ [MySQL]: No se pudo respaldar media en BD:', err.message);
+    return false;
+  }
+}
+
+export async function obtenerArchivoMediaDb(nombre) {
+  try {
+    const dbPool = await obtenerPool();
+    if (!dbPool || !nombre) return null;
+    const [rows] = await dbPool.execute(
+      'SELECT mime, contenido FROM archivos_media WHERE nombre = ? LIMIT 1',
+      [String(nombre).slice(0, 255)]
+    );
+    if (rows.length === 0) return null;
+    return { mime: rows[0].mime, contenido: rows[0].contenido };
+  } catch {
+    return null;
+  }
+}
+
+export async function eliminarArchivoMediaDb(nombre) {
+  try {
+    const dbPool = await obtenerPool();
+    if (!dbPool || !nombre) return false;
+    await dbPool.execute('DELETE FROM archivos_media WHERE nombre = ?', [String(nombre).slice(0, 255)]);
+    return true;
+  } catch {
+    return false;
+  }
 }

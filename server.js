@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { middlewareSeguridad } from './src/bots.js';
-import { inicializarBaseDeDatos } from './src/db.js';
+import { inicializarBaseDeDatos, obtenerArchivoMediaDb } from './src/db.js';
 import contactoRoutes from './src/routes/contacto.js';
 import portafolioRoutes from './src/routes/portafolio.js';
 import planesRoutes from './src/routes/planes.js';
@@ -79,6 +79,20 @@ app.use(
   })
 );
 app.use('/uploads', express.static(path.join(__dirname, 'uploads'), { maxAge: '7d' }));
+
+// Fallback persistente: si el deploy en Hostinger borró uploads/, servir la imagen desde MySQL
+app.get('/uploads/portafolio/:nombre', async (req, res, next) => {
+  try {
+    const nombre = path.basename(req.params.nombre || '');
+    const media = await obtenerArchivoMediaDb(nombre);
+    if (!media) return next();
+    res.setHeader('Content-Type', media.mime || 'image/webp');
+    res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
+    return res.send(media.contenido);
+  } catch {
+    return next();
+  }
+});
 
 // Fallback de /favicon.ico hacia el minilogo oficial DL
 app.get('/favicon.ico', (_req, res) => {
