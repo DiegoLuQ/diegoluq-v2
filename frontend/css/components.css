@@ -445,6 +445,31 @@ body.has-hero .site-header:not(.scrolled) .menu-toggle {
   justify-content: space-between;
 }
 
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 92px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(12, 34, 78, 0.3) 55%,
+    rgba(220, 232, 248, 0.22) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+[data-theme="dark"] .hero::after {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(8, 20, 48, 0.55) 100%
+  );
+}
+
 .hero-bg-media {
   position: absolute;
   inset: 0;
@@ -624,8 +649,6 @@ body.has-hero .site-header:not(.scrolled) .menu-toggle {
   text-align: center;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   transition: border-color var(--transicion-normal), box-shadow var(--transicion-normal);
-  animation: heroCardFloat 4.8s ease-in-out infinite;
-  will-change: transform;
 }
 
 /* 1. Automatización: único card con destaque visual */
@@ -910,10 +933,52 @@ body.has-hero .site-header:not(.scrolled) .menu-toggle {
 .trust-strip {
   position: relative;
   overflow: hidden;
-  padding: 46px 0 54px;
-  background: var(--bg-secondary);
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
+  padding: 96px 0 64px;
+  background: linear-gradient(
+    180deg,
+    #dce8f8 0%,
+    #f4f8fc 32%,
+    var(--bg-secondary) 70%,
+    var(--bg-primary) 100%
+  );
+  border-top: none;
+  border-bottom: none;
+}
+
+[data-theme="dark"] .trust-strip {
+  background: linear-gradient(
+    180deg,
+    #061430 0%,
+    var(--bg-secondary) 32%,
+    var(--bg-secondary) 74%,
+    var(--bg-primary) 100%
+  );
+}
+
+.trust-strip::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 44, 92, 0.26) 0%,
+    rgba(220, 232, 248, 0.22) 45%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="dark"] .trust-strip::before {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 20, 48, 0.72) 0%,
+    rgba(12, 34, 78, 0.28) 48%,
+    transparent 100%
+  );
 }
 
 .trust-wave-bg {
