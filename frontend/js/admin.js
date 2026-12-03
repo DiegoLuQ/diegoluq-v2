@@ -51,7 +51,9 @@ async function verificarSesion() {
           dbPill.style.borderColor = 'rgba(16, 185, 129, 0.45)';
           dbPill.style.color = '#10B981';
         } else {
-          dbPill.textContent = '⚠ Modo Respaldo JSON (sin MySQL)';
+          const detalleErr = sesionData.mysql.error ? ` (${sesionData.mysql.error})` : '';
+          dbPill.textContent = `⚠ Modo Respaldo JSON${detalleErr}`;
+          dbPill.title = sesionData.mysql.error || 'Sin conexión a MySQL';
           dbPill.style.background = 'rgba(245, 158, 11, 0.16)';
           dbPill.style.borderColor = 'rgba(245, 158, 11, 0.45)';
           dbPill.style.color = '#F59E0B';
