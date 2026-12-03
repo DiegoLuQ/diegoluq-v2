@@ -496,7 +496,10 @@ async function initPortfolio() {
       }
 
       const tieneEnlaceExterno = item.enlace && item.enlace.trim() !== '#' && item.enlace.trim() !== '';
-      const casoUrl = item.casoUrl && item.casoUrl.trim() !== '' ? item.casoUrl.trim() : '';
+      const rawCasoUrl = item.casoUrl && item.casoUrl.trim() !== '' ? item.casoUrl.trim() : '';
+      const casoUrl = rawCasoUrl
+        ? (rawCasoUrl.startsWith('/') || rawCasoUrl.startsWith('http') ? rawCasoUrl : `/${rawCasoUrl}`)
+        : '';
 
       const btnSitioHtml = tieneEnlaceExterno
         ? `<a href="${escapeHtml(item.enlace)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">

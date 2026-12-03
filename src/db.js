@@ -212,7 +212,7 @@ const PROYECTOS_SEMILLA = [
     descripcion: 'Proyecto de presencia digital corporativa para AC Norte, con estructura de servicios, identidad visual clara, diseño responsive y navegación directa.',
     etiqueta_visual: 'Sitio Corporativo',
     enlace: 'https://acnorte.cl/',
-    caso_url: 'proyectos/acnorte',
+    caso_url: '/proyectos/ac-norte',
     plan_sugerido: 'Plan Web Profesional ($249.990 CLP)',
     imagenes: [],
     logo: '/assets/logos/ac-norte.svg',
@@ -666,14 +666,17 @@ function normalizarProyecto(row) {
     }
   }
   const casosConocidos = {
-    'vinzer': 'proyectos/vinzer',
-    'ac norte': 'proyectos/acnorte',
-    'garritas al cielo': 'proyectos/garritas-al-cielo',
-    'santiago filtros': 'proyectos/santiago-filtros',
-    'kirey lashes': 'proyectos/kirey-lashes'
+    'vinzer': '/proyectos/vinzer',
+    'ac norte': '/proyectos/ac-norte',
+    'garritas al cielo': '/proyectos/garritas-al-cielo',
+    'santiago filtros': '/proyectos/santiago-filtros',
+    'kirey lashes': '/proyectos/kirey-lashes'
   };
   const tituloLower = String(row.titulo || '').trim().toLowerCase();
-  const casoUrl = row.caso_url || row.casoUrl || casosConocidos[tituloLower] || '';
+  const rawCasoUrl = row.caso_url || row.casoUrl || casosConocidos[tituloLower] || '';
+  const casoUrl = rawCasoUrl && !rawCasoUrl.startsWith('/') && !rawCasoUrl.startsWith('http')
+    ? `/${rawCasoUrl}`
+    : rawCasoUrl;
 
   return {
     id: Number(row.id),
