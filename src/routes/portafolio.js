@@ -7,6 +7,7 @@ import {
   actualizarDestacadoHeroProyecto,
   eliminarProyectoPortafolio,
   listarLeadsContacto,
+  obtenerEstadoMysql,
   HERO_MIN_PROYECTOS,
   HERO_MAX_PROYECTOS
 } from '../db.js';
@@ -143,12 +144,13 @@ function parseRecortesImagenes(raw) {
   }
 }
 
-router.get('/admin/sesion', (req, res) => {
+router.get('/admin/sesion', async (req, res) => {
   const sesion = verificarSesionActiva(req);
   if (!sesion) {
     return res.status(401).json({ autenticado: false });
   }
-  return res.json({ autenticado: true, usuario: sesion.usuario, exp: sesion.exp });
+  const mysql = await obtenerEstadoMysql();
+  return res.json({ autenticado: true, usuario: sesion.usuario, exp: sesion.exp, mysql });
 });
 
 router.get('/admin/leads', middlewareRequiereAdmin, async (_req, res) => {

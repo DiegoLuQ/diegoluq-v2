@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { middlewareSeguridad } from './src/bots.js';
-import { inicializarBaseDeDatos, obtenerArchivoMediaDb } from './src/db.js';
+import { inicializarBaseDeDatos, obtenerArchivoMediaDb, obtenerEstadoMysql } from './src/db.js';
 import contactoRoutes from './src/routes/contacto.js';
 import portafolioRoutes from './src/routes/portafolio.js';
 import planesRoutes from './src/routes/planes.js';
@@ -100,11 +100,16 @@ app.get('/favicon.ico', (_req, res) => {
 });
 
 // Rutas API / Backend
-app.get('/api/salud', (req, res) => {
+app.get('/api/salud', async (_req, res) => {
+  const mysqlEstado = await obtenerEstadoMysql();
   res.json({
     estado: 'ok',
     servicio: 'Diego Luque - Desarrollo Web & Software',
     ubicacion: 'Iquique, Chile',
+    mysql: {
+      conectado: Boolean(mysqlEstado.conectado),
+      modo: mysqlEstado.modo
+    },
     timestamp: new Date().toISOString()
   });
 });

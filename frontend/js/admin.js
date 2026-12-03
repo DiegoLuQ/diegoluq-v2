@@ -41,6 +41,22 @@ async function verificarSesion() {
   try {
     const res = await fetch('/api/admin/sesion', { credentials: 'same-origin' });
     if (res.ok) {
+      const sesionData = await res.json();
+      const dbPill = document.getElementById('admin-db-status-pill');
+      if (dbPill && sesionData.mysql) {
+        dbPill.style.display = 'inline-flex';
+        if (sesionData.mysql.conectado) {
+          dbPill.textContent = `✓ MySQL: ${sesionData.mysql.database || 'Conectado'}`;
+          dbPill.style.background = 'rgba(16, 185, 129, 0.14)';
+          dbPill.style.borderColor = 'rgba(16, 185, 129, 0.45)';
+          dbPill.style.color = '#10B981';
+        } else {
+          dbPill.textContent = '⚠ Modo Respaldo JSON (sin MySQL)';
+          dbPill.style.background = 'rgba(245, 158, 11, 0.16)';
+          dbPill.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+          dbPill.style.color = '#F59E0B';
+        }
+      }
       loginView.style.display = 'none';
       dashboardView.style.display = 'block';
       await cargarProyectosAdmin();

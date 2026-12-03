@@ -1564,3 +1564,24 @@ export async function eliminarArchivoMediaDb(nombre) {
     return false;
   }
 }
+
+export async function obtenerEstadoMysql() {
+  try {
+    const dbPool = await obtenerPool();
+    if (!dbPool) {
+      return { conectado: false, modo: 'json-fallback' };
+    }
+    await dbPool.execute('SELECT 1 AS ok');
+    return {
+      conectado: true,
+      modo: 'mysql',
+      database: process.env.DB_NAME || 'diegoluque_db'
+    };
+  } catch (err) {
+    return {
+      conectado: false,
+      modo: 'json-fallback',
+      error: err.message
+    };
+  }
+}
