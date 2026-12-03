@@ -417,27 +417,35 @@ async function initPortfolio() {
     return proyectos.filter((p) => coincideFiltro(p, filtroActual));
   }
 
-  function renderizarPagina(pagina, hacerScroll = false) {
-    const filtrados = obtenerProyectosFiltrados();
-    const totalPaginas = Math.max(1, Math.ceil(filtrados.length / ITEMS_POR_PAGINA));
-    paginaActual = Math.min(Math.max(1, pagina), totalPaginas);
-    const inicio = (paginaActual - 1) * ITEMS_POR_PAGINA;
-    const itemsPagina = filtrados.slice(inicio, inicio + ITEMS_POR_PAGINA);
+  let transitionTimer = null;
 
-    container.innerHTML = '';
+  function renderizarPagina(pagina, hacerScroll = false, animarCambio = false) {
+    const prefersReduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (itemsPagina.length === 0) {
-      container.innerHTML = `
-        <div style="grid-column: 1 / -1; text-align: center; padding: 36px 20px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radio-lg);">
-          <p style="margin-bottom: 14px;">Próximamente publicaremos casos en esta categoría. ¿Buscas una solución en este ámbito?</p>
-          <a href="#contacto" class="btn btn-primary btn-sm">Consultar por mi proyecto</a>
-        </div>
-      `;
-      renderizarControlesPaginacion(totalPaginas);
-      return;
-    }
+    const ejecutarRender = () => {
+      const filtrados = obtenerProyectosFiltrados();
+      const totalPaginas = Math.max(1, Math.ceil(filtrados.length / ITEMS_POR_PAGINA));
+      paginaActual = Math.min(Math.max(1, pagina), totalPaginas);
+      const inicio = (paginaActual - 1) * ITEMS_POR_PAGINA;
+      const itemsPagina = filtrados.slice(inicio, inicio + ITEMS_POR_PAGINA);
 
-    itemsPagina.forEach((item) => {
+      container.innerHTML = '';
+
+      if (itemsPagina.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 36px 20px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radio-lg);">
+            <p style="margin-bottom: 14px;">Próximamente publicaremos casos en esta categoría. ¿Buscas una solución en este ámbito?</p>
+            <a href="#contacto" class="btn btn-primary btn-sm">Consultar por mi proyecto</a>
+          </div>
+        `;
+        renderizarControlesPaginacion(totalPaginas);
+        container.classList.remove('is-transitioning');
+        return;
+      }
+
+      itemsPagina.forEach((item, idx) => {
       const card = document.createElement('article');
       card.className = 'portfolio-card';
 
@@ -560,6 +568,10 @@ async function initPortfolio() {
         });
       }
 
+      if (animarCambio && !prefersReduced) {
+        card.classList.add('is-entering');
+        card.style.setProperty('--card-delay', `${idx * 55}ms`);
+      }
       container.appendChild(card);
     });
 
@@ -586,14 +598,23 @@ async function initPortfolio() {
       });
     });
 
-    renderizarControlesPaginacion(totalPaginas);
+      renderizarControlesPaginacion(totalPaginas);
+      container.classList.remove('is-transitioning');
 
-    if (hacerScroll) {
-      const secPortafolio = document.getElementById('portafolio');
-      if (secPortafolio) {
-        const top = secPortafolio.getBoundingClientRect().top + window.pageYOffset - 80;
-        window.scrollTo({ top, behavior: 'smooth' });
+      if (hacerScroll) {
+        const secPortafolio = document.getElementById('portafolio');
+        if (secPortafolio) {
+          smoothScrollToTarget(secPortafolio);
+        }
       }
+    };
+
+    if (animarCambio && !prefersReduced) {
+      clearTimeout(transitionTimer);
+      container.classList.add('is-transitioning');
+      transitionTimer = setTimeout(ejecutarRender, 190);
+    } else {
+      ejecutarRender();
     }
   }
 
@@ -634,7 +655,7 @@ async function initPortfolio() {
         if (btn.disabled) return;
         const targetPage = Number(btn.getAttribute('data-page'));
         if (targetPage !== paginaActual) {
-          renderizarPagina(targetPage, true);
+          renderizarPagina(targetPage, true, true);
         }
       });
     });
@@ -647,7 +668,7 @@ async function initPortfolio() {
         filtersContainer.querySelectorAll('[data-filter]').forEach((b) => {
           b.classList.toggle('active', b === btn);
         });
-        renderizarPagina(1, false);
+        renderizarPagina(1, false, true);
       });
     });
   }
