@@ -66,7 +66,7 @@ app.use(
     extensions: ['html'],
     setHeaders: (res, filePath) => {
       if (/\.(webp|avif|png|jpg|jpeg|svg|woff2)$/i.test(filePath)) {
-        res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
+        res.setHeader('Cache-Control', 'public, max-age=3600, must-revalidate');
       } else if (/\.(css|js)$/i.test(filePath)) {
         res.setHeader(
           'Cache-Control',
