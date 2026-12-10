@@ -5,3 +5,4 @@ uploads/*
 database/*_respaldo.json
 npm-debug.log*
 .DS_Store
+/proyectos/
